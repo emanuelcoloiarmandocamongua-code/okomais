@@ -81,11 +81,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "OKO+ — Tudo o que precisa num só lugar" },
       { name: "description", content: "Loja online OKO+. Compra fácil e rápida, frete para toda Luanda, atendimento pelo WhatsApp e compra 100% segura." },
       { name: "author", content: "OKO+" },
-      { property: "og:title", content: "OKO+ — Loja online em Angola" },
-      { property: "og:description", content: "Compra fácil e rápida. Frete para toda Luanda. Atendimento pelo WhatsApp." },
+      { property: "og:title", content: "OKO+ — Tudo o que precisa num só lugar" },
+      { property: "og:description", content: "Loja online OKO+. Compra fácil e rápida, frete para toda Luanda, atendimento pelo WhatsApp e compra 100% segura." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@OKOplus" },
+      { name: "twitter:title", content: "OKO+ — Tudo o que precisa num só lugar" },
+      { name: "twitter:description", content: "Loja online OKO+. Compra fácil e rápida, frete para toda Luanda, atendimento pelo WhatsApp e compra 100% segura." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/65f73e93-d775-48da-b337-fdd79a2a6dfc/id-preview-6a48e251--bd63cf75-d285-4714-87a2-3ff296decefe.lovable.app-1782770906420.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/65f73e93-d775-48da-b337-fdd79a2a6dfc/id-preview-6a48e251--bd63cf75-d285-4714-87a2-3ff296decefe.lovable.app-1782770906420.png" },
     ],
     links: [
       {
