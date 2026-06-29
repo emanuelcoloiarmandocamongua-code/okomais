@@ -1,0 +1,120 @@
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
+import { Layout } from "@/components/Layout";
+import { whatsappLink } from "@/components/WhatsAppButton";
+import { calcShipping, formatKz, getCouponDiscount, useStore } from "@/lib/store";
+
+export const Route = createFileRoute("/checkout")({
+  head: () => ({ meta: [{ title: "Finalizar compra — OKO+" }] }),
+  component: Checkout,
+});
+
+function Checkout() {
+  const { cart, coupon, clearCart } = useStore();
+  const navigate = useNavigate();
+  const [form, setForm] = useState({ nome: "", telefone: "", endereco: "", zona: "luanda" as "luanda" | "fora", pagamento: "transferencia" });
+
+  const subtotal = cart.reduce((s, x) => s + x.product.price * x.qty, 0);
+  const shipping = calcShipping(subtotal, form.zona);
+  const discount = subtotal * getCouponDiscount(coupon);
+  const total = subtotal - discount + shipping;
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const orderId = "OKO" + Math.floor(100000 + Math.random() * 900000);
+    const items = cart.map((x) => `• ${x.qty}× ${x.product.name} — ${formatKz(x.product.price * x.qty)}`).join("%0A");
+    const msg =
+      `Olá OKO+, gostaria de confirmar a minha encomenda *${orderId}*.%0A%0A` +
+      `*Cliente:* ${form.nome}%0A*Telefone:* ${form.telefone}%0A*Endereço:* ${form.endereco}%0A*Pagamento:* ${form.pagamento}%0A%0A` +
+      `*Itens:*%0A${items}%0A%0A*Subtotal:* ${formatKz(subtotal)}%0A*Frete:* ${shipping === 0 ? "Grátis" : formatKz(shipping)}%0A` +
+      (discount ? `*Desconto:* -${formatKz(discount)}%0A` : "") +
+      `*Total:* ${formatKz(total)}`;
+    const url = `https://wa.me/244955422203?text=${msg}`;
+    try { localStorage.setItem("oko_last_order", JSON.stringify({ orderId, total, date: new Date().toISOString() })); } catch {}
+    clearCart();
+    window.open(url, "_blank");
+    navigate({ to: "/rastreamento", search: { id: orderId } as never });
+  };
+
+  if (cart.length === 0) {
+    return (
+      <Layout>
+        <div className="mx-auto max-w-3xl px-4 py-20 text-center">
+          <h1 className="text-2xl font-bold">Carrinho vazio</h1>
+          <Link to="/loja" className="mt-4 inline-block text-[var(--brand-blue)]">Voltar à loja</Link>
+        </div>
+      </Layout>
+    );
+  }
+
+  return (
+    <Layout>
+      <div className="mx-auto max-w-5xl px-4 py-8">
+        <h1 className="text-3xl font-black">Finalizar compra</h1>
+        <form onSubmit={submit} className="mt-6 grid gap-6 lg:grid-cols-[1fr_360px]">
+          <div className="space-y-4 rounded-2xl border border-border bg-card p-5">
+            <Field label="Nome completo" value={form.nome} onChange={(v) => setForm({ ...form, nome: v })} required />
+            <Field label="Telefone (WhatsApp)" value={form.telefone} onChange={(v) => setForm({ ...form, telefone: v })} required placeholder="+244 ..." />
+            <Field label="Endereço de entrega" value={form.endereco} onChange={(v) => setForm({ ...form, endereco: v })} required />
+            <div>
+              <label className="text-xs font-semibold text-muted-foreground">Zona</label>
+              <div className="mt-1 grid grid-cols-2 gap-2">
+                <Toggle active={form.zona === "luanda"} onClick={() => setForm({ ...form, zona: "luanda" })}>Luanda</Toggle>
+                <Toggle active={form.zona === "fora"} onClick={() => setForm({ ...form, zona: "fora" })}>Outras províncias</Toggle>
+              </div>
+            </div>
+            <div>
+              <label className="text-xs font-semibold text-muted-foreground">Método de pagamento</label>
+              <div className="mt-1 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {["transferencia", "multicaixa", "dinheiro"].map((p) => (
+                  <Toggle key={p} active={form.pagamento === p} onClick={() => setForm({ ...form, pagamento: p })}>{p}</Toggle>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <aside className="h-fit space-y-3 rounded-2xl border border-border bg-card p-5">
+            <h2 className="text-lg font-bold">Resumo</h2>
+            <div className="space-y-2 text-sm">
+              {cart.map((x) => (
+                <div key={x.product.id} className="flex justify-between gap-2">
+                  <span className="line-clamp-1 text-muted-foreground">{x.qty}× {x.product.name}</span>
+                  <span>{formatKz(x.product.price * x.qty)}</span>
+                </div>
+              ))}
+            </div>
+            <div className="space-y-1 border-t border-border pt-3 text-sm">
+              <Row label="Subtotal" value={formatKz(subtotal)} />
+              {discount > 0 && <Row label="Desconto" value={`- ${formatKz(discount)}`} />}
+              <Row label="Frete" value={shipping === 0 ? "Grátis" : formatKz(shipping)} />
+              <div className="flex justify-between border-t border-border pt-2 text-base font-black">
+                <span>Total</span><span className="text-[var(--brand-blue)]">{formatKz(total)}</span>
+              </div>
+            </div>
+            <button type="submit" className="block w-full rounded-full bg-[var(--brand-green)] py-3 text-center text-sm font-bold text-primary-foreground shadow-[var(--shadow-soft)]">
+              Confirmar pelo WhatsApp
+            </button>
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="block text-center text-xs text-muted-foreground hover:text-foreground">
+              Precisa de ajuda? Fale connosco
+            </a>
+          </aside>
+        </form>
+      </div>
+    </Layout>
+  );
+}
+
+function Field({ label, value, onChange, required, placeholder }: { label: string; value: string; onChange: (v: string) => void; required?: boolean; placeholder?: string }) {
+  return (
+    <div>
+      <label className="text-xs font-semibold text-muted-foreground">{label}</label>
+      <input value={value} onChange={(e) => onChange(e.target.value)} required={required} placeholder={placeholder} className="mt-1 h-10 w-full rounded-lg border border-border bg-background px-3 text-sm outline-none focus:border-[var(--brand-blue)]" />
+    </div>
+  );
+}
+function Toggle({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
+  return <button type="button" onClick={onClick} className={`rounded-lg border px-3 py-2 text-sm capitalize ${active ? "border-[var(--brand-blue)] bg-[var(--brand-blue)]/10 font-bold" : "border-border"}`}>{children}</button>;
+}
+function Row({ label, value }: { label: string; value: string }) {
+  return <div className="flex justify-between text-muted-foreground"><span>{label}</span><span className="text-foreground">{value}</span></div>;
+}
