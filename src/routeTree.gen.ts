@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TermosRouteImport } from './routes/termos'
 import { Route as SobreRouteImport } from './routes/sobre'
+import { Route as RastreamentoRouteImport } from './routes/rastreamento'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as LojaRouteImport } from './routes/loja'
 import { Route as FavoritosRouteImport } from './routes/favoritos'
@@ -29,6 +30,11 @@ const TermosRoute = TermosRouteImport.update({
 const SobreRoute = SobreRouteImport.update({
   id: '/sobre',
   path: '/sobre',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RastreamentoRoute = RastreamentoRouteImport.update({
+  id: '/rastreamento',
+  path: '/rastreamento',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacidadeRoute = PrivacidadeRouteImport.update({
@@ -86,6 +92,7 @@ export interface FileRoutesByFullPath {
   '/favoritos': typeof FavoritosRoute
   '/loja': typeof LojaRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/rastreamento': typeof RastreamentoRoute
   '/sobre': typeof SobreRoute
   '/termos': typeof TermosRoute
   '/produto/$id': typeof ProdutoIdRoute
@@ -99,6 +106,7 @@ export interface FileRoutesByTo {
   '/favoritos': typeof FavoritosRoute
   '/loja': typeof LojaRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/rastreamento': typeof RastreamentoRoute
   '/sobre': typeof SobreRoute
   '/termos': typeof TermosRoute
   '/produto/$id': typeof ProdutoIdRoute
@@ -113,6 +121,7 @@ export interface FileRoutesById {
   '/favoritos': typeof FavoritosRoute
   '/loja': typeof LojaRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/rastreamento': typeof RastreamentoRoute
   '/sobre': typeof SobreRoute
   '/termos': typeof TermosRoute
   '/produto/$id': typeof ProdutoIdRoute
@@ -128,6 +137,7 @@ export interface FileRouteTypes {
     | '/favoritos'
     | '/loja'
     | '/privacidade'
+    | '/rastreamento'
     | '/sobre'
     | '/termos'
     | '/produto/$id'
@@ -141,6 +151,7 @@ export interface FileRouteTypes {
     | '/favoritos'
     | '/loja'
     | '/privacidade'
+    | '/rastreamento'
     | '/sobre'
     | '/termos'
     | '/produto/$id'
@@ -154,6 +165,7 @@ export interface FileRouteTypes {
     | '/favoritos'
     | '/loja'
     | '/privacidade'
+    | '/rastreamento'
     | '/sobre'
     | '/termos'
     | '/produto/$id'
@@ -168,6 +180,7 @@ export interface RootRouteChildren {
   FavoritosRoute: typeof FavoritosRoute
   LojaRoute: typeof LojaRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
+  RastreamentoRoute: typeof RastreamentoRoute
   SobreRoute: typeof SobreRoute
   TermosRoute: typeof TermosRoute
   ProdutoIdRoute: typeof ProdutoIdRoute
@@ -187,6 +200,13 @@ declare module '@tanstack/react-router' {
       path: '/sobre'
       fullPath: '/sobre'
       preLoaderRoute: typeof SobreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rastreamento': {
+      id: '/rastreamento'
+      path: '/rastreamento'
+      fullPath: '/rastreamento'
+      preLoaderRoute: typeof RastreamentoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacidade': {
@@ -264,6 +284,7 @@ const rootRouteChildren: RootRouteChildren = {
   FavoritosRoute: FavoritosRoute,
   LojaRoute: LojaRoute,
   PrivacidadeRoute: PrivacidadeRoute,
+  RastreamentoRoute: RastreamentoRoute,
   SobreRoute: SobreRoute,
   TermosRoute: TermosRoute,
   ProdutoIdRoute: ProdutoIdRoute,
