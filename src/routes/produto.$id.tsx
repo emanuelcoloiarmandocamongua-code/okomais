@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Heart, MessageCircle, ShieldCheck, ShoppingCart, Star, Truck } from "lucide-react";
 import { Layout } from "@/components/Layout";
-import { ProductCard } from "@/components/ProductCard";
+import { RelatedCarousel } from "@/components/RelatedCarousel";
 import { whatsappLink } from "@/components/WhatsAppButton";
 import { findProduct, products, sampleReviews } from "@/data/products";
 import { formatKz, useStore } from "@/lib/store";
@@ -37,7 +37,9 @@ function Detail() {
   const { product } = Route.useLoaderData();
   const { addToCart, toggleWish, wishlist } = useStore();
   const wished = wishlist.includes(product.id);
-  const related = products.filter((p) => p.category === product.category && p.id !== product.id).slice(0, 4);
+  const sameCategory = products.filter((p) => p.category === product.category && p.id !== product.id);
+  const others = products.filter((p) => p.category !== product.category && p.id !== product.id);
+  const related = [...sameCategory, ...others].slice(0, 10);
   const buyNowMsg = `Olá, vi este produto na OKO+ e gostaria de fazer uma encomenda: ${product.name} — ${formatKz(product.price)}`;
 
   return (
@@ -98,14 +100,7 @@ function Detail() {
           </div>
         </section>
 
-        {related.length > 0 && (
-          <section className="mt-12">
-            <h2 className="text-xl font-black">Produtos relacionados</h2>
-            <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-              {related.map((p) => <ProductCard key={p.id} product={p} />)}
-            </div>
-          </section>
-        )}
+        <RelatedCarousel products={related} />
       </div>
     </Layout>
   );

@@ -85,7 +85,9 @@ export function getCouponDiscount(code: string | null): number {
 }
 
 export function formatKz(n: number): string {
-  return new Intl.NumberFormat("pt-AO", { style: "currency", currency: "AOA", maximumFractionDigits: 0 }).format(n);
+  const rounded = Math.round(n);
+  const s = String(Math.abs(rounded)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  return `${rounded < 0 ? "-" : ""}${s} Kz`;
 }
 
 export function calcShipping(subtotal: number, zone: "luanda" | "fora" = "luanda"): number {
