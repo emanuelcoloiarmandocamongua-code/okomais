@@ -81,7 +81,12 @@ export function RelatedCarousel({ products, title = "Produtos relacionados" }: {
                 <div className="mt-auto grid gap-2 pt-2">
                   <button
                     type="button"
-                    onClick={() => addToCart(p)}
+                    onClick={() => {
+                      addToCart(p);
+                      toast.success(`${p.name} adicionado ao carrinho!`, {
+                        description: "Pode continuar a comprar ou finalizar a encomenda.",
+                      });
+                    }}
                     className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--brand-blue)] px-3 py-2 text-xs font-bold text-primary-foreground hover:opacity-90"
                   >
                     <ShoppingCart className="h-3.5 w-3.5" /> Adicionar
