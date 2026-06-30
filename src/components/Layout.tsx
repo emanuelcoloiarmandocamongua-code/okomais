@@ -11,6 +11,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <main className="flex-1">{children}</main>
       <Footer />
       <WhatsAppButton />
+      <Toaster position="bottom-center" richColors />
     </div>
   );
 }
