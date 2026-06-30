@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { Link } from "@tanstack/react-router";
+import { toast } from "sonner";
 import { ChevronLeft, ChevronRight, MessageCircle, ShoppingCart, Star } from "lucide-react";
 import type { Product } from "@/data/products";
 import { formatKz, useStore } from "@/lib/store";
