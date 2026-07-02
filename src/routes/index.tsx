@@ -21,15 +21,18 @@ function Index() {
     <Layout>
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 bg-[var(--gradient-hero)] opacity-95" />
-        <img src={heroImg} alt="" width={1600} height={900} className="absolute inset-0 h-full w-full object-cover opacity-25" />
+        <img src={heroImg} alt="Piscinas Intex e Bestway em Angola" width={1600} height={900} className="absolute inset-0 h-full w-full object-cover opacity-30" />
         <div className="relative mx-auto grid max-w-7xl gap-8 px-4 py-14 md:grid-cols-2 md:py-20">
           <div className="text-primary-foreground">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur">
               <Truck className="h-3.5 w-3.5" /> Frete disponível • Entrega ao domicílio
             </span>
-            <h1 className="mt-4 text-4xl font-black leading-tight md:text-5xl">
-              OKO+ <span className="block text-2xl font-semibold md:text-3xl">Tudo o que precisa num só lugar!</span>
+            <h1 className="mt-4 text-6xl font-black leading-none tracking-tight md:text-8xl">
+              OKO<span className="text-[color:var(--brand-green)]">+</span>
             </h1>
+            <p className="mt-3 text-xl font-semibold md:text-2xl">
+              Piscinas Intex &amp; Bestway — e tudo o que precisa num só lugar!
+            </p>
             <ul className="mt-6 grid gap-2 text-sm md:text-base">
               <li>🛒 Compra fácil e rápida</li>
               <li>🚚 Frete para toda Luanda</li>

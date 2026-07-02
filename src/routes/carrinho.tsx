@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { Layout } from "@/components/Layout";
-import { calcShipping, formatKz, getCouponDiscount, useStore } from "@/lib/store";
+import { applyOverride, calcShipping, formatKz, getCouponDiscount, useStore } from "@/lib/store";
 
 export const Route = createFileRoute("/carrinho")({
   head: () => ({ meta: [{ title: "Carrinho — OKO+" }] }),
@@ -10,7 +10,10 @@ export const Route = createFileRoute("/carrinho")({
 });
 
 function Cart() {
-  const { cart, setQty, removeFromCart, coupon, applyCoupon, removeCoupon } = useStore();
+  const { cart: rawCart, overrides, mounted, setQty, removeFromCart, coupon, applyCoupon, removeCoupon } = useStore();
+  const cart = mounted
+    ? rawCart.map((x) => ({ ...x, product: applyOverride(x.product, overrides[x.product.id]) }))
+    : rawCart;
   const [code, setCode] = useState("");
   const [zone, setZone] = useState<"luanda" | "fora">("luanda");
   const [err, setErr] = useState("");

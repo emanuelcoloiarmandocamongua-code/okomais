@@ -1,10 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { Heart, ShoppingCart, Star } from "lucide-react";
 import type { Product } from "@/data/products";
-import { formatKz, useStore } from "@/lib/store";
+import { formatKz, useEffectiveProduct, useStore } from "@/lib/store";
 
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({ product: raw }: { product: Product }) {
   const { addToCart, toggleWish, wishlist } = useStore();
+  const product = useEffectiveProduct(raw);
   const wished = wishlist.includes(product.id);
   const discount = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0;
 
