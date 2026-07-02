@@ -13,7 +13,7 @@ const nav = [
 ];
 
 export function Header() {
-  const { cart, wishlist } = useStore();
+  const { cart, wishlist, mounted } = useStore();
   const cartCount = cart.reduce((s, x) => s + x.qty, 0);
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
@@ -36,8 +36,8 @@ export function Header() {
       </div>
       <div className="mx-auto grid max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-3 px-4 py-3 md:gap-6">
         <Link to="/" className="flex items-center gap-2">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-[var(--gradient-hero)] font-black text-primary-foreground shadow-[var(--shadow-soft)]">O</span>
-          <span className="text-xl font-black tracking-tight">OKO<span className="text-[var(--brand-green)]">+</span></span>
+          <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[var(--gradient-hero)] text-lg font-black text-primary-foreground shadow-[var(--shadow-soft)] md:h-12 md:w-12">O</span>
+          <span className="text-2xl font-black tracking-tight md:text-3xl">OKO<span className="text-[var(--brand-green)]">+</span></span>
         </Link>
         <form onSubmit={submit} className="hidden flex-1 md:block">
           <div className="relative">
@@ -51,13 +51,17 @@ export function Header() {
           </div>
         </form>
         <div className="flex items-center gap-1">
-          <Link to="/favoritos" className="relative grid h-10 w-10 place-items-center rounded-full hover:bg-muted" aria-label="Favoritos">
+          <Link to="/favoritos" className="relative grid h-11 w-11 place-items-center rounded-full hover:bg-muted" aria-label="Favoritos">
             <Heart className="h-5 w-5" />
-            {wishlist.length > 0 && <Badge>{wishlist.length}</Badge>}
+            {mounted && wishlist.length > 0 && <Badge>{wishlist.length}</Badge>}
           </Link>
-          <Link to="/carrinho" className="relative grid h-10 w-10 place-items-center rounded-full hover:bg-muted" aria-label="Carrinho">
-            <ShoppingCart className="h-5 w-5" />
-            {cartCount > 0 && <Badge>{cartCount}</Badge>}
+          <Link
+            to="/carrinho"
+            className="relative grid h-12 w-12 place-items-center rounded-full bg-[var(--brand-blue)] text-primary-foreground shadow-[var(--shadow-soft)] hover:opacity-90"
+            aria-label="Carrinho"
+          >
+            <ShoppingCart className="h-6 w-6" />
+            {mounted && cartCount > 0 && <Badge>{cartCount}</Badge>}
           </Link>
           <button onClick={() => setOpen((o) => !o)} className="grid h-10 w-10 place-items-center rounded-full hover:bg-muted md:hidden" aria-label="Menu">
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
