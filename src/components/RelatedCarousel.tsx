@@ -3,11 +3,11 @@ import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { ChevronLeft, ChevronRight, MessageCircle, ShoppingCart, Star } from "lucide-react";
 import type { Product } from "@/data/products";
-import { formatKz, useStore } from "@/lib/store";
+import { applyOverride, formatKz, useStore } from "@/lib/store";
 import { whatsappLink } from "@/components/WhatsAppButton";
 
 export function RelatedCarousel({ products, title = "Produtos relacionados" }: { products: Product[]; title?: string }) {
-  const { addToCart } = useStore();
+  const { addToCart, overrides, mounted } = useStore();
   const trackRef = useRef<HTMLDivElement>(null);
 
   if (products.length === 0) return null;
@@ -48,7 +48,8 @@ export function RelatedCarousel({ products, title = "Produtos relacionados" }: {
         ref={trackRef}
         className="-mx-4 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-4 pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {products.map((p) => {
+        {products.map((raw) => {
+          const p = mounted ? applyOverride(raw, overrides[raw.id]) : raw;
           const discount = p.oldPrice ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
           const buyMsg = `Olá OKO+, quero comprar: ${p.name} — ${formatKz(p.price)}`;
           return (
