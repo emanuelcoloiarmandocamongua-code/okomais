@@ -1,7 +1,8 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { Heart, Menu, Search, ShoppingCart, X } from "lucide-react";
+import { Heart, Menu, Search, ShoppingCart, User, Shield, LogOut, X } from "lucide-react";
 import { useState } from "react";
 import { useStore } from "@/lib/store";
+import { useAuth } from "@/lib/auth";
 
 const nav = [
   { to: "/", label: "Início" },
@@ -14,6 +15,7 @@ const nav = [
 
 export function Header() {
   const { cart, wishlist, mounted } = useStore();
+  const { user, isAdmin, signOut } = useAuth();
   const cartCount = cart.reduce((s, x) => s + x.qty, 0);
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
@@ -51,6 +53,32 @@ export function Header() {
           </div>
         </form>
         <div className="flex items-center gap-1">
+          {isAdmin && (
+            <Link
+              to="/admin"
+              className="hidden items-center gap-1 rounded-full bg-[var(--brand-green)] px-3 py-1.5 text-xs font-bold text-primary-foreground shadow-[var(--shadow-soft)] md:inline-flex"
+              aria-label="Painel Admin"
+            >
+              <Shield className="h-3.5 w-3.5" /> Admin
+            </Link>
+          )}
+          {mounted && user ? (
+            <button
+              onClick={() => signOut()}
+              className="hidden h-10 items-center gap-1 rounded-full px-3 text-xs font-semibold hover:bg-muted md:inline-flex"
+              title={user.email ?? "Conta"}
+            >
+              <LogOut className="h-4 w-4" /> Sair
+            </button>
+          ) : mounted ? (
+            <Link
+              to="/auth"
+              className="hidden h-10 items-center gap-1 rounded-full px-3 text-xs font-semibold hover:bg-muted md:inline-flex"
+              aria-label="Entrar"
+            >
+              <User className="h-4 w-4" /> Entrar
+            </Link>
+          ) : null}
           <Link to="/favoritos" className="relative grid h-11 w-11 place-items-center rounded-full hover:bg-muted" aria-label="Favoritos">
             <Heart className="h-5 w-5" />
             {mounted && wishlist.length > 0 && <Badge>{wishlist.length}</Badge>}

@@ -1,29 +1,15 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { Heart, MessageCircle, Pencil, ShieldCheck, ShoppingCart, Star, Truck } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Heart, MessageCircle, ShieldCheck, ShoppingCart, Star, Truck } from "lucide-react";
 import { useState } from "react";
 import { Layout } from "@/components/Layout";
-import { ProductEditor } from "@/components/ProductEditor";
 import { RelatedCarousel } from "@/components/RelatedCarousel";
 import { whatsappLink } from "@/components/WhatsAppButton";
-import { findProduct, products, sampleReviews } from "@/data/products";
-import { formatKz, useEffectiveProduct, useStore } from "@/lib/store";
+import { sampleReviews } from "@/data/products";
+import { useProduct, useProducts } from "@/lib/product-queries";
+import { formatKz, useStore } from "@/lib/store";
 
 export const Route = createFileRoute("/produto/$id")({
-  loader: ({ params }) => {
-    const product = findProduct(params.id);
-    if (!product) throw notFound();
-    return { product };
-  },
-  head: ({ loaderData }) => ({
-    meta: loaderData
-      ? [
-          { title: `${loaderData.product.name} — OKO+` },
-          { name: "description", content: loaderData.product.description },
-          { property: "og:title", content: loaderData.product.name },
-          { property: "og:image", content: loaderData.product.image },
-        ]
-      : [],
-  }),
+  head: () => ({ meta: [{ title: "Produto — OKO+" }] }),
   notFoundComponent: () => (
     <Layout>
       <div className="mx-auto max-w-3xl px-4 py-20 text-center">
@@ -36,17 +22,32 @@ export const Route = createFileRoute("/produto/$id")({
 });
 
 function Detail() {
-  const { product: raw } = Route.useLoaderData();
-  const product = useEffectiveProduct(raw);
+  const { id } = Route.useParams();
+  const { data: product, isLoading } = useProduct(id);
+  const { data: allProducts = [] } = useProducts();
   const { addToCart, toggleWish, wishlist } = useStore();
+  const [active, setActive] = useState(0);
+
+  if (isLoading) {
+    return <Layout><div className="p-10 text-center text-muted-foreground">A carregar...</div></Layout>;
+  }
+  if (!product) {
+    return (
+      <Layout>
+        <div className="mx-auto max-w-3xl px-4 py-20 text-center">
+          <h1 className="text-2xl font-bold">Produto não encontrado</h1>
+          <Link to="/loja" className="mt-4 inline-block text-[var(--brand-blue)]">Voltar para a loja</Link>
+        </div>
+      </Layout>
+    );
+  }
+
   const wished = wishlist.includes(product.id);
-  const sameCategory = products.filter((p) => p.category === product.category && p.id !== product.id);
-  const others = products.filter((p) => p.category !== product.category && p.id !== product.id);
+  const sameCategory = allProducts.filter((p) => p.category === product.category && p.id !== product.id);
+  const others = allProducts.filter((p) => p.category !== product.category && p.id !== product.id);
   const related = [...sameCategory, ...others].slice(0, 10);
   const buyNowMsg = `Olá, vi este produto na OKO+ e gostaria de fazer uma encomenda: ${product.name} — ${formatKz(product.price)}`;
-  const gallery = [product.image, ...(product.images ?? [])].filter((v, i, a) => a.indexOf(v) === i);
-  const [active, setActive] = useState(0);
-  const [editing, setEditing] = useState(false);
+  const gallery = [product.image, ...(product.images ?? [])].filter((v, i, a) => v && a.indexOf(v) === i);
   const mainSrc = gallery[Math.min(active, gallery.length - 1)] ?? product.image;
 
   return (
@@ -84,13 +85,6 @@ function Detail() {
           <div>
             <div className="flex items-start justify-between gap-3">
               <span className="text-xs font-semibold uppercase tracking-wide text-[var(--brand-blue)]">{product.category}</span>
-              <button
-                onClick={() => setEditing(true)}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold hover:bg-muted"
-                aria-label="Editar produto"
-              >
-                <Pencil className="h-3.5 w-3.5" /> Editar
-              </button>
             </div>
             <h1 className="mt-2 text-3xl font-black">{product.name}</h1>
             <div className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
@@ -145,7 +139,6 @@ function Detail() {
         </section>
 
         <RelatedCarousel products={related} />
-        {editing && <ProductEditor product={product} onClose={() => setEditing(false)} />}
       </div>
     </Layout>
   );

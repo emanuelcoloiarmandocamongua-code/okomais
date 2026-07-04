@@ -3,7 +3,7 @@ import { ArrowRight, BadgeCheck, MessageCircle, ShieldCheck, ShoppingBag, Truck 
 import heroImg from "@/assets/hero.jpg";
 import { Layout } from "@/components/Layout";
 import { ProductCard } from "@/components/ProductCard";
-import { categories, products } from "@/data/products";
+import { useCategories, useProducts } from "@/lib/product-queries";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -16,7 +16,10 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const featured = products.filter((p) => p.featured);
+  const { data: categories = [] } = useCategories();
+  const { data: allProducts = [] } = useProducts();
+  const featured = allProducts.filter((p) => p.featured).slice(0, 8);
+  const showcase = featured.length > 0 ? featured : allProducts.slice(0, 8);
   return (
     <Layout>
       <section className="relative overflow-hidden">
@@ -92,9 +95,15 @@ function Index() {
           <h2 className="text-2xl font-black">Produtos em destaque</h2>
           <Link to="/loja" className="text-sm font-semibold text-[var(--brand-blue)]">Ver loja</Link>
         </div>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-          {featured.map((p) => <ProductCard key={p.id} product={p} />)}
-        </div>
+        {showcase.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-border p-10 text-center text-muted-foreground">
+            Ainda sem produtos. O administrador pode adicioná-los no <Link to="/admin" className="font-semibold text-[var(--brand-blue)]">painel admin</Link>.
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+            {showcase.map((p) => <ProductCard key={p.id} product={p} />)}
+          </div>
+        )}
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-10">

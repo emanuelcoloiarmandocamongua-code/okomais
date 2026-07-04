@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMemo } from "react";
 import { Layout } from "@/components/Layout";
 import { ProductCard } from "@/components/ProductCard";
-import { categories, products } from "@/data/products";
+import { useCategories, useProducts } from "@/lib/product-queries";
 
 type Search = { q?: string; cat?: string };
 
@@ -18,6 +18,8 @@ export const Route = createFileRoute("/loja")({
 function Loja() {
   const { q, cat } = Route.useSearch();
   const navigate = Route.useNavigate();
+  const { data: categories = [] } = useCategories();
+  const { data: products = [], isLoading } = useProducts();
 
   const filtered = useMemo(() => {
     const ql = (q ?? "").trim().toLowerCase();
@@ -26,7 +28,7 @@ function Loja() {
       if (ql && !p.name.toLowerCase().includes(ql) && !p.description.toLowerCase().includes(ql)) return false;
       return true;
     });
-  }, [q, cat]);
+  }, [q, cat, products]);
 
   return (
     <Layout>
@@ -51,7 +53,9 @@ function Loja() {
           ))}
         </div>
 
-        {filtered.length === 0 ? (
+        {isLoading ? (
+          <div className="mt-10 text-center text-muted-foreground">A carregar produtos...</div>
+        ) : filtered.length === 0 ? (
           <div className="mt-10 rounded-2xl border border-dashed border-border p-10 text-center text-muted-foreground">
             Nenhum produto encontrado.
           </div>

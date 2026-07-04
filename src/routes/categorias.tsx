@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
-import { categories, products } from "@/data/products";
+import { useCategories, useProducts } from "@/lib/product-queries";
 
 export const Route = createFileRoute("/categorias")({
   head: () => ({ meta: [{ title: "Categorias — OKO+" }, { name: "description", content: "Categorias da loja OKO+." }] }),
@@ -8,6 +8,8 @@ export const Route = createFileRoute("/categorias")({
 });
 
 function Cats() {
+  const { data: categories = [] } = useCategories();
+  const { data: products = [] } = useProducts();
   return (
     <Layout>
       <div className="mx-auto max-w-7xl px-4 py-8">
