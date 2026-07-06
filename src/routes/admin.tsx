@@ -366,7 +366,9 @@ function ProductForm({
   const [oldPrice, setOldPrice] = useState(product?.oldPrice?.toString() ?? "");
   const [description, setDescription] = useState(product?.description ?? "");
   const [image, setImage] = useState(product?.image ?? "");
-  const [imagesStr, setImagesStr] = useState((product?.images ?? []).join("\n"));
+  const [images, setImages] = useState<string[]>(product?.images ?? (product?.image ? [product.image] : []));
+  const [uploading, setUploading] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
   const [video, setVideo] = useState(product?.video ?? "");
   const [stock, setStock] = useState(product?.stock?.toString() ?? "0");
   const [featured, setFeatured] = useState(product?.featured ?? false);
@@ -375,15 +377,15 @@ function ProductForm({
   async function save() {
     setSaving(true);
     try {
-      const images = imagesStr.split("\n").map((s) => s.trim()).filter(Boolean);
+      const cleaned = images.map((s) => s.trim()).filter(Boolean);
       const payload = {
         name: name.trim(),
         category_slug: category || null,
         price: Number(price) || 0,
         old_price: oldPrice ? Number(oldPrice) : null,
         description: description.trim(),
-        image: image.trim() || images[0] || null,
-        images,
+        image: image.trim() || cleaned[0] || null,
+        images: cleaned,
         video: video.trim() || null,
         stock: Number(stock) || 0,
         featured,
@@ -431,9 +433,54 @@ function ProductForm({
               </label>
             </Field>
           </div>
-          <Field label="Imagem principal (URL)"><input value={image} onChange={(e) => setImage(e.target.value)} placeholder="https://..." className={inputCls} /></Field>
-          <Field label="Imagens adicionais (uma URL por linha)">
-            <textarea value={imagesStr} onChange={(e) => setImagesStr(e.target.value)} rows={3} className={inputCls + " h-auto py-2"} />
+          <Field label="Galeria de imagens">
+            <div className="space-y-2">
+              <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+                {images.map((url, i) => (
+                  <div key={url + i} className="group relative overflow-hidden rounded-lg border border-border bg-muted">
+                    <img src={url} alt="" className="h-24 w-full object-cover" />
+                    <div className="absolute inset-x-0 bottom-0 flex justify-between bg-black/60 p-1 text-[10px] text-white opacity-0 transition-opacity group-hover:opacity-100">
+                      <button type="button" onClick={() => setImage(url)} className="rounded bg-white/20 px-1.5 py-0.5 font-bold">{image === url ? "Principal" : "Definir principal"}</button>
+                      <button type="button" onClick={() => setImages(images.filter((_, j) => j !== i))} className="rounded bg-red-500 px-1.5 py-0.5"><X className="h-3 w-3" /></button>
+                    </div>
+                    {image === url && <span className="absolute left-1 top-1 rounded bg-[var(--brand-green)] px-1.5 py-0.5 text-[9px] font-bold text-white">PRINCIPAL</span>}
+                  </div>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => fileRef.current?.click()}
+                  disabled={uploading}
+                  className="grid h-24 w-full place-items-center rounded-lg border-2 border-dashed border-border text-xs font-semibold text-muted-foreground hover:border-[var(--brand-blue)] hover:text-[var(--brand-blue)] disabled:opacity-50"
+                >
+                  <div className="flex flex-col items-center gap-1">
+                    <Upload className="h-5 w-5" />
+                    {uploading ? "A enviar..." : "Adicionar"}
+                  </div>
+                </button>
+                <input
+                  ref={fileRef} type="file" accept="image/*" multiple hidden
+                  onChange={async (e) => {
+                    const files = Array.from(e.target.files ?? []);
+                    if (files.length === 0) return;
+                    setUploading(true);
+                    try {
+                      const urls: string[] = [];
+                      for (const f of files) urls.push(await uploadImage(f, "products"));
+                      const next = [...images, ...urls];
+                      setImages(next);
+                      if (!image && urls[0]) setImage(urls[0]);
+                      toast.success(`${urls.length} imagem(ns) enviada(s)`);
+                    } catch (err) {
+                      toast.error(err instanceof Error ? err.message : "Erro ao enviar");
+                    } finally { setUploading(false); e.target.value = ""; }
+                  }}
+                />
+              </div>
+              <div>
+                <span className="mb-1 block text-xs text-muted-foreground">Ou colar URL da imagem principal</span>
+                <input value={image} onChange={(e) => setImage(e.target.value)} placeholder="https://..." className={inputCls} />
+              </div>
+            </div>
           </Field>
           <Field label="Vídeo (URL, opcional)"><input value={video} onChange={(e) => setVideo(e.target.value)} placeholder="https://..." className={inputCls} /></Field>
           <Field label="Descrição">
