@@ -1,13 +1,14 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { Pencil, Plus, Trash2, LogOut, Package, Tag } from "lucide-react";
+import { Pencil, Plus, Trash2, LogOut, Package, Tag, Image as ImageIcon, KeyRound, Upload, X } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { useCategories, useProducts, type DbCategory } from "@/lib/product-queries";
 import type { Product } from "@/data/products";
 import { formatKz } from "@/lib/store";
+import { getSetting, hashPin, setSetting, uploadImage, useSetting } from "@/lib/site-settings";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({ meta: [{ title: "Painel Admin — OKO+" }] }),
@@ -17,7 +18,20 @@ export const Route = createFileRoute("/admin")({
 function AdminPage() {
   const { user, isAdmin, loading, signOut } = useAuth();
   const navigate = useNavigate();
-  const [tab, setTab] = useState<"products" | "categories">("products");
+  const [tab, setTab] = useState<"products" | "categories" | "appearance" | "security">("products");
+  const [pinOk, setPinOk] = useState(false);
+  const [pinChecking, setPinChecking] = useState(true);
+
+  useEffect(() => {
+    if (!isAdmin) return;
+    (async () => {
+      const stored = await getSetting<string>("admin_pin");
+      if (!stored) { setPinOk(true); setPinChecking(false); return; }
+      const flag = typeof sessionStorage !== "undefined" && sessionStorage.getItem("oko_admin_pin_ok") === "1";
+      setPinOk(flag);
+      setPinChecking(false);
+    })();
+  }, [isAdmin]);
 
   useEffect(() => {
     if (!loading && !user) navigate({ to: "/auth" });
@@ -41,6 +55,13 @@ function AdminPage() {
         </div>
       </Layout>
     );
+  }
+
+  if (pinChecking) {
+    return <Layout><div className="p-10 text-center">A verificar acesso...</div></Layout>;
+  }
+  if (!pinOk) {
+    return <Layout><PinPrompt onOk={() => setPinOk(true)} /></Layout>;
   }
 
   return (
@@ -68,11 +89,189 @@ function AdminPage() {
             onClick={() => setTab("categories")}
             className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold ${tab === "categories" ? "bg-[var(--brand-blue)] text-primary-foreground" : "hover:bg-muted"}`}
           ><Tag className="h-4 w-4" /> Categorias</button>
+          <button
+            onClick={() => setTab("appearance")}
+            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold ${tab === "appearance" ? "bg-[var(--brand-blue)] text-primary-foreground" : "hover:bg-muted"}`}
+          ><ImageIcon className="h-4 w-4" /> Aparência</button>
+          <button
+            onClick={() => setTab("security")}
+            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold ${tab === "security" ? "bg-[var(--brand-blue)] text-primary-foreground" : "hover:bg-muted"}`}
+          ><KeyRound className="h-4 w-4" /> Segurança</button>
         </div>
 
-        {tab === "products" ? <ProductsAdmin /> : <CategoriesAdmin />}
+        {tab === "products" && <ProductsAdmin />}
+        {tab === "categories" && <CategoriesAdmin />}
+        {tab === "appearance" && <AppearanceAdmin />}
+        {tab === "security" && <SecurityAdmin />}
       </div>
     </Layout>
+  );
+}
+
+function PinPrompt({ onOk }: { onOk: () => void }) {
+  const [pin, setPin] = useState("");
+  const [err, setErr] = useState("");
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setErr("");
+    const stored = await getSetting<string>("admin_pin");
+    const h = await hashPin(pin);
+    if (h === stored) {
+      sessionStorage.setItem("oko_admin_pin_ok", "1");
+      onOk();
+    } else {
+      setErr("PIN incorreto");
+    }
+  }
+  return (
+    <form onSubmit={submit} className="mx-auto mt-16 max-w-sm rounded-3xl border border-border bg-card p-6 text-center shadow-[var(--shadow-soft)]">
+      <KeyRound className="mx-auto h-10 w-10 text-[var(--brand-blue)]" />
+      <h2 className="mt-3 text-xl font-black">Introduza o PIN de administrador</h2>
+      <p className="mt-1 text-xs text-muted-foreground">Camada extra de proteção do painel.</p>
+      <input
+        autoFocus type="password" inputMode="numeric" value={pin} onChange={(e) => setPin(e.target.value)}
+        className="mt-4 h-12 w-full rounded-xl border border-border bg-background px-3 text-center text-lg tracking-widest outline-none focus:border-[var(--brand-blue)]"
+        placeholder="••••"
+      />
+      {err && <p className="mt-2 text-sm text-destructive">{err}</p>}
+      <button className="mt-4 h-11 w-full rounded-xl bg-[var(--brand-blue)] font-semibold text-primary-foreground hover:opacity-90">Entrar</button>
+      <Link to="/auth" className="mt-3 inline-block text-xs text-muted-foreground hover:underline">Esqueci-me do PIN — recuperar conta</Link>
+    </form>
+  );
+}
+
+function AppearanceAdmin() {
+  const { data: banner, refetch } = useSetting<string>("hero_banner");
+  const [saving, setSaving] = useState(false);
+  async function onFile(e: React.ChangeEvent<HTMLInputElement>) {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    setSaving(true);
+    try {
+      const url = await uploadImage(f, "banners");
+      await setSetting("hero_banner", url);
+      toast.success("Banner atualizado");
+      refetch();
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Erro ao enviar imagem");
+    } finally { setSaving(false); e.target.value = ""; }
+  }
+  async function reset() {
+    if (!confirm("Repor banner padrão?")) return;
+    await setSetting("hero_banner", null);
+    toast.success("Banner reposto"); refetch();
+  }
+  return (
+    <div className="space-y-4">
+      <div className="rounded-2xl border border-border bg-card p-5">
+        <h3 className="text-lg font-bold">Banner da página inicial</h3>
+        <p className="mt-1 text-xs text-muted-foreground">Substitua a imagem principal do topo do site a qualquer momento.</p>
+        <div className="mt-4 overflow-hidden rounded-xl border border-border bg-muted">
+          {banner ? (
+            <img src={banner} alt="Banner atual" className="h-48 w-full object-cover" />
+          ) : (
+            <div className="grid h-48 place-items-center text-sm text-muted-foreground">Sem banner personalizado (usa a imagem padrão)</div>
+          )}
+        </div>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <label className={`inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[var(--brand-blue)] px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90 ${saving ? "opacity-50" : ""}`}>
+            <Upload className="h-4 w-4" /> {saving ? "A enviar..." : "Substituir banner"}
+            <input type="file" accept="image/*" hidden onChange={onFile} disabled={saving} />
+          </label>
+          {banner && (
+            <button onClick={reset} className="rounded-xl border border-border bg-card px-4 py-2 text-sm font-semibold hover:bg-muted">Repor padrão</button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function SecurityAdmin() {
+  const { user } = useAuth();
+  const [current, setCurrent] = useState("");
+  const [next, setNext] = useState("");
+  const [confirm2, setConfirm2] = useState("");
+  const [hasPin, setHasPin] = useState<boolean | null>(null);
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    getSetting<string>("admin_pin").then((v) => setHasPin(!!v));
+  }, []);
+
+  async function save() {
+    if (next.length < 4) { toast.error("PIN deve ter ao menos 4 dígitos"); return; }
+    if (next !== confirm2) { toast.error("Os PINs não coincidem"); return; }
+    setSaving(true);
+    try {
+      if (hasPin) {
+        const stored = await getSetting<string>("admin_pin");
+        if (await hashPin(current) !== stored) { toast.error("PIN atual incorreto"); setSaving(false); return; }
+      }
+      await setSetting("admin_pin", await hashPin(next));
+      sessionStorage.setItem("oko_admin_pin_ok", "1");
+      toast.success("PIN atualizado");
+      setCurrent(""); setNext(""); setConfirm2(""); setHasPin(true);
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Erro");
+    } finally { setSaving(false); }
+  }
+
+  async function remove() {
+    if (!confirm("Remover PIN de administrador?")) return;
+    const stored = await getSetting<string>("admin_pin");
+    if (await hashPin(current) !== stored) { toast.error("PIN atual incorreto"); return; }
+    await setSetting("admin_pin", null);
+    sessionStorage.removeItem("oko_admin_pin_ok");
+    toast.success("PIN removido");
+    setHasPin(false); setCurrent("");
+  }
+
+  async function sendRecovery() {
+    if (!user?.email) return;
+    const { error } = await supabase.auth.resetPasswordForEmail(user.email, {
+      redirectTo: `${window.location.origin}/auth`,
+    });
+    if (error) toast.error(error.message);
+    else toast.success("E-mail de recuperação enviado para " + user.email);
+  }
+
+  return (
+    <div className="grid gap-4 md:grid-cols-2">
+      <div className="rounded-2xl border border-border bg-card p-5">
+        <h3 className="text-lg font-bold">PIN de administrador</h3>
+        <p className="mt-1 text-xs text-muted-foreground">{hasPin ? "PIN ativo. Pode alterar ou remover a qualquer momento." : "Defina um PIN para bloquear o acesso ao painel."}</p>
+        <div className="mt-4 space-y-2">
+          {hasPin && (
+            <input value={current} onChange={(e) => setCurrent(e.target.value)} placeholder="PIN atual" type="password" inputMode="numeric" className={inputCls} />
+          )}
+          <input value={next} onChange={(e) => setNext(e.target.value)} placeholder={hasPin ? "Novo PIN" : "PIN (mínimo 4 dígitos)"} type="password" inputMode="numeric" className={inputCls} />
+          <input value={confirm2} onChange={(e) => setConfirm2(e.target.value)} placeholder="Confirmar PIN" type="password" inputMode="numeric" className={inputCls} />
+        </div>
+        <div className="mt-4 flex gap-2">
+          <button onClick={save} disabled={saving} className="rounded-xl bg-[var(--brand-blue)] px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90 disabled:opacity-50">
+            {hasPin ? "Alterar PIN" : "Definir PIN"}
+          </button>
+          {hasPin && (
+            <button onClick={remove} className="rounded-xl border border-destructive text-destructive px-4 py-2 text-sm font-semibold hover:bg-destructive/10">Remover PIN</button>
+          )}
+        </div>
+      </div>
+      <div className="rounded-2xl border border-border bg-card p-5">
+        <h3 className="text-lg font-bold">Recuperação de conta</h3>
+        <p className="mt-1 text-xs text-muted-foreground">Se esquecer o PIN ou palavra-passe, enviamos um link seguro para o e-mail da conta.</p>
+        <div className="mt-3 rounded-xl bg-muted p-3 text-sm">
+          <span className="text-xs text-muted-foreground">E-mail da conta</span>
+          <div className="font-semibold">{user?.email}</div>
+        </div>
+        <button onClick={sendRecovery} className="mt-4 rounded-xl bg-[var(--brand-green)] px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90">
+          Enviar e-mail de recuperação
+        </button>
+        <p className="mt-3 text-xs text-muted-foreground">
+          Também disponível em <Link to="/auth" className="underline">/auth</Link> ("Esqueci-me da palavra-passe").
+        </p>
+      </div>
+    </div>
   );
 }
 
