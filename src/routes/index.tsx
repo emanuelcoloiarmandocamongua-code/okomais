@@ -4,6 +4,7 @@ import heroImg from "@/assets/hero.jpg";
 import { Layout } from "@/components/Layout";
 import { ProductCard } from "@/components/ProductCard";
 import { useCategories, useProducts } from "@/lib/product-queries";
+import { useSetting } from "@/lib/site-settings";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -18,13 +19,14 @@ export const Route = createFileRoute("/")({
 function Index() {
   const { data: categories = [] } = useCategories();
   const { data: allProducts = [] } = useProducts();
+  const { data: bannerUrl } = useSetting<string>("hero_banner");
   const featured = allProducts.filter((p) => p.featured).slice(0, 8);
   const showcase = featured.length > 0 ? featured : allProducts.slice(0, 8);
   return (
     <Layout>
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 bg-[var(--gradient-hero)] opacity-95" />
-        <img src={heroImg} alt="Piscinas Intex e Bestway em Angola" width={1600} height={900} className="absolute inset-0 h-full w-full object-cover opacity-30" />
+        <img src={bannerUrl || heroImg} alt="Piscinas Intex e Bestway em Angola" width={1600} height={900} className="absolute inset-0 h-full w-full object-cover opacity-30" />
         <div className="relative mx-auto grid max-w-7xl gap-8 px-4 py-14 md:grid-cols-2 md:py-20">
           <div className="text-primary-foreground">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur">
