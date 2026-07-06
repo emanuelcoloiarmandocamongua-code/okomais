@@ -12,7 +12,7 @@ export async function getSetting<T = unknown>(key: SettingKey): Promise<T | null
 }
 
 export async function setSetting(key: SettingKey, value: unknown) {
-  const { error } = await supabase.from("site_settings").upsert({ key, value, updated_at: new Date().toISOString() });
+  const { error } = await supabase.from("site_settings").upsert({ key, value: value as never, updated_at: new Date().toISOString() });
   if (error) throw error;
 }
 
