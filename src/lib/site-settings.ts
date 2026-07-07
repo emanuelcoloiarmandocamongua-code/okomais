@@ -3,7 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 
 const SIGNED_URL_TTL = 60 * 60 * 24 * 365 * 10; // 10 years
 
-export type SettingKey = "hero_banner" | "admin_pin";
+export type SettingKey = "hero_banner";
 
 export async function getSetting<T = unknown>(key: SettingKey): Promise<T | null> {
   const { data, error } = await supabase.from("site_settings").select("value").eq("key", key).maybeSingle();
@@ -37,9 +37,25 @@ export async function uploadImage(file: File, folder = "gallery"): Promise<strin
   return data.signedUrl;
 }
 
-/** Hash a PIN string using WebCrypto SHA-256. */
-export async function hashPin(pin: string): Promise<string> {
-  const bytes = new TextEncoder().encode(pin);
-  const digest = await crypto.subtle.digest("SHA-256", bytes);
-  return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
+/** Server-verified admin PIN helpers. All PIN comparison happens in the database. */
+export async function adminPinExists(): Promise<boolean> {
+  const { data, error } = await supabase.rpc("admin_pin_exists" as never);
+  if (error) throw error;
+  return Boolean(data);
+}
+
+export async function verifyAdminPin(pin: string): Promise<boolean> {
+  const { data, error } = await supabase.rpc("verify_admin_pin" as never, { _pin: pin } as never);
+  if (error) throw error;
+  return Boolean(data);
+}
+
+export async function setAdminPinRpc(currentPin: string | null, newPin: string): Promise<void> {
+  const { error } = await supabase.rpc("set_admin_pin" as never, { _current_pin: currentPin, _new_pin: newPin } as never);
+  if (error) throw error;
+}
+
+export async function clearAdminPinRpc(currentPin: string): Promise<void> {
+  const { error } = await supabase.rpc("clear_admin_pin" as never, { _current_pin: currentPin } as never);
+  if (error) throw error;
 }
