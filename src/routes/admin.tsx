@@ -8,7 +8,7 @@ import { useAuth } from "@/lib/auth";
 import { useCategories, useProducts, type DbCategory } from "@/lib/product-queries";
 import type { Product } from "@/data/products";
 import { formatKz } from "@/lib/store";
-import { getSetting, hashPin, setSetting, uploadImage, useSetting } from "@/lib/site-settings";
+import { adminPinExists, clearAdminPinRpc, setAdminPinRpc, setSetting, uploadImage, useSetting, verifyAdminPin } from "@/lib/site-settings";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({ meta: [{ title: "Painel Admin — OKO+" }] }),
@@ -25,11 +25,14 @@ function AdminPage() {
   useEffect(() => {
     if (!isAdmin) return;
     (async () => {
-      const stored = await getSetting<string>("admin_pin");
-      if (!stored) { setPinOk(true); setPinChecking(false); return; }
-      const flag = typeof sessionStorage !== "undefined" && sessionStorage.getItem("oko_admin_pin_ok") === "1";
-      setPinOk(flag);
-      setPinChecking(false);
+      try {
+        const exists = await adminPinExists();
+        setPinOk(!exists);
+      } catch {
+        setPinOk(false);
+      } finally {
+        setPinChecking(false);
+      }
     })();
   }, [isAdmin]);
 
@@ -114,12 +117,11 @@ function PinPrompt({ onOk }: { onOk: () => void }) {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setErr("");
-    const stored = await getSetting<string>("admin_pin");
-    const h = await hashPin(pin);
-    if (h === stored) {
-      sessionStorage.setItem("oko_admin_pin_ok", "1");
-      onOk();
-    } else {
+    try {
+      const ok = await verifyAdminPin(pin);
+      if (ok) onOk();
+      else setErr("PIN incorreto");
+    } catch {
       setErr("PIN incorreto");
     }
   }
@@ -196,7 +198,7 @@ function SecurityAdmin() {
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    getSetting<string>("admin_pin").then((v) => setHasPin(!!v));
+    adminPinExists().then((v) => setHasPin(v)).catch(() => setHasPin(false));
   }, []);
 
   async function save() {
@@ -204,27 +206,23 @@ function SecurityAdmin() {
     if (next !== confirm2) { toast.error("Os PINs não coincidem"); return; }
     setSaving(true);
     try {
-      if (hasPin) {
-        const stored = await getSetting<string>("admin_pin");
-        if (await hashPin(current) !== stored) { toast.error("PIN atual incorreto"); setSaving(false); return; }
-      }
-      await setSetting("admin_pin", await hashPin(next));
-      sessionStorage.setItem("oko_admin_pin_ok", "1");
+      await setAdminPinRpc(hasPin ? current : null, next);
       toast.success("PIN atualizado");
       setCurrent(""); setNext(""); setConfirm2(""); setHasPin(true);
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Erro");
+      toast.error(e instanceof Error && e.message.includes("current pin") ? "PIN atual incorreto" : "Erro ao atualizar PIN");
     } finally { setSaving(false); }
   }
 
   async function remove() {
     if (!confirm("Remover PIN de administrador?")) return;
-    const stored = await getSetting<string>("admin_pin");
-    if (await hashPin(current) !== stored) { toast.error("PIN atual incorreto"); return; }
-    await setSetting("admin_pin", null);
-    sessionStorage.removeItem("oko_admin_pin_ok");
-    toast.success("PIN removido");
-    setHasPin(false); setCurrent("");
+    try {
+      await clearAdminPinRpc(current);
+      toast.success("PIN removido");
+      setHasPin(false); setCurrent("");
+    } catch (e) {
+      toast.error(e instanceof Error && e.message.includes("current pin") ? "PIN atual incorreto" : "Erro ao remover PIN");
+    }
   }
 
   async function sendRecovery() {
