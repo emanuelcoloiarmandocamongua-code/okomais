@@ -8,7 +8,7 @@ import { useAuth } from "@/lib/auth";
 import { useCategories, useProducts, type DbCategory } from "@/lib/product-queries";
 import type { Product } from "@/data/products";
 import { formatKz } from "@/lib/store";
-import { getSetting, hashPin, setSetting, uploadImage, useSetting } from "@/lib/site-settings";
+import { adminPinExists, clearAdminPinRpc, setAdminPinRpc, setSetting, uploadImage, useSetting, verifyAdminPin } from "@/lib/site-settings";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({ meta: [{ title: "Painel Admin — OKO+" }] }),
@@ -25,11 +25,14 @@ function AdminPage() {
   useEffect(() => {
     if (!isAdmin) return;
     (async () => {
-      const stored = await getSetting<string>("admin_pin");
-      if (!stored) { setPinOk(true); setPinChecking(false); return; }
-      const flag = typeof sessionStorage !== "undefined" && sessionStorage.getItem("oko_admin_pin_ok") === "1";
-      setPinOk(flag);
-      setPinChecking(false);
+      try {
+        const exists = await adminPinExists();
+        setPinOk(!exists);
+      } catch {
+        setPinOk(false);
+      } finally {
+        setPinChecking(false);
+      }
     })();
   }, [isAdmin]);
 
@@ -114,12 +117,11 @@ function PinPrompt({ onOk }: { onOk: () => void }) {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setErr("");
-    const stored = await getSetting<string>("admin_pin");
-    const h = await hashPin(pin);
-    if (h === stored) {
-      sessionStorage.setItem("oko_admin_pin_ok", "1");
-      onOk();
-    } else {
+    try {
+      const ok = await verifyAdminPin(pin);
+      if (ok) onOk();
+      else setErr("PIN incorreto");
+    } catch {
       setErr("PIN incorreto");
     }
   }
