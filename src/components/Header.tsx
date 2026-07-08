@@ -1,5 +1,5 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { Heart, Menu, Search, ShoppingCart, User, Shield, LogOut, X, SlidersHorizontal } from "lucide-react";
+import { Heart, Menu, Search, ShoppingCart, User, Shield, LogOut, X, SlidersHorizontal, Truck, Phone, Clock, MessageCircle, Mail, ShieldCheck, MapPin, CreditCard } from "lucide-react";
 import { useState } from "react";
 import { useStore } from "@/lib/store";
 import { useAuth } from "@/lib/auth";
@@ -32,33 +32,24 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
-      <div className="bg-[var(--brand-blue)] text-primary-foreground text-xs">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-1.5">
-          <span className="truncate">🚚 Frete disponível • Entrega ao domicílio em Luanda</span>
-          <span className="hidden sm:inline">📞 +244 955 422 203</span>
+      <div className="overflow-hidden bg-[var(--brand-blue)] text-primary-foreground text-xs">
+        <div className="flex whitespace-nowrap py-1.5 animate-marquee">
+          {[...Array(2)].map((_, dup) => (
+            <div key={dup} className="flex shrink-0 items-center gap-8 pr-8">
+              <span className="inline-flex items-center gap-1.5"><Truck className="h-3.5 w-3.5" /> Frete para toda Luanda</span>
+              <span className="inline-flex items-center gap-1.5"><Phone className="h-3.5 w-3.5" /> +244 955 422 203</span>
+              <span className="inline-flex items-center gap-1.5"><MessageCircle className="h-3.5 w-3.5" /> WhatsApp 24/7</span>
+              <span className="inline-flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" /> Seg–Sáb • 08h–20h</span>
+              <span className="inline-flex items-center gap-1.5"><Mail className="h-3.5 w-3.5" /> geral@okomais.ao</span>
+              <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5" /> Compra 100% segura</span>
+              <span className="inline-flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5" /> Entrega ao domicílio</span>
+              <span className="inline-flex items-center gap-1.5"><CreditCard className="h-3.5 w-3.5" /> Multicaixa • Transferência</span>
+            </div>
+          ))}
         </div>
       </div>
       <div className="mx-auto grid max-w-7xl grid-cols-3 items-center gap-3 px-4 py-3">
         <div className="flex items-center gap-1 justify-self-start">
-          <Link
-            to="/carrinho"
-            className="relative grid h-12 w-12 place-items-center rounded-full bg-[var(--brand-blue)] text-primary-foreground shadow-[var(--shadow-soft)] hover:opacity-90"
-            aria-label="Carrinho"
-          >
-            <ShoppingCart className="h-6 w-6" />
-            {mounted && cartCount > 0 && <Badge>{cartCount}</Badge>}
-          </Link>
-          <Link to="/favoritos" className="relative hidden h-11 w-11 place-items-center rounded-full hover:bg-muted sm:grid" aria-label="Favoritos">
-            <Heart className="h-5 w-5" />
-            {mounted && wishlist.length > 0 && <Badge>{wishlist.length}</Badge>}
-          </Link>
-        </div>
-        <Link to="/" className="justify-self-center text-center">
-          <span className="text-3xl font-black tracking-tight md:text-5xl">
-            OKO<span className="text-[var(--brand-green)]">+</span>
-          </span>
-        </Link>
-        <div className="flex items-center gap-1 justify-self-end">
           {isAdmin && (
             <Link to="/admin" className="hidden items-center gap-1 rounded-full bg-[var(--brand-green)] px-3 py-1.5 text-xs font-bold text-primary-foreground shadow-[var(--shadow-soft)] md:inline-flex" aria-label="Painel Admin">
               <Shield className="h-3.5 w-3.5" /> Admin
@@ -76,6 +67,25 @@ export function Header() {
           <button onClick={() => setOpen((o) => !o)} className="grid h-10 w-10 place-items-center rounded-full hover:bg-muted" aria-label="Menu">
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
+        </div>
+        <Link to="/" className="justify-self-center text-center">
+          <span className="text-3xl font-black tracking-tight md:text-5xl">
+            OKO<span className="text-[var(--brand-green)]">+</span>
+          </span>
+        </Link>
+        <div className="flex items-center gap-1 justify-self-end">
+          <Link to="/favoritos" className="relative hidden h-11 w-11 place-items-center rounded-full hover:bg-muted sm:grid" aria-label="Favoritos">
+            <Heart className="h-5 w-5" />
+            {mounted && wishlist.length > 0 && <Badge>{wishlist.length}</Badge>}
+          </Link>
+          <Link
+            to="/carrinho"
+            className="relative grid h-12 w-12 place-items-center rounded-full bg-[var(--brand-blue)] text-primary-foreground shadow-[var(--shadow-soft)] hover:opacity-90"
+            aria-label="Carrinho"
+          >
+            <ShoppingCart className="h-6 w-6" />
+            {mounted && cartCount > 0 && <Badge>{cartCount}</Badge>}
+          </Link>
         </div>
       </div>
 
