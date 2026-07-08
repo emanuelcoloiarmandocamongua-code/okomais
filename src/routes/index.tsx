@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BadgeCheck, MessageCircle, ShieldCheck, ShoppingBag, Truck, Sparkles } from "lucide-react";
+import { BadgeCheck, MessageCircle, ShieldCheck, ShoppingBag, Truck, Sparkles } from "lucide-react";
 import heroImg from "@/assets/hero.jpg";
 import { Layout } from "@/components/Layout";
 import { ProductCard } from "@/components/ProductCard";
