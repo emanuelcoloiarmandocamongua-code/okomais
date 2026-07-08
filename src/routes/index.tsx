@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BadgeCheck, MessageCircle, ShieldCheck, ShoppingBag, Truck, Sparkles } from "lucide-react";
+import { BadgeCheck, ChevronLeft, ChevronRight, MessageCircle, ShieldCheck, ShoppingBag, Truck, Sparkles } from "lucide-react";
+import { useEffect, useRef } from "react";
 import heroImg from "@/assets/hero.jpg";
 import { Layout } from "@/components/Layout";
 import { ProductCard } from "@/components/ProductCard";
@@ -70,26 +71,7 @@ function Index() {
       </section>
 
       {noveltyPool.length > 0 && (
-        <section className="mx-auto max-w-7xl px-4 py-6">
-          <div className="mb-4 flex items-end justify-between">
-            <h2 className="inline-flex items-center gap-2 text-2xl font-black">
-              <Sparkles className="h-5 w-5 text-[var(--brand-green)]" /> Novidades
-            </h2>
-            <Link to="/loja" className="text-sm font-semibold text-[var(--brand-blue)]">Ver mais</Link>
-          </div>
-          <div className="group overflow-hidden rounded-3xl border border-border bg-card p-3">
-            <div className="flex w-max gap-3 animate-marquee-slow group-hover:[animation-play-state:paused]">
-              {[...noveltyPool, ...noveltyPool, ...noveltyPool].map((p, i) => (
-                <Link key={`${p.id}-${i}`} to="/produto/$id" params={{ id: p.id }} className="relative block h-40 w-40 shrink-0 overflow-hidden rounded-2xl bg-muted sm:h-56 sm:w-56">
-                  <img src={p.image} alt={p.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 hover:scale-105" />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-2">
-                    <div className="line-clamp-1 text-xs font-bold text-white">{p.name}</div>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
+        <NoveltiesCarousel items={noveltyPool} />
       )}
 
       <section className="mx-auto max-w-7xl px-4 py-10">
@@ -109,5 +91,99 @@ function Index() {
       </section>
 
     </Layout>
+  );
+}
+
+function NoveltiesCarousel({ items }: { items: Array<{ id: string; name: string; image: string }> }) {
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const pausedRef = useRef(false);
+
+  useEffect(() => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
+    if (!mq.matches) return; // no auto-scroll on touch devices
+    let raf = 0;
+    let last = performance.now();
+    const speed = 30; // px/s
+    const tick = (now: number) => {
+      const dt = (now - last) / 1000;
+      last = now;
+      if (!pausedRef.current && el.scrollWidth > el.clientWidth) {
+        const max = el.scrollWidth - el.clientWidth;
+        let next = el.scrollLeft + speed * dt;
+        if (next >= max - 1) next = 0;
+        el.scrollLeft = next;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    const pause = () => { pausedRef.current = true; };
+    const resume = () => { pausedRef.current = false; };
+    el.addEventListener("mouseenter", pause);
+    el.addEventListener("mouseleave", resume);
+    el.addEventListener("focusin", pause);
+    el.addEventListener("focusout", resume);
+    return () => {
+      cancelAnimationFrame(raf);
+      el.removeEventListener("mouseenter", pause);
+      el.removeEventListener("mouseleave", resume);
+      el.removeEventListener("focusin", pause);
+      el.removeEventListener("focusout", resume);
+    };
+  }, []);
+
+  const scrollBy = (dir: 1 | -1) => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * Math.max(240, el.clientWidth * 0.8), behavior: "smooth" });
+  };
+
+  return (
+    <section className="mx-auto max-w-7xl px-4 py-6">
+      <div className="mb-4 flex items-end justify-between">
+        <h2 className="inline-flex items-center gap-2 text-2xl font-black">
+          <Sparkles className="h-5 w-5 text-[var(--brand-green)]" /> Novidades
+        </h2>
+        <Link to="/loja" className="text-sm font-semibold text-[var(--brand-blue)]">Ver mais</Link>
+      </div>
+      <div className="relative rounded-3xl border border-border bg-card p-3">
+        <button
+          type="button"
+          onClick={() => scrollBy(-1)}
+          aria-label="Anterior"
+          className="absolute left-2 top-1/2 z-10 hidden -translate-y-1/2 rounded-full bg-background/90 p-2 shadow-md hover:bg-background md:inline-flex"
+        >
+          <ChevronLeft className="h-5 w-5" />
+        </button>
+        <button
+          type="button"
+          onClick={() => scrollBy(1)}
+          aria-label="Seguinte"
+          className="absolute right-2 top-1/2 z-10 hidden -translate-y-1/2 rounded-full bg-background/90 p-2 shadow-md hover:bg-background md:inline-flex"
+        >
+          <ChevronRight className="h-5 w-5" />
+        </button>
+        <div
+          ref={scrollerRef}
+          className="flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          style={{ WebkitOverflowScrolling: "touch", overscrollBehaviorX: "contain" }}
+        >
+          {items.map((p) => (
+            <Link
+              key={p.id}
+              to="/produto/$id"
+              params={{ id: p.id }}
+              className="relative block h-40 w-40 shrink-0 snap-start overflow-hidden rounded-2xl bg-muted sm:h-56 sm:w-56"
+            >
+              <img src={p.image} alt={p.name} loading="lazy" draggable={false} className="pointer-events-none h-full w-full object-cover transition-transform duration-500 hover:scale-105" />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-2">
+                <div className="line-clamp-1 text-xs font-bold text-white">{p.name}</div>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
