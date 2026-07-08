@@ -164,3 +164,16 @@
   outline: none;
   &:focus { border-color: var(--brand-blue); }
 }
+
+@keyframes oko-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@utility animate-marquee {
+  animation: oko-marquee 30s linear infinite;
+}
+
+@utility animate-marquee-slow {
+  animation: oko-marquee 45s linear infinite;
+}
