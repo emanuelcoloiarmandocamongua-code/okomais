@@ -29,7 +29,7 @@ function Checkout() {
       `*Itens:*\n${items}\n\n*Subtotal:* ${formatKz(subtotal)}\n*Frete:* ${shipping === 0 ? "Grátis" : formatKz(shipping)}\n` +
       (discount ? `*Desconto:* -${formatKz(discount)}\n` : "") +
       `*Total:* ${formatKz(total)}`;
-    const url = `https://wa.me/244955422203?text=${encodeURIComponent(msg)}`;
+    const url = `https://wa.me/244935001937?text=${encodeURIComponent(msg)}`;
     try { localStorage.setItem("oko_last_order", JSON.stringify({ orderId, total, date: new Date().toISOString() })); } catch {}
     clearCart();
     window.open(url, "_blank");

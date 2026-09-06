@@ -37,7 +37,7 @@ export function Header() {
           {[...Array(2)].map((_, dup) => (
             <div key={dup} className="flex shrink-0 items-center gap-8 pr-8">
               <span className="inline-flex items-center gap-1.5"><Truck className="h-3.5 w-3.5" /> Frete para toda Luanda</span>
-              <span className="inline-flex items-center gap-1.5"><Phone className="h-3.5 w-3.5" /> +244 955 422 203</span>
+              <span className="inline-flex items-center gap-1.5"><Phone className="h-3.5 w-3.5" /> +244 935 001 937</span>
               <span className="inline-flex items-center gap-1.5"><MessageCircle className="h-3.5 w-3.5" /> WhatsApp 24/7</span>
               <span className="inline-flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" /> Seg–Sáb • 08h–20h</span>
               <span className="inline-flex items-center gap-1.5"><Mail className="h-3.5 w-3.5" /> geral@okomais.ao</span>

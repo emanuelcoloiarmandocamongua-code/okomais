@@ -5,7 +5,7 @@ import { Layout } from "@/components/Layout";
 import { whatsappLink } from "@/components/WhatsAppButton";
 
 export const Route = createFileRoute("/contactos")({
-  head: () => ({ meta: [{ title: "Contactos — OKO+" }, { name: "description", content: "Fale com a OKO+. Encomendas: +244 955 422 203." }] }),
+  head: () => ({ meta: [{ title: "Contactos — OKO+" }, { name: "description", content: "Fale com a OKO+. Encomendas: +244 935 001 937." }] }),
   component: Contact,
 });
 
@@ -25,7 +25,7 @@ function Contact() {
         <p className="mt-2 text-muted-foreground">Estamos à sua disposição. Fale connosco pelo canal que preferir.</p>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           <div className="space-y-3">
-            <Info icon={<Phone className="h-4 w-4" />} title="Telefone / WhatsApp" value="+244 955 422 203" />
+            <Info icon={<Phone className="h-4 w-4" />} title="Telefone / WhatsApp" value="+244 935 001 937" />
             <Info icon={<Mail className="h-4 w-4" />} title="E-mail" value="ola@okoplus.ao" />
             <Info icon={<MapPin className="h-4 w-4" />} title="Localização" value="Luanda, Angola" />
             <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[var(--whatsapp)] px-5 py-3 text-sm font-bold text-white">
