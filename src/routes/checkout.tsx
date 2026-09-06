@@ -1,8 +1,11 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
+import { toast } from "sonner";
 import { Layout } from "@/components/Layout";
 import { whatsappLink } from "@/components/WhatsAppButton";
+import { buildContractPdf, downloadBlob, shareContract } from "@/lib/contract-pdf";
 import { calcShipping, formatKz, getCouponDiscount, useStore } from "@/lib/store";
+
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({ meta: [{ title: "Finalizar compra — OKO+" }] }),
@@ -19,22 +22,48 @@ function Checkout() {
   const discount = subtotal * getCouponDiscount(coupon);
   const total = subtotal - discount + shipping;
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const orderId = "OKO" + Math.floor(100000 + Math.random() * 900000);
+    const date = new Date();
     const items = cart.map((x) => `• ${x.qty}× ${x.product.name} — ${formatKz(x.product.price * x.qty)}`).join("\n");
     const msg =
       `Olá OKO+, gostaria de confirmar a minha encomenda *${orderId}*.\n\n` +
       `*Cliente:* ${form.nome}\n*Telefone:* ${form.telefone}\n*Endereço:* ${form.endereco}\n*Pagamento:* ${form.pagamento}\n\n` +
       `*Itens:*\n${items}\n\n*Subtotal:* ${formatKz(subtotal)}\n*Frete:* ${shipping === 0 ? "Grátis" : formatKz(shipping)}\n` +
       (discount ? `*Desconto:* -${formatKz(discount)}\n` : "") +
-      `*Total:* ${formatKz(total)}`;
-    const url = `https://wa.me/244955422203?text=${encodeURIComponent(msg)}`;
-    try { localStorage.setItem("oko_last_order", JSON.stringify({ orderId, total, date: new Date().toISOString() })); } catch {}
+      `*Total:* ${formatKz(total)}\n\n` +
+      `📄 Contrato da encomenda em PDF: *Contrato-${orderId}.pdf* (anexado nesta conversa).`;
+
+    let shared = false;
+    try {
+      const { blob, filename } = await buildContractPdf({
+        orderId,
+        date,
+        nome: form.nome,
+        telefone: form.telefone,
+        endereco: form.endereco,
+        zona: form.zona,
+        pagamento: form.pagamento,
+        items: cart.map((x) => ({ name: x.product.name, qty: x.qty, price: x.product.price })),
+        subtotal,
+        shipping,
+        total,
+      });
+      downloadBlob(blob, filename);
+      shared = await shareContract(blob, filename, msg);
+      toast.success("Contrato em PDF gerado", { description: filename });
+    } catch {
+      toast.error("Não foi possível gerar o contrato em PDF");
+    }
+
+    const url = `https://wa.me/244935001937?text=${encodeURIComponent(msg)}`;
+    try { localStorage.setItem("oko_last_order", JSON.stringify({ orderId, total, date: date.toISOString() })); } catch {}
     clearCart();
-    window.open(url, "_blank");
+    if (!shared) window.open(url, "_blank");
     navigate({ to: "/rastreamento", search: { id: orderId } as never });
   };
+
 
   if (cart.length === 0) {
     return (
