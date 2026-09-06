@@ -22,14 +22,14 @@ function Checkout() {
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     const orderId = "OKO" + Math.floor(100000 + Math.random() * 900000);
-    const items = cart.map((x) => `• ${x.qty}× ${x.product.name} — ${formatKz(x.product.price * x.qty)}`).join("%0A");
+    const items = cart.map((x) => `• ${x.qty}× ${x.product.name} — ${formatKz(x.product.price * x.qty)}`).join("\n");
     const msg =
-      `Olá OKO+, gostaria de confirmar a minha encomenda *${orderId}*.%0A%0A` +
-      `*Cliente:* ${form.nome}%0A*Telefone:* ${form.telefone}%0A*Endereço:* ${form.endereco}%0A*Pagamento:* ${form.pagamento}%0A%0A` +
-      `*Itens:*%0A${items}%0A%0A*Subtotal:* ${formatKz(subtotal)}%0A*Frete:* ${shipping === 0 ? "Grátis" : formatKz(shipping)}%0A` +
-      (discount ? `*Desconto:* -${formatKz(discount)}%0A` : "") +
+      `Olá OKO+, gostaria de confirmar a minha encomenda *${orderId}*.\n\n` +
+      `*Cliente:* ${form.nome}\n*Telefone:* ${form.telefone}\n*Endereço:* ${form.endereco}\n*Pagamento:* ${form.pagamento}\n\n` +
+      `*Itens:*\n${items}\n\n*Subtotal:* ${formatKz(subtotal)}\n*Frete:* ${shipping === 0 ? "Grátis" : formatKz(shipping)}\n` +
+      (discount ? `*Desconto:* -${formatKz(discount)}\n` : "") +
       `*Total:* ${formatKz(total)}`;
-    const url = `https://wa.me/244955422203?text=${msg}`;
+    const url = `https://wa.me/244955422203?text=${encodeURIComponent(msg)}`;
     try { localStorage.setItem("oko_last_order", JSON.stringify({ orderId, total, date: new Date().toISOString() })); } catch {}
     clearCart();
     window.open(url, "_blank");
