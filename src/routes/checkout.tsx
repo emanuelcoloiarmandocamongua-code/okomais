@@ -1,8 +1,11 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
+import { toast } from "sonner";
 import { Layout } from "@/components/Layout";
 import { whatsappLink } from "@/components/WhatsAppButton";
+import { buildContractPdf, downloadBlob, shareContract } from "@/lib/contract-pdf";
 import { calcShipping, formatKz, getCouponDiscount, useStore } from "@/lib/store";
+
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({ meta: [{ title: "Finalizar compra — OKO+" }] }),
