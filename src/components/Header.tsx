@@ -108,19 +108,22 @@ export function Header() {
         </div>
       </nav>
 
-      <div className="border-t border-border bg-background">
-        <form onSubmit={submit} className="mx-auto max-w-7xl px-4 py-2">
-          <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+      <div className="bg-background">
+        <form onSubmit={submit} className="mx-auto max-w-7xl px-4 pb-3">
+          <div className="flex overflow-hidden rounded-sm">
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Pesquisar produtos..."
-              className="h-10 w-full rounded-full border border-border bg-muted/40 pl-10 pr-4 text-sm outline-none focus:border-[var(--brand-blue)] focus:bg-background"
+              placeholder="Procurar..."
+              className="h-12 w-full bg-muted px-4 text-base outline-none placeholder:text-muted-foreground"
             />
+            <button type="submit" aria-label="Procurar" className="grid w-16 shrink-0 place-items-center bg-[var(--brand-blue)] text-primary-foreground">
+              <Search className="h-5 w-5" />
+            </button>
           </div>
         </form>
       </div>
+
 
       <div className="border-t border-border bg-muted/30">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-4 py-2 text-xs">
