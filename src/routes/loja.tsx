@@ -17,7 +17,7 @@ export const Route = createFileRoute("/loja")({
 });
 
 function Loja() {
-  const { q, cat } = Route.useSearch();
+  const { q, cat, sort } = Route.useSearch();
   const navigate = Route.useNavigate();
   const { data: categories = [] } = useCategories();
   const { data: products = [], isLoading } = useProducts();
