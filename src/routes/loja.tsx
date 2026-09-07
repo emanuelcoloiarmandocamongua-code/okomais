@@ -24,12 +24,18 @@ function Loja() {
 
   const filtered = useMemo(() => {
     const ql = (q ?? "").trim().toLowerCase();
-    return products.filter((p) => {
+    const list = products.filter((p) => {
       if (cat && p.category !== cat) return false;
       if (ql && !p.name.toLowerCase().includes(ql) && !p.description.toLowerCase().includes(ql)) return false;
       return true;
     });
-  }, [q, cat, products]);
+    const sorted = [...list];
+    if (sort === "price-asc") sorted.sort((a, b) => a.price - b.price);
+    else if (sort === "price-desc") sorted.sort((a, b) => b.price - a.price);
+    else if (sort === "name") sorted.sort((a, b) => a.name.localeCompare(b.name, "pt"));
+    else if (sort === "newest") sorted.reverse();
+    return sorted;
+  }, [q, cat, sort, products]);
 
   return (
     <Layout>
