@@ -4,12 +4,13 @@ import { Layout } from "@/components/Layout";
 import { ProductCard } from "@/components/ProductCard";
 import { useCategories, useProducts } from "@/lib/product-queries";
 
-type Search = { q?: string; cat?: string };
+type Search = { q?: string; cat?: string; sort?: string };
 
 export const Route = createFileRoute("/loja")({
   validateSearch: (s: Record<string, unknown>): Search => ({
     q: typeof s.q === "string" ? s.q : undefined,
     cat: typeof s.cat === "string" ? s.cat : undefined,
+    sort: typeof s.sort === "string" ? s.sort : undefined,
   }),
   head: () => ({ meta: [{ title: "Loja — OKO+" }, { name: "description", content: "Explore todos os produtos da OKO+." }] }),
   component: Loja,
