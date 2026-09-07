@@ -48,13 +48,13 @@ function Loja() {
 
         <div className="mt-5 flex flex-wrap gap-2">
           <button
-            onClick={() => navigate({ search: { q } as never })}
+            onClick={() => navigate({ search: { q, sort } as never })}
             className={`rounded-full border px-3 py-1.5 text-xs font-semibold ${!cat ? "border-[var(--brand-blue)] bg-[var(--brand-blue)] text-primary-foreground" : "border-border bg-card"}`}
           >Todas</button>
           {categories.map((c) => (
             <button
               key={c.slug}
-              onClick={() => navigate({ search: { q, cat: c.slug } as never })}
+              onClick={() => navigate({ search: { q, cat: c.slug, sort } as never })}
               className={`rounded-full border px-3 py-1.5 text-xs font-semibold ${cat === c.slug ? "border-[var(--brand-blue)] bg-[var(--brand-blue)] text-primary-foreground" : "border-border bg-card"}`}
             >{c.icon} {c.name}</button>
           ))}
