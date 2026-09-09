@@ -1,3 +1,4 @@
+import { loadLogoDataUrl } from "./pdf-logo";
 import { formatKz } from "./store";
 
 export type ContractData = {
@@ -25,10 +26,18 @@ export async function buildContractPdf(d: ContractData): Promise<{ blob: Blob; f
 
   doc.setFillColor(11, 108, 214);
   doc.rect(0, 0, W, 90, "F");
+  const logo = await loadLogoDataUrl();
+  if (logo) {
+    doc.setFillColor(255, 255, 255);
+    doc.roundedRect(M - 8, 16, 124, 58, 8, 8, "F");
+    try { doc.addImage(logo, "PNG", M, 24, 108, 42, undefined, "FAST"); } catch { /* ignora */ }
+  } else {
+    doc.setTextColor(255, 255, 255);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(28);
+    doc.text("OKO+", M, 52);
+  }
   doc.setTextColor(255, 255, 255);
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(28);
-  doc.text("OKO+", M, 52);
   doc.setFontSize(11);
   doc.setFont("helvetica", "normal");
   doc.text("Contrato de Encomenda", M, 72);

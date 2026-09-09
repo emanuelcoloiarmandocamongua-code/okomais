@@ -3,6 +3,8 @@ import { Heart, MessageCircle, ShieldCheck, ShoppingCart, Star, Truck } from "lu
 import { useState } from "react";
 import { Layout } from "@/components/Layout";
 import { RelatedCarousel } from "@/components/RelatedCarousel";
+import { SaleDocButton } from "@/components/SaleDocButton";
+import { ShareProduct } from "@/components/ShareProduct";
 import { whatsappLink } from "@/components/WhatsAppButton";
 import { sampleReviews } from "@/data/products";
 import { useProduct, useProducts } from "@/lib/product-queries";
@@ -106,6 +108,11 @@ function Detail() {
               <button onClick={() => toggleWish(product.id)} aria-label="Favoritos" className="grid h-12 w-12 place-items-center rounded-full border border-border hover:bg-muted">
                 <Heart className={`h-5 w-5 ${wished ? "fill-[var(--brand-blue)] text-[var(--brand-blue)]" : ""}`} />
               </button>
+            </div>
+
+            <div className="mt-3 flex flex-wrap gap-3">
+              <SaleDocButton product={product} />
+              <ShareProduct product={product} />
             </div>
 
             <div className="mt-6 grid gap-2 text-sm">
