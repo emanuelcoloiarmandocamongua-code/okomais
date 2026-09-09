@@ -1,5 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Eye, Heart, Plus } from "lucide-react";
+import { ShareProduct } from "@/components/ShareProduct";
 import type { Product } from "@/data/products";
 import { formatKz, useEffectiveProduct, useStore } from "@/lib/store";
 
@@ -38,14 +39,17 @@ export function ProductCard({ product: raw }: { product: Product }) {
             <Eye className="h-5 w-5" />
           </button>
         </div>
-        <button
-          type="button"
-          onClick={() => toggleWish(product.id)}
-          aria-label="Adicionar aos favoritos"
-          className="absolute left-2 top-2 grid h-9 w-9 place-items-center rounded-full bg-background/90 shadow-sm hover:bg-background"
-        >
-          <Heart className={`h-4 w-4 ${wished ? "fill-[var(--brand-blue)] text-[var(--brand-blue)]" : "text-foreground"}`} />
-        </button>
+        <div className="absolute left-2 top-2 flex flex-col gap-2">
+          <button
+            type="button"
+            onClick={() => toggleWish(product.id)}
+            aria-label="Adicionar aos favoritos"
+            className="grid h-9 w-9 place-items-center rounded-full bg-background/90 shadow-sm hover:bg-background"
+          >
+            <Heart className={`h-4 w-4 ${wished ? "fill-[var(--brand-blue)] text-[var(--brand-blue)]" : "text-foreground"}`} />
+          </button>
+          <ShareProduct product={product} compact />
+        </div>
       </div>
       <div className="flex flex-1 flex-col gap-1 border-t border-border p-3">
         <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">OKO+</span>
