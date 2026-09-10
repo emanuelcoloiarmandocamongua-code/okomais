@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { Layout } from "@/components/Layout";
 import { whatsappLink } from "@/components/WhatsAppButton";
 import { buildContractPdf, downloadBlob, shareContract } from "@/lib/contract-pdf";
+import { createOrder } from "@/lib/orders";
 import { calcShipping, formatKz, getCouponDiscount, useStore } from "@/lib/store";
 
 
