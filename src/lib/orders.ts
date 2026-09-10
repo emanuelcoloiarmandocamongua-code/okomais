@@ -1,0 +1,88 @@
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+
+export type OrderStatus = "pendente" | "paga" | "cancelada";
+
+export type OrderItem = { name: string; qty: number; price: number };
+
+export type Order = {
+  id: string;
+  code: string;
+  customer_name: string;
+  customer_phone: string;
+  customer_address: string | null;
+  zone: string;
+  payment_method: string;
+  items: OrderItem[];
+  subtotal: number;
+  shipping: number;
+  total: number;
+  status: OrderStatus;
+  notes: string | null;
+  created_at: string;
+};
+
+export const statusLabel: Record<OrderStatus, string> = {
+  pendente: "Pendente",
+  paga: "Paga",
+  cancelada: "Cancelada",
+};
+
+type Row = Omit<Order, "items" | "subtotal" | "shipping" | "total" | "status"> & {
+  items: unknown;
+  subtotal: number | string;
+  shipping: number | string;
+  total: number | string;
+  status: string;
+};
+
+function mapOrder(r: Row): Order {
+  return {
+    ...r,
+    items: Array.isArray(r.items) ? (r.items as OrderItem[]) : [],
+    subtotal: Number(r.subtotal),
+    shipping: Number(r.shipping),
+    total: Number(r.total),
+    status: (["pendente", "paga", "cancelada"].includes(r.status) ? r.status : "pendente") as OrderStatus,
+  };
+}
+
+export function useOrders() {
+  return useQuery({
+    queryKey: ["orders"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("orders")
+        .select("*")
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      return (data as unknown as Row[]).map(mapOrder);
+    },
+  });
+}
+
+export async function updateOrderStatus(id: string, status: OrderStatus) {
+  const { error } = await supabase.from("orders").update({ status }).eq("id", id);
+  if (error) throw error;
+}
+
+export async function deleteOrder(id: string) {
+  const { error } = await supabase.from("orders").delete().eq("id", id);
+  if (error) throw error;
+}
+
+export async function createOrder(input: {
+  code: string;
+  customer_name: string;
+  customer_phone: string;
+  customer_address: string;
+  zone: string;
+  payment_method: string;
+  items: OrderItem[];
+  subtotal: number;
+  shipping: number;
+  total: number;
+}) {
+  const { error } = await supabase.from("orders").insert({ ...input, status: "pendente" });
+  if (error) throw error;
+}

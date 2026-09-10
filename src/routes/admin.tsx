@@ -1,7 +1,8 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { Pencil, Plus, Trash2, LogOut, Package, Tag, Image as ImageIcon, KeyRound, Upload, X } from "lucide-react";
+import { Pencil, Plus, Trash2, LogOut, LayoutDashboard, Package, Tag, Image as ImageIcon, KeyRound, Upload, X } from "lucide-react";
+import { AdminDashboard } from "@/components/AdminDashboard";
 import { Layout } from "@/components/Layout";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
@@ -18,7 +19,7 @@ export const Route = createFileRoute("/admin")({
 function AdminPage() {
   const { user, isAdmin, loading, signOut } = useAuth();
   const navigate = useNavigate();
-  const [tab, setTab] = useState<"products" | "categories" | "appearance" | "security">("products");
+  const [tab, setTab] = useState<"dashboard" | "products" | "categories" | "appearance" | "security">("dashboard");
   const [pinOk, setPinOk] = useState(false);
   const [pinChecking, setPinChecking] = useState(true);
 
@@ -83,7 +84,11 @@ function AdminPage() {
           </button>
         </div>
 
-        <div className="mb-5 inline-flex rounded-xl border border-border bg-card p-1">
+        <div className="mb-5 inline-flex flex-wrap rounded-xl border border-border bg-card p-1">
+          <button
+            onClick={() => setTab("dashboard")}
+            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold ${tab === "dashboard" ? "bg-[var(--brand-blue)] text-primary-foreground" : "hover:bg-muted"}`}
+          ><LayoutDashboard className="h-4 w-4" /> Dashboard</button>
           <button
             onClick={() => setTab("products")}
             className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold ${tab === "products" ? "bg-[var(--brand-blue)] text-primary-foreground" : "hover:bg-muted"}`}
@@ -102,6 +107,7 @@ function AdminPage() {
           ><KeyRound className="h-4 w-4" /> Segurança</button>
         </div>
 
+        {tab === "dashboard" && <AdminDashboard />}
         {tab === "products" && <ProductsAdmin />}
         {tab === "categories" && <CategoriesAdmin />}
         {tab === "appearance" && <AppearanceAdmin />}

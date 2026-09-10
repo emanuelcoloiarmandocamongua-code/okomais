@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { Layout } from "@/components/Layout";
 import { whatsappLink } from "@/components/WhatsAppButton";
 import { buildContractPdf, downloadBlob, shareContract } from "@/lib/contract-pdf";
+import { createOrder } from "@/lib/orders";
 import { calcShipping, formatKz, getCouponDiscount, useStore } from "@/lib/store";
 
 
@@ -34,6 +35,23 @@ function Checkout() {
       (discount ? `*Desconto:* -${formatKz(discount)}\n` : "") +
       `*Total:* ${formatKz(total)}\n\n` +
       `📄 Contrato da encomenda em PDF: *Contrato-${orderId}.pdf* (anexado nesta conversa).`;
+
+    try {
+      await createOrder({
+        code: orderId,
+        customer_name: form.nome,
+        customer_phone: form.telefone,
+        customer_address: form.endereco,
+        zone: form.zona,
+        payment_method: form.pagamento,
+        items: cart.map((x) => ({ name: x.product.name, qty: x.qty, price: x.product.price })),
+        subtotal,
+        shipping,
+        total,
+      });
+    } catch {
+      /* a encomenda segue por WhatsApp mesmo se o registo falhar */
+    }
 
     let shared = false;
     try {
