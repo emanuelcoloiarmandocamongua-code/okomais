@@ -41,6 +41,60 @@ export type Database = {
         }
         Relationships: []
       }
+      orders: {
+        Row: {
+          code: string
+          created_at: string
+          customer_address: string | null
+          customer_name: string
+          customer_phone: string
+          id: string
+          items: Json
+          notes: string | null
+          payment_method: string
+          shipping: number
+          status: string
+          subtotal: number
+          total: number
+          updated_at: string
+          zone: string
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          customer_address?: string | null
+          customer_name: string
+          customer_phone: string
+          id?: string
+          items?: Json
+          notes?: string | null
+          payment_method?: string
+          shipping?: number
+          status?: string
+          subtotal?: number
+          total?: number
+          updated_at?: string
+          zone?: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          customer_address?: string | null
+          customer_name?: string
+          customer_phone?: string
+          id?: string
+          items?: Json
+          notes?: string | null
+          payment_method?: string
+          shipping?: number
+          status?: string
+          subtotal?: number
+          total?: number
+          updated_at?: string
+          zone?: string
+        }
+        Relationships: []
+      }
       products: {
         Row: {
           active: boolean
