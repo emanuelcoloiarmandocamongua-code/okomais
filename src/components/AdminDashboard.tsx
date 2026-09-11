@@ -4,6 +4,7 @@ import {
   BarChart3,
   CheckCircle2,
   Clock,
+  FileDown,
   FileSpreadsheet,
   FileText,
   Package,
@@ -12,12 +13,22 @@ import {
 } from "lucide-react";
 import {
   deleteOrder,
+  markReportGenerated,
   statusLabel,
   updateOrderStatus,
   useOrders,
   type Order,
   type OrderStatus,
 } from "@/lib/orders";
+import {
+  buildOrderDocx,
+  customerWhatsappLink,
+  downloadDocx,
+  openDocx,
+  printOrderReport,
+  shareDocx,
+  whatsappOrderMessage,
+} from "@/lib/sale-docx";
 import { exportSalesPdf, exportSalesXlsx, summarize, topProducts } from "@/lib/reports";
 import { formatKz } from "@/lib/store";
 
