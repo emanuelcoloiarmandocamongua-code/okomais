@@ -46,12 +46,16 @@ export type Database = {
           code: string
           created_at: string
           customer_address: string | null
+          customer_email: string | null
           customer_name: string
           customer_phone: string
           id: string
           items: Json
           notes: string | null
           payment_method: string
+          province: string | null
+          report_filename: string | null
+          report_generated_at: string | null
           shipping: number
           status: string
           subtotal: number
@@ -63,12 +67,16 @@ export type Database = {
           code: string
           created_at?: string
           customer_address?: string | null
+          customer_email?: string | null
           customer_name: string
           customer_phone: string
           id?: string
           items?: Json
           notes?: string | null
           payment_method?: string
+          province?: string | null
+          report_filename?: string | null
+          report_generated_at?: string | null
           shipping?: number
           status?: string
           subtotal?: number
@@ -80,12 +88,16 @@ export type Database = {
           code?: string
           created_at?: string
           customer_address?: string | null
+          customer_email?: string | null
           customer_name?: string
           customer_phone?: string
           id?: string
           items?: Json
           notes?: string | null
           payment_method?: string
+          province?: string | null
+          report_filename?: string | null
+          report_generated_at?: string | null
           shipping?: number
           status?: string
           subtotal?: number

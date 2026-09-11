@@ -8,6 +8,13 @@
       "when": 1789024636373,
       "tag": "0000_create_orders",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1789122169462,
+      "tag": "0001_order_report_fields",
+      "breakpoints": true
     }
   ]
 }
