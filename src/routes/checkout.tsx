@@ -127,7 +127,19 @@ function Checkout() {
           <div className="space-y-4 rounded-2xl border border-border bg-card p-5">
             <Field label="Nome completo" value={form.nome} onChange={(v) => setForm({ ...form, nome: v })} required />
             <Field label="Telefone (WhatsApp)" value={form.telefone} onChange={(v) => setForm({ ...form, telefone: v })} required placeholder="+244 ..." />
+            <Field label="E-mail (opcional)" value={form.email} onChange={(v) => setForm({ ...form, email: v })} placeholder="nome@email.com" />
             <Field label="Endereço de entrega" value={form.endereco} onChange={(v) => setForm({ ...form, endereco: v })} required />
+            <Field label="Província / cidade" value={form.provincia} onChange={(v) => setForm({ ...form, provincia: v })} required />
+            <div>
+              <label className="text-xs font-semibold text-muted-foreground">Observações (opcional)</label>
+              <textarea
+                value={form.observacoes}
+                onChange={(e) => setForm({ ...form, observacoes: e.target.value })}
+                rows={3}
+                placeholder="Referência da morada, horário de entrega..."
+                className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none focus:border-[var(--brand-blue)]"
+              />
+            </div>
             <div>
               <label className="text-xs font-semibold text-muted-foreground">Zona</label>
               <div className="mt-1 grid grid-cols-2 gap-2">
