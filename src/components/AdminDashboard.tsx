@@ -197,6 +197,7 @@ export function AdminDashboard() {
                 <th className="p-3">Itens</th>
                 <th className="p-3">Total</th>
                 <th className="p-3">Estado</th>
+                <th className="p-3">Relatório</th>
                 <th className="p-3"></th>
               </tr>
             </thead>
