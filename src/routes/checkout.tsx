@@ -45,22 +45,37 @@ function Checkout() {
       `*Total:* ${formatKz(total)}\n\n` +
       `📄 Contrato da encomenda em PDF: *Contrato-${orderId}.pdf* (anexado nesta conversa).`;
 
+    let order: Order | null = null;
     try {
-      await createOrder({
+      order = await createOrder({
         code: orderId,
         customer_name: form.nome,
         customer_phone: form.telefone,
+        customer_email: form.email.trim() || null,
         customer_address: form.endereco,
+        province: form.provincia.trim() || null,
         zone: form.zona,
         payment_method: form.pagamento,
         items: cart.map((x) => ({ name: x.product.name, qty: x.qty, price: x.product.price })),
         subtotal,
         shipping,
         total,
+        notes: form.observacoes.trim() || null,
       });
     } catch {
       /* a encomenda segue por WhatsApp mesmo se o registo falhar */
     }
+
+    if (order) {
+      try {
+        const { blob, filename } = await buildOrderDocx(order);
+        downloadDocx(blob, filename);
+        toast.success("Relatório da compra gerado (Word)", { description: filename });
+      } catch {
+        toast.error("Não foi possível gerar o relatório em Word");
+      }
+    }
+
 
     let shared = false;
     try {
