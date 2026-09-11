@@ -10,7 +10,9 @@ export type Order = {
   code: string;
   customer_name: string;
   customer_phone: string;
+  customer_email: string | null;
   customer_address: string | null;
+  province: string | null;
   zone: string;
   payment_method: string;
   items: OrderItem[];
@@ -19,6 +21,8 @@ export type Order = {
   total: number;
   status: OrderStatus;
   notes: string | null;
+  report_generated_at: string | null;
+  report_filename: string | null;
   created_at: string;
 };
 
