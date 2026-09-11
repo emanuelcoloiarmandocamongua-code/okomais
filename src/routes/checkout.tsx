@@ -16,7 +16,16 @@ export const Route = createFileRoute("/checkout")({
 function Checkout() {
   const { cart, coupon, clearCart } = useStore();
   const navigate = useNavigate();
-  const [form, setForm] = useState({ nome: "", telefone: "", endereco: "", zona: "luanda" as "luanda" | "fora", pagamento: "transferencia" });
+  const [form, setForm] = useState({
+    nome: "",
+    telefone: "",
+    email: "",
+    endereco: "",
+    provincia: "Luanda",
+    observacoes: "",
+    zona: "luanda" as "luanda" | "fora",
+    pagamento: "transferencia",
+  });
 
   const subtotal = cart.reduce((s, x) => s + x.product.price * x.qty, 0);
   const shipping = calcShipping(subtotal, form.zona);
