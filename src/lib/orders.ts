@@ -10,7 +10,9 @@ export type Order = {
   code: string;
   customer_name: string;
   customer_phone: string;
+  customer_email: string | null;
   customer_address: string | null;
+  province: string | null;
   zone: string;
   payment_method: string;
   items: OrderItem[];
@@ -19,6 +21,8 @@ export type Order = {
   total: number;
   status: OrderStatus;
   notes: string | null;
+  report_generated_at: string | null;
+  report_filename: string | null;
   created_at: string;
 };
 
@@ -71,18 +75,40 @@ export async function deleteOrder(id: string) {
   if (error) throw error;
 }
 
-export async function createOrder(input: {
+export async function markReportGenerated(id: string, filename: string) {
+  const { error } = await supabase
+    .from("orders")
+    .update({ report_generated_at: new Date().toISOString(), report_filename: filename })
+    .eq("id", id);
+  if (error) throw error;
+}
+
+export type NewOrder = {
   code: string;
   customer_name: string;
   customer_phone: string;
+  customer_email: string | null;
   customer_address: string;
+  province: string | null;
   zone: string;
   payment_method: string;
   items: OrderItem[];
   subtotal: number;
   shipping: number;
   total: number;
-}) {
+  notes: string | null;
+};
+
+/** Regista a encomenda e devolve-a já montada (o cliente anónimo não pode reler a linha). */
+export async function createOrder(input: NewOrder): Promise<Order> {
   const { error } = await supabase.from("orders").insert({ ...input, status: "pendente" });
   if (error) throw error;
+  return {
+    id: input.code,
+    ...input,
+    status: "pendente",
+    report_generated_at: null,
+    report_filename: null,
+    created_at: new Date().toISOString(),
+  };
 }
