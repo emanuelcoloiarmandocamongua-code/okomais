@@ -220,6 +220,9 @@ export function AdminDashboard() {
                     <span className={`rounded-full px-2 py-1 text-xs font-bold ${statusStyle[o.status]}`}>{statusLabel[o.status]}</span>
                   </td>
                   <td className="p-3">
+                    <ReportCell key={`${o.id}-${o.status}`} order={o} onGenerated={() => refetch()} />
+                  </td>
+                  <td className="p-3">
                     <div className="flex flex-wrap justify-end gap-1">
                       {o.status !== "paga" && (
                         <button onClick={() => setStatus(o, "paga")} className="rounded-lg border border-border px-2 py-1 text-xs font-semibold hover:bg-muted">Marcar paga</button>
