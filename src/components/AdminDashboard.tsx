@@ -233,6 +233,80 @@ export function AdminDashboard() {
   );
 }
 
+function ReportCell({ order, onGenerated }: { order: Order; onGenerated: () => void }) {
+  const [busy, setBusy] = useState(false);
+  const [doc, setDoc] = useState<{ blob: Blob; filename: string } | null>(null);
+  const generated = Boolean(order.report_generated_at) || Boolean(doc);
+
+  async function ensure() {
+    if (doc) return doc;
+    const built = await buildOrderDocx(order);
+    setDoc(built);
+    if (!order.report_generated_at) {
+      try {
+        await markReportGenerated(order.id, built.filename);
+        onGenerated();
+      } catch {
+        /* mantém o documento mesmo sem registo */
+      }
+    }
+    return built;
+  }
+
+  async function run(action: "open" | "download" | "whatsapp" | "print" | "generate") {
+    if (busy) return;
+    setBusy(true);
+    try {
+      if (action === "print") {
+        await ensure();
+        if (!printOrderReport(order)) toast.error("Permita as janelas emergentes para imprimir");
+        return;
+      }
+      const built = await ensure();
+      if (action === "generate") {
+        toast.success("RELATÓRIO DA COMPRA GERADO", { description: built.filename });
+      } else if (action === "open") {
+        openDocx(built.blob);
+      } else if (action === "download") {
+        downloadDocx(built.blob, built.filename);
+      } else {
+        const shared = await shareDocx(built.blob, built.filename, whatsappOrderMessage(order));
+        if (!shared) {
+          downloadDocx(built.blob, built.filename);
+          window.open(customerWhatsappLink(order), "_blank");
+          toast.info("Documento descarregado — anexe-o na conversa do WhatsApp");
+        }
+      }
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Erro no relatório");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const btn = "rounded-lg border border-border px-2 py-1 text-xs font-semibold hover:bg-muted disabled:opacity-50";
+
+  if (!generated) {
+    return (
+      <button onClick={() => run("generate")} disabled={busy} className="inline-flex items-center gap-1 rounded-lg bg-[var(--brand-blue)] px-2 py-1 text-xs font-semibold text-primary-foreground disabled:opacity-50">
+        <FileDown className="h-3.5 w-3.5" /> {busy ? "A gerar..." : "Gerar Word"}
+      </button>
+    );
+  }
+
+  return (
+    <div className="space-y-1">
+      <div className="text-[11px] font-black uppercase text-emerald-700">Relatório da compra gerado</div>
+      <div className="flex flex-wrap gap-1">
+        <button onClick={() => run("open")} disabled={busy} className={btn}>Abrir</button>
+        <button onClick={() => run("download")} disabled={busy} className={btn}>Baixar Word</button>
+        <button onClick={() => run("whatsapp")} disabled={busy} className={btn}>WhatsApp</button>
+        <button onClick={() => run("print")} disabled={busy} className={btn}>Imprimir</button>
+      </div>
+    </div>
+  );
+}
+
 function Stat({ icon, label, value, hint }: { icon: React.ReactNode; label: string; value: string; hint: string }) {
   return (
     <div className="rounded-2xl border border-border bg-card p-4">
