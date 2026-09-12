@@ -1,0 +1,5 @@
+- [ ] Redesenhar identidade e página inicial
+- [ ] Atualizar cartões e categorias fotográficas
+- [ ] Tornar descrição do produto expansível
+- [ ] Implementar aviso automático WhatsApp
+- [ ] Validar em telemóvel e computador
