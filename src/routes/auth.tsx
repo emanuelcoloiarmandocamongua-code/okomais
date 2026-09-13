@@ -8,8 +8,8 @@ import { useAuth } from "@/lib/auth";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Entrar — OKO+" },
-      { name: "description", content: "Aceda à sua conta OKO+ ou registe-se para comprar e acompanhar as suas encomendas." },
+      { title: "Entrar — OKOmais Angola" },
+      { name: "description", content: "Aceda à sua conta OKOmais Angola ou registe-se para comprar e acompanhar as suas encomendas." },
     ],
   }),
   component: AuthPage,
@@ -75,7 +75,7 @@ function AuthPage() {
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
               {mode === "signin"
-                ? "Aceda à sua conta OKO+"
+                ? "Aceda à sua conta OKOmais Angola"
                 : mode === "signup"
                   ? "Crie a sua conta em segundos"
                   : "Enviamos-lhe um link por e-mail"}

@@ -22,7 +22,7 @@ export function SaleDocButton({ product }: { product: Product }) {
         observacoes: form.observacoes,
       });
       downloadBlob(blob, filename);
-      await shareContract(blob, filename, `Documento de venda OKO+ — ${product.name}`);
+      await shareContract(blob, filename, `Documento de venda OKOmais Angola — ${product.name}`);
       toast.success("Documento de venda gerado", { description: filename });
       setOpen(false);
     } catch {

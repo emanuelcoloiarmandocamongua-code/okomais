@@ -35,11 +35,11 @@ function Checkout() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const orderId = "OKO" + Math.floor(100000 + Math.random() * 900000);
+    const orderId = "OKM" + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 5).toUpperCase();
     const date = new Date();
     const items = cart.map((x) => `• ${x.qty}× ${x.product.name} — ${formatKz(x.product.price * x.qty)}`).join("\n");
     const msg =
-      `Olá OKO+, gostaria de confirmar a minha encomenda *${orderId}*.\n\n` +
+      `Olá OKOmais Angola, gostaria de confirmar a minha encomenda *${orderId}*.\n\n` +
       `*Cliente:* ${form.nome}\n*Telefone:* ${form.telefone}\n*Endereço:* ${form.endereco}\n*Pagamento:* ${form.pagamento}\n\n` +
       `*Itens:*\n${items}\n\n*Subtotal:* ${formatKz(subtotal)}\n*Frete:* ${shipping === 0 ? "Grátis" : formatKz(shipping)}\n` +
       (discount ? `*Desconto:* -${formatKz(discount)}\n` : "") +

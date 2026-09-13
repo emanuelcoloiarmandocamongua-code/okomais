@@ -5,7 +5,7 @@ import { Layout } from "@/components/Layout";
 import { whatsappLink } from "@/components/WhatsAppButton";
 
 export const Route = createFileRoute("/contactos")({
-  head: () => ({ meta: [{ title: "Contactos — OKO+" }, { name: "description", content: "Fale com a OKO+. Encomendas: +244 935 001 937." }] }),
+  head: () => ({ meta: [{ title: "Contactos — OKOmais Angola" }, { name: "description", content: "Fale com a OKOmais Angola. Encomendas: +244 935 001 937." }] }),
   component: Contact,
 });
 
@@ -14,7 +14,7 @@ function Contact() {
   const [sent, setSent] = useState(false);
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    const url = whatsappLink(`Olá OKO+, sou ${f.nome} (${f.email}). ${f.msg}`);
+    const url = whatsappLink(`Olá OKOmais Angola, sou ${f.nome} (${f.email}). ${f.msg}`);
     window.open(url, "_blank");
     setSent(true);
   };

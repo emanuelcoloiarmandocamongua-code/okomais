@@ -224,6 +224,6 @@ export type Review = { author: string; rating: number; comment: string; date: st
 
 export const sampleReviews: Review[] = [
   { author: "Maria S.", rating: 5, comment: "Produto excelente, entrega rápida em Luanda!", date: "2025-05-12" },
-  { author: "João P.", rating: 4, comment: "Muito bom, recomendo a OKO+!", date: "2025-04-28" },
+  { author: "João P.", rating: 4, comment: "Muito bom, recomendo a OKOmais Angola!", date: "2025-04-28" },
   { author: "Ana L.", rating: 5, comment: "Atendimento pelo WhatsApp foi impecável.", date: "2025-03-15" },
 ];

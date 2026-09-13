@@ -79,16 +79,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "OKO+ — Tudo o que precisa num só lugar" },
-      { name: "description", content: "Loja online OKO+. Compra fácil e rápida, frete para toda Luanda, atendimento pelo WhatsApp e compra 100% segura." },
-      { name: "author", content: "OKO+" },
-      { property: "og:title", content: "OKO+ — Tudo o que precisa num só lugar" },
-      { property: "og:description", content: "Loja online OKO+. Compra fácil e rápida, frete para toda Luanda, atendimento pelo WhatsApp e compra 100% segura." },
+      { title: "OKOmais Angola — Tudo num só lugar" },
+      { name: "description", content: "Loja online OKOmais Angola. Novidades, entrega ao domicílio e atendimento pelo WhatsApp." },
+      { name: "author", content: "OKOmais Angola" },
+      { property: "og:title", content: "OKOmais Angola — Tudo num só lugar" },
+      { property: "og:description", content: "Novidades, produtos selecionados e entrega ao domicílio em Angola." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@OKOplus" },
-      { name: "twitter:title", content: "OKO+ — Tudo o que precisa num só lugar" },
-      { name: "twitter:description", content: "Loja online OKO+. Compra fácil e rápida, frete para toda Luanda, atendimento pelo WhatsApp e compra 100% segura." },
+      { name: "twitter:title", content: "OKOmais Angola — Tudo num só lugar" },
+      { name: "twitter:description", content: "Novidades, produtos selecionados e entrega ao domicílio em Angola." },
       { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/65f73e93-d775-48da-b337-fdd79a2a6dfc/id-preview-6a48e251--bd63cf75-d285-4714-87a2-3ff296decefe.lovable.app-1782770906420.png" },
       { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/65f73e93-d775-48da-b337-fdd79a2a6dfc/id-preview-6a48e251--bd63cf75-d285-4714-87a2-3ff296decefe.lovable.app-1782770906420.png" },
     ],
@@ -111,7 +111,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="pt-AO">
       <head>
         <HeadContent />
       </head>

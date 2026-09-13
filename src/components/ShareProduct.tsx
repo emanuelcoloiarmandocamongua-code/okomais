@@ -23,7 +23,7 @@ export function ShareProduct({ product, compact }: { product: Product; compact?:
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState("");
   const url = productUrl(product.id);
-  const short = `${product.name} — ${formatKz(product.price)} na OKO+`;
+  const short = `${product.name} — ${formatKz(product.price)} na OKOmais Angola`;
 
   const nativeShare = async () => {
     const nav = navigator as Navigator & { share?: (d: ShareData) => Promise<void> };

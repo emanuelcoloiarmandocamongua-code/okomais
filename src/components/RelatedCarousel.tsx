@@ -51,7 +51,7 @@ export function RelatedCarousel({ products, title = "Produtos relacionados" }: {
         {products.map((raw) => {
           const p = mounted ? applyOverride(raw, overrides[raw.id]) : raw;
           const discount = p.oldPrice ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
-          const buyMsg = `Olá OKO+, quero comprar: ${p.name} — ${formatKz(p.price)}`;
+          const buyMsg = `Olá OKOmais Angola, quero comprar: ${p.name} — ${formatKz(p.price)}`;
           return (
             <article
               key={p.id}

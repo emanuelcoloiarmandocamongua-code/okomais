@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Heart, MessageCircle, ShieldCheck, ShoppingCart, Star, Truck } from "lucide-react";
+import { ChevronDown, Heart, MessageCircle, ShieldCheck, ShoppingCart, Star, Truck } from "lucide-react";
 import { useState } from "react";
 import { Layout } from "@/components/Layout";
 import { RelatedCarousel } from "@/components/RelatedCarousel";
@@ -11,7 +11,7 @@ import { useProduct, useProducts } from "@/lib/product-queries";
 import { formatKz, useStore } from "@/lib/store";
 
 export const Route = createFileRoute("/produto/$id")({
-  head: () => ({ meta: [{ title: "Produto — OKO+" }] }),
+  head: () => ({ meta: [{ title: "Produto — OKOmais Angola" }, { name: "description", content: "Consulte detalhes, preço e entrega deste produto na OKOmais Angola." }, { property: "og:title", content: "Produto — OKOmais Angola" }, { property: "og:description", content: "Consulte detalhes, preço e entrega deste produto na OKOmais Angola." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   notFoundComponent: () => (
     <Layout>
       <div className="mx-auto max-w-3xl px-4 py-20 text-center">
@@ -29,6 +29,7 @@ function Detail() {
   const { data: allProducts = [] } = useProducts();
   const { addToCart, toggleWish, wishlist } = useStore();
   const [active, setActive] = useState(0);
+  const [descriptionOpen, setDescriptionOpen] = useState(false);
 
   if (isLoading) {
     return <Layout><div className="p-10 text-center text-muted-foreground">A carregar...</div></Layout>;
@@ -48,7 +49,7 @@ function Detail() {
   const sameCategory = allProducts.filter((p) => p.category === product.category && p.id !== product.id);
   const others = allProducts.filter((p) => p.category !== product.category && p.id !== product.id);
   const related = [...sameCategory, ...others].slice(0, 10);
-  const buyNowMsg = `Olá, vi este produto na OKO+ e gostaria de fazer uma encomenda: ${product.name} — ${formatKz(product.price)}`;
+  const buyNowMsg = `Olá, vi este produto na OKOmais Angola e gostaria de fazer uma encomenda: ${product.name} — ${formatKz(product.price)}`;
   const gallery = [product.image, ...(product.images ?? [])].filter((v, i, a) => v && a.indexOf(v) === i);
   const mainSrc = gallery[Math.min(active, gallery.length - 1)] ?? product.image;
 
@@ -96,8 +97,6 @@ function Detail() {
               <span className="text-3xl font-black text-[var(--brand-blue)]">{formatKz(product.price)}</span>
               {product.oldPrice && <span className="text-base text-muted-foreground line-through">{formatKz(product.oldPrice)}</span>}
             </div>
-            <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">{product.description}</p>
-
             <div className="mt-6 flex flex-wrap gap-3">
               <a href={whatsappLink(buyNowMsg)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[var(--brand-green)] px-5 py-3 text-sm font-bold text-primary-foreground shadow-[var(--shadow-soft)] hover:opacity-90">
                 <MessageCircle className="h-4 w-4" /> Comprar Agora
@@ -123,11 +122,21 @@ function Detail() {
           </div>
         </div>
 
-        <section className="mt-12 rounded-3xl border border-border bg-card p-6">
-          <h2 className="text-xl font-black">Sobre este produto</h2>
-          <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">
-            {product.description}
-          </p>
+        <section className="mt-12 border-y border-border bg-card py-2">
+          <button type="button" onClick={() => setDescriptionOpen((value) => !value)} className="flex w-full items-center justify-between gap-4 py-5 text-left" aria-expanded={descriptionOpen}>
+            <span><span className="block text-xl font-black">Sobre este produto</span><span className="mt-1 block text-xs text-muted-foreground">Clique para ver todos os detalhes</span></span>
+            <ChevronDown className={`h-6 w-6 text-[var(--brand-blue)] transition-transform ${descriptionOpen ? "rotate-180" : ""}`} />
+          </button>
+          {descriptionOpen && (
+            <div className="border-t border-border py-6">
+              <h3 className="mb-3 text-sm font-black uppercase text-[var(--brand-blue)]">Descrição e informações importantes</h3>
+              <p className="max-w-4xl whitespace-pre-line text-sm font-medium leading-7 text-foreground">{product.description}</p>
+              <div className="mt-5 grid gap-2 text-sm sm:grid-cols-2">
+                <strong className="border-l-4 border-[var(--brand-blue)] bg-muted p-3">Entrega ao domicílio disponível</strong>
+                <strong className="border-l-4 border-[var(--brand-blue)] bg-muted p-3">Suporte: +244 935 001 937</strong>
+              </div>
+            </div>
+          )}
         </section>
 
         <section className="mt-12">

@@ -5,14 +5,14 @@ import { formatKz } from "./store";
 export const OKO_WHATSAPP = "244935001937";
 
 const STORE = {
-  name: "OKO+",
+  name: "OKOmais Angola",
   tagline: "Tudo o que precisa num só lugar",
   phone: "+244 935 001 937",
   address: "Luanda, Angola",
 };
 
 export function reportFilename(order: Order) {
-  return `OKO+-Relatorio-${order.code}.docx`;
+  return `OKOmais Angola-Relatorio-${order.code}.docx`;
 }
 
 export function paymentLabel(order: Order) {
@@ -87,13 +87,13 @@ export async function buildOrderDocx(order: Order): Promise<{ blob: Blob; filena
             type: "png",
             data: logo,
             transformation: { width: 150, height: 60 },
-            altText: { title: "OKO+", description: "Logotipo OKO+", name: "OKO+" },
+            altText: { title: "OKOmais Angola", description: "Logotipo OKOmais Angola", name: "OKOmais Angola" },
           }),
         ],
       }),
     );
   } else {
-    header.push(new Paragraph({ children: [new TextRun({ text: "OKO+", bold: true, size: 44 })] }));
+    header.push(new Paragraph({ children: [new TextRun({ text: "OKOmais Angola", bold: true, size: 44 })] }));
   }
 
   const itemRows = order.items.map(
@@ -192,7 +192,7 @@ export async function buildOrderDocx(order: Order): Promise<{ blob: Blob; filena
             ],
           }),
           new Paragraph({
-            children: [new TextRun({ text: "Documento gerado automaticamente pelo sistema de vendas OKO+.", color: "666666", size: 18 })],
+            children: [new TextRun({ text: "Documento gerado automaticamente pelo sistema de vendas OKOmais Angola.", color: "666666", size: 18 })],
             spacing: { before: 360 },
           }),
         ],
@@ -241,7 +241,7 @@ export async function shareDocx(blob: Blob, filename: string, text: string) {
 export function whatsappOrderMessage(order: Order) {
   const items = order.items.map((i) => `• ${i.qty}× ${i.name} — ${formatKz(i.price * i.qty)}`).join("\n");
   return (
-    `*OKO+* — Relatório da compra *${order.code}*\n\n` +
+    `*OKOmais Angola* — Relatório da compra *${order.code}*\n\n` +
     `*Cliente:* ${order.customer_name}\n*Data:* ${new Date(order.created_at).toLocaleString("pt-PT")}\n\n` +
     `*Itens:*\n${items}\n\n` +
     `*Subtotal:* ${formatKz(order.subtotal)}\n*Entrega:* ${order.shipping === 0 ? "Grátis" : formatKz(order.shipping)}\n` +
@@ -269,7 +269,7 @@ export function printOrderReport(order: Order) {
   table{width:100%;border-collapse:collapse;margin-top:12px}td,th{border:1px solid #ccc;padding:6px 8px;font-size:13px}
   .badge{display:inline-block;padding:4px 10px;border-radius:999px;background:#fef3c7;color:#92400e;font-weight:700}
   .paid{background:#dcfce7;color:#166534}</style></head><body>
-  <h1>OKO+</h1><div>Luanda, Angola — WhatsApp ${STORE.phone}</div>
+  <h1>OKOmais Angola</h1><div>Luanda, Angola — WhatsApp ${STORE.phone}</div>
   <h2>Relatório da compra ${order.code}</h2>
   <p><span class="badge ${order.status === "paga" ? "paid" : ""}">${paymentLabel(order)}</span></p>
   <p><b>Cliente:</b> ${order.customer_name}<br><b>Telefone:</b> ${order.customer_phone}<br>

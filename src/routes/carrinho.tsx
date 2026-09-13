@@ -5,7 +5,7 @@ import { Layout } from "@/components/Layout";
 import { applyOverride, calcShipping, formatKz, getCouponDiscount, useStore } from "@/lib/store";
 
 export const Route = createFileRoute("/carrinho")({
-  head: () => ({ meta: [{ title: "Carrinho — OKO+" }] }),
+  head: () => ({ meta: [{ title: "Carrinho — OKOmais Angola" }] }),
   component: Cart,
 });
 
