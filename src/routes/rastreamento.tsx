@@ -8,7 +8,7 @@ type Search = { id?: string };
 
 export const Route = createFileRoute("/rastreamento")({
   validateSearch: (s: Record<string, unknown>): Search => ({ id: typeof s.id === "string" ? s.id : undefined }),
-  head: () => ({ meta: [{ title: "Rastrear encomenda — OKO+" }] }),
+  head: () => ({ meta: [{ title: "Rastrear encomenda — OKOmais Angola" }] }),
   component: Track,
 });
 
@@ -59,7 +59,7 @@ function Track() {
                 );
               })}
             </ol>
-            <a href={whatsappLink(`Olá OKO+, gostaria de saber o estado da encomenda ${active}.`)} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center rounded-full bg-[var(--whatsapp)] px-5 py-2.5 text-sm font-bold text-white">
+            <a href={whatsappLink(`Olá OKOmais Angola, gostaria de saber o estado da encomenda ${active}.`)} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center rounded-full bg-[var(--whatsapp)] px-5 py-2.5 text-sm font-bold text-white">
               Falar com o suporte
             </a>
           </div>

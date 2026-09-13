@@ -12,7 +12,7 @@ import { formatKz } from "@/lib/store";
 import { adminPinExists, clearAdminPinRpc, setAdminPinRpc, setSetting, uploadImage, useSetting, verifyAdminPin } from "@/lib/site-settings";
 
 export const Route = createFileRoute("/admin")({
-  head: () => ({ meta: [{ title: "Painel Admin — OKO+" }] }),
+  head: () => ({ meta: [{ title: "Painel Admin — OKOmais Angola" }] }),
   component: AdminPage,
 });
 

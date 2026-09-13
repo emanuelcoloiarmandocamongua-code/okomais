@@ -10,8 +10,12 @@ import { useSetting } from "@/lib/site-settings";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "OKO+ — Loja online em Angola" },
+      { title: "OKOmais Angola — Loja online" },
       { name: "description", content: "Compra fácil e rápida. Frete para toda Luanda. Atendimento pelo WhatsApp. Encomendas: +244 935 001 937." },
+      { property: "og:title", content: "OKOmais Angola — Loja online" },
+      { property: "og:description", content: "Novidades, produtos selecionados e entrega ao domicílio em Angola." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Index,
@@ -24,17 +28,20 @@ function Index() {
   const featured = allProducts.filter((p) => p.featured).slice(0, 8);
   const showcase = featured.length > 0 ? featured : allProducts.slice(0, 8);
   const noveltyPool = (featured.length > 0 ? featured : allProducts).slice(0, 6);
+  const bestSellers = [...allProducts].sort((a, b) => (b.reviews * b.rating) - (a.reviews * a.rating)).slice(0, 6);
   return (
     <Layout>
       <section className="relative overflow-hidden">
-        <img src={bannerUrl || heroImg} alt="OKO+" width={1600} height={900} className="h-[60vh] max-h-[560px] min-h-[320px] w-full object-cover" />
+         <img src={bannerUrl || heroImg} alt="Produtos OKOmais Angola" width={1600} height={900} className="h-[54vh] max-h-[580px] min-h-[360px] w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 flex justify-center pb-8 md:pb-14">
-          <Link to="/loja" className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-base font-black uppercase tracking-wide text-[var(--brand-blue)] shadow-2xl transition-transform hover:scale-105">
+           <Link to="/loja" className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-base font-black uppercase tracking-wide text-[var(--brand-blue)] shadow-2xl transition-transform hover:scale-105">
             <ShoppingBag className="h-5 w-5" /> Compra aqui
           </Link>
         </div>
       </section>
+
+      {noveltyPool.length > 0 && <ProductCollection title="Novidades" subtitle="Acabaram de chegar à OKOmais" items={noveltyPool} />}
 
       <section className="mx-auto max-w-7xl px-4 py-10">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -55,28 +62,27 @@ function Index() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-6">
+      <section className="mx-auto max-w-7xl px-4 py-10">
         <div className="mb-4 flex items-end justify-between">
           <h2 className="text-2xl font-black">Categorias</h2>
           <Link to="/categorias" className="text-sm font-semibold text-[var(--brand-blue)]">Ver todas</Link>
         </div>
-        <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
+         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
           {categories.map((c) => (
-            <Link key={c.slug} to="/loja" search={{ cat: c.slug } as never} className="flex flex-col items-center gap-2 rounded-2xl border border-border bg-card p-4 text-center transition-all hover:border-[var(--brand-blue)] hover:shadow-[var(--shadow-soft)]">
-              <span className="text-3xl">{c.icon}</span>
-              <span className="text-xs font-semibold">{c.name}</span>
+             <Link key={c.slug} to="/loja" search={{ cat: c.slug } as never} className="group relative aspect-[4/3] overflow-hidden border border-border bg-muted transition-all hover:border-[var(--brand-blue)] hover:shadow-[var(--shadow-soft)]">
+               {allProducts.find((p) => p.category === c.slug)?.image && <img src={allProducts.find((p) => p.category === c.slug)?.image} alt={c.name} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />}
+               <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+               <span className="absolute inset-x-0 bottom-0 p-3 text-sm font-black text-white">{c.name}</span>
             </Link>
           ))}
         </div>
       </section>
 
-      {noveltyPool.length > 0 && (
-        <NoveltiesCarousel items={noveltyPool} />
-      )}
+      {bestSellers.length > 0 && <ProductCollection title="Mais vendidos na semana" subtitle="Os favoritos dos nossos clientes" items={bestSellers} />}
 
       <section className="mx-auto max-w-7xl px-4 py-10">
         <div className="mb-4 flex items-end justify-between">
-          <h2 className="text-2xl font-black">Produtos em destaque</h2>
+           <div><h2 className="text-2xl font-black">Coleção em destaque</h2><p className="text-sm text-muted-foreground">Uma seleção feita para si</p></div>
           <Link to="/loja" className="text-sm font-semibold text-[var(--brand-blue)]">Ver loja</Link>
         </div>
         {showcase.length === 0 ? (
@@ -84,13 +90,27 @@ function Index() {
             Ainda sem produtos. O administrador pode adicioná-los no <Link to="/admin" className="font-semibold text-[var(--brand-blue)]">painel admin</Link>.
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 sm:gap-2 lg:grid-cols-4">
+           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-3">
             {showcase.map((p) => <ProductCard key={p.id} product={p} />)}
           </div>
         )}
       </section>
 
     </Layout>
+  );
+}
+
+function ProductCollection({ title, subtitle, items }: { title: string; subtitle: string; items: Array<Parameters<typeof ProductCard>[0]["product"]> }) {
+  return (
+    <section className="mx-auto max-w-7xl px-4 py-10">
+      <div className="mb-5 flex items-end justify-between gap-3">
+        <div><h2 className="text-2xl font-black">{title}</h2><p className="text-sm text-muted-foreground">{subtitle}</p></div>
+        <Link to="/loja" className="shrink-0 text-sm font-bold text-[var(--brand-blue)]">Ver mais</Link>
+      </div>
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-3">
+        {items.map((p) => <ProductCard key={p.id} product={p} />)}
+      </div>
+    </section>
   );
 }
 

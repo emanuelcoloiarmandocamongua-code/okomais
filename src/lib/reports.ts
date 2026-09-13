@@ -70,7 +70,7 @@ export async function exportSalesPdf(orders: Order[], period: string) {
     doc.setTextColor(255, 255, 255);
     doc.setFont("helvetica", "bold");
     doc.setFontSize(26);
-    doc.text("OKO+", M, 56);
+    doc.text("OKOmais Angola", M, 56);
   }
   doc.setTextColor(255, 255, 255);
   doc.setFont("helvetica", "bold");
@@ -169,7 +169,7 @@ export async function exportSalesXlsx(orders: Order[], period: string) {
   const s = summarize(orders);
 
   const resumo = [
-    ["Relatorio de Vendas OKO+"],
+    ["Relatorio de Vendas OKOmais Angola"],
     ["Periodo", period],
     ["Gerado em", new Date().toLocaleString("pt-PT")],
     [],

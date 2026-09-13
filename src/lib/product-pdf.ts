@@ -45,7 +45,7 @@ export async function buildSaleDocPdf(d: SaleDocData): Promise<{ blob: Blob; fil
     doc.setTextColor(255, 255, 255);
     doc.setFont("helvetica", "bold");
     doc.setFontSize(28);
-    doc.text("OKO+", M, 58);
+    doc.text("OKOmais Angola", M, 58);
   }
 
   doc.setTextColor(255, 255, 255);
@@ -54,7 +54,7 @@ export async function buildSaleDocPdf(d: SaleDocData): Promise<{ blob: Blob; fil
   doc.text("Documento de Venda", W - M, 42, { align: "right" });
   doc.setFont("helvetica", "normal");
   doc.setFontSize(10);
-  doc.text("OKO+ - Loja Online | Luanda, Angola", W - M, 62, { align: "right" });
+  doc.text("OKOmais Angola - Loja Online | Luanda, Angola", W - M, 62, { align: "right" });
   doc.text("WhatsApp: +244 935 001 937", W - M, 78, { align: "right" });
 
   let y = 140;
@@ -142,7 +142,7 @@ export async function buildSaleDocPdf(d: SaleDocData): Promise<{ blob: Blob; fil
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9);
   const terms =
-    "1. Este documento comprova a venda do produto acima indicado pela OKO+. " +
+    "1. Este documento comprova a venda do produto acima indicado pela OKOmais Angola. " +
     "2. Entrega ao domicilio: Luanda em 24-48h uteis; restantes provincias em 3-7 dias uteis. " +
     "3. Precos em Kwanzas (Kz), impostos aplicaveis incluidos. " +
     "4. Garantia de satisfacao: 7 dias para reclamacao de defeitos de fabrico. " +
@@ -154,7 +154,7 @@ export async function buildSaleDocPdf(d: SaleDocData): Promise<{ blob: Blob; fil
   doc.line(M, y, M + 180, y);
   doc.line(W - M - 180, y, W - M, y);
   doc.setFontSize(9);
-  doc.text("OKO+ (Vendedor)", M, y + 14);
+  doc.text("OKOmais Angola (Vendedor)", M, y + 14);
   doc.text(d.client.nome || "Cliente", W - M - 180, y + 14);
 
   return { blob: doc.output("blob") as Blob, filename: `Venda-${docId}.pdf` };

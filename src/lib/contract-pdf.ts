@@ -35,7 +35,7 @@ export async function buildContractPdf(d: ContractData): Promise<{ blob: Blob; f
     doc.setTextColor(255, 255, 255);
     doc.setFont("helvetica", "bold");
     doc.setFontSize(28);
-    doc.text("OKO+", M, 52);
+    doc.text("OKOmais Angola", M, 52);
   }
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(11);
@@ -118,7 +118,7 @@ export async function buildContractPdf(d: ContractData): Promise<{ blob: Blob; f
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9);
   const terms =
-    "1. Este documento confirma a intencao de compra do cliente junto da OKO+. " +
+    "1. Este documento confirma a intencao de compra do cliente junto da OKOmais Angola. " +
     "2. A entrega e feita ao domicilio, em Luanda em 24-48h uteis e nas restantes provincias em 3-7 dias uteis. " +
     "3. O pagamento e efectuado pelo metodo indicado acima e confirmado por WhatsApp. " +
     "4. Os precos estao expressos em Kwanzas (Kz) e incluem os impostos aplicaveis. " +
@@ -131,7 +131,7 @@ export async function buildContractPdf(d: ContractData): Promise<{ blob: Blob; f
   doc.line(M, y, M + 180, y);
   doc.line(W - M - 180, y, W - M, y);
   doc.setFontSize(9);
-  doc.text("OKO+ (Vendedor)", M, y + 14);
+  doc.text("OKOmais Angola (Vendedor)", M, y + 14);
   doc.text(d.nome || "Cliente", W - M - 180, y + 14);
 
   return { blob: doc.output("blob") as Blob, filename: `Contrato-${d.orderId}.pdf` };

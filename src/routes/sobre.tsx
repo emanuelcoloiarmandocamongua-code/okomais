@@ -3,7 +3,7 @@ import { BadgeCheck, MessageCircle, ShieldCheck, Truck } from "lucide-react";
 import { Layout } from "@/components/Layout";
 
 export const Route = createFileRoute("/sobre")({
-  head: () => ({ meta: [{ title: "Sobre nós — OKO+" }, { name: "description", content: "Conheça a OKO+, loja online em Angola." }] }),
+  head: () => ({ meta: [{ title: "Sobre nós — OKOmais Angola" }, { name: "description", content: "Conheça a OKOmais Angola, loja online em Angola." }] }),
   component: About,
 });
 
@@ -11,9 +11,9 @@ function About() {
   return (
     <Layout>
       <div className="mx-auto max-w-4xl px-4 py-12">
-        <h1 className="text-4xl font-black">Sobre a OKO+</h1>
+        <h1 className="text-4xl font-black">Sobre a OKOmais Angola</h1>
         <p className="mt-4 text-muted-foreground">
-          A <strong>OKO+</strong> é uma loja online angolana criada para tornar a sua compra fácil, rápida e segura.
+          A <strong>OKOmais Angola</strong> é uma loja online angolana criada para tornar a sua compra fácil, rápida e segura.
           Reunimos numa só plataforma os produtos que precisa no dia a dia — eletrónica, moda, casa, beleza e muito mais —
           com entrega ao domicílio em Luanda e suporte directo pelo WhatsApp.
         </p>

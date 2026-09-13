@@ -1,5 +1,5 @@
 const PHONE = "244935001937";
-const MSG = "Olá, vi este produto na OKO+ e gostaria de fazer uma encomenda.";
+const MSG = "Olá, vi este produto na OKOmais Angola e gostaria de fazer uma encomenda.";
 
 export function whatsappLink(custom?: string) {
   const text = encodeURIComponent(custom ?? MSG);

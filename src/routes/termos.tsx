@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
 
 export const Route = createFileRoute("/termos")({
-  head: () => ({ meta: [{ title: "Termos e Condições — OKO+" }] }),
+  head: () => ({ meta: [{ title: "Termos e Condições — OKOmais Angola" }] }),
   component: Terms,
 });
 
@@ -11,7 +11,7 @@ function Terms() {
     <Layout>
       <article className="mx-auto max-w-3xl px-4 py-12">
         <h1 className="text-3xl font-black">Termos e Condições</h1>
-        <p className="mt-4 text-sm text-muted-foreground">Ao utilizar a OKO+ aceita os termos descritos abaixo.</p>
+        <p className="mt-4 text-sm text-muted-foreground">Ao utilizar a OKOmais Angola aceita os termos descritos abaixo.</p>
         <Section title="1. Encomendas">Todas as encomendas estão sujeitas a confirmação e disponibilidade de stock. O cliente receberá confirmação pelo WhatsApp.</Section>
         <Section title="2. Preços e pagamento">Os preços são apresentados em Kwanzas (AOA) e podem ser alterados sem aviso prévio. Aceitamos transferência bancária, Multicaixa Express e pagamento em dinheiro na entrega (Luanda).</Section>
         <Section title="3. Entrega">As entregas em Luanda são efectuadas em 24-72h úteis. Para outras províncias o prazo é combinado caso a caso.</Section>

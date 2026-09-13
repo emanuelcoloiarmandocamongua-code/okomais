@@ -5,7 +5,7 @@ import { products } from "@/data/products";
 import { useStore } from "@/lib/store";
 
 export const Route = createFileRoute("/favoritos")({
-  head: () => ({ meta: [{ title: "Favoritos — OKO+" }] }),
+  head: () => ({ meta: [{ title: "Favoritos — OKOmais Angola" }] }),
   component: Fav,
 });
 
