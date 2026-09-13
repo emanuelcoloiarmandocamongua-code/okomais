@@ -68,10 +68,9 @@ export function Header() {
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
-        <Link to="/" className="justify-self-center text-center">
-          <span className="text-3xl font-black tracking-tight md:text-5xl">
-            OKO<span className="text-[var(--brand-green)]">+</span>
-          </span>
+        <Link to="/" className="justify-self-center text-center leading-none">
+          <span className="block text-2xl font-black md:text-5xl">OKOmais</span>
+          <span className="mt-1 block text-[9px] font-extrabold uppercase tracking-[0.28em] text-[var(--brand-blue)] md:text-[10px]">Angola</span>
         </Link>
         <div className="flex items-center gap-1 justify-self-end">
           <Link to="/favoritos" className="relative hidden h-11 w-11 place-items-center rounded-full hover:bg-muted sm:grid" aria-label="Favoritos">
@@ -114,7 +113,7 @@ export function Header() {
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Procurar..."
+               placeholder="O que procura hoje?"
               className="h-12 w-full bg-muted px-4 text-base outline-none placeholder:text-muted-foreground"
             />
             <button type="submit" aria-label="Procurar" className="grid w-16 shrink-0 place-items-center bg-[var(--brand-blue)] text-primary-foreground">

@@ -11,14 +11,14 @@ export function ProductCard({ product: raw }: { product: Product }) {
   const wished = wishlist.includes(product.id);
 
   return (
-    <div className="group flex h-full flex-col bg-card">
-      <div className="relative aspect-square overflow-hidden bg-background">
+    <article className="group flex h-full flex-col overflow-hidden border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-soft)]">
+      <div className="relative aspect-[4/5] overflow-hidden bg-background">
         <Link to="/produto/$id" params={{ id: product.id }} className="block h-full w-full">
           <img
             src={product.image}
             alt={product.name}
             loading="lazy"
-            className="absolute inset-0 h-full w-full object-contain p-4 transition-transform duration-500 group-hover:scale-105"
+            className="absolute inset-0 h-full w-full object-contain p-2 transition-transform duration-500 group-hover:scale-105 sm:p-3"
           />
         </Link>
         <div className="absolute right-2 top-2 flex flex-col gap-2">
@@ -52,13 +52,13 @@ export function ProductCard({ product: raw }: { product: Product }) {
         </div>
       </div>
       <div className="flex flex-1 flex-col gap-1 border-t border-border p-3">
-        <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">OKO+</span>
-        <Link to="/produto/$id" params={{ id: product.id }} className="line-clamp-3 text-sm leading-snug hover:text-[var(--brand-blue)]">
+        <span className="text-[10px] font-black uppercase tracking-wide text-[var(--brand-blue)]">OKOmais Angola</span>
+        <Link to="/produto/$id" params={{ id: product.id }} className="line-clamp-2 text-sm font-semibold leading-snug hover:text-[var(--brand-blue)] sm:text-base">
           {product.name}
         </Link>
-        <div className="mt-auto pt-1 text-base font-black">{formatKz(product.price)}</div>
-        <span className="text-xs text-[var(--brand-green)]">• Em estoque</span>
+        <div className="mt-auto pt-2 text-lg font-black text-[var(--brand-blue)]">{formatKz(product.price)}</div>
+        <span className="text-xs font-semibold text-muted-foreground">Disponível para entrega</span>
       </div>
-    </div>
+    </article>
   );
 }

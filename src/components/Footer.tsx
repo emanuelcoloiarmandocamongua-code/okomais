@@ -6,7 +6,7 @@ export function Footer() {
     <footer className="mt-16 bg-[var(--brand-blue)] text-primary-foreground">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <div className="mb-3 text-3xl font-black">OKO<span className="text-[var(--brand-green)]">+</span></div>
+          <div className="mb-3 leading-none"><div className="text-3xl font-black">OKOmais</div><div className="mt-1 text-xs font-bold uppercase tracking-[0.28em] opacity-80">Angola</div></div>
           <p className="text-sm opacity-90">Tudo o que precisa num só lugar. Compra fácil, rápida e segura em Angola.</p>
         </div>
         <div>
@@ -32,7 +32,7 @@ export function Footer() {
           <p className="mb-3 text-sm opacity-90">Estamos aqui para ajudar de segunda a sábado, das 8h00 às 20h00.</p>
           <ul className="space-y-2 text-sm">
             <li className="flex items-center gap-2"><Phone className="h-4 w-4" /> +244 935 001 937</li>
-            <li className="flex items-center gap-2"><Mail className="h-4 w-4" /> ola@okoplus.ao</li>
+            <li className="flex items-center gap-2"><Mail className="h-4 w-4" /> geral@okomais.ao</li>
             <li className="flex items-start gap-2"><MapPin className="mt-0.5 h-4 w-4" /> Luanda, Angola</li>
           </ul>
         </div>
@@ -46,7 +46,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-white/20 py-4 text-center text-xs opacity-80">
-        © {new Date().getFullYear()} OKO+. Todos os direitos reservados.
+        © {new Date().getFullYear()} OKOmais Angola. Todos os direitos reservados.
       </div>
     </footer>
   );
