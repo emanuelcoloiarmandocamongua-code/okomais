@@ -15,7 +15,7 @@ export type ContractData = {
   total: number;
 };
 
-export const OKO_PHONE = "244935001937";
+export const OKO_PHONE = "244955422203";
 
 export async function buildContractPdf(d: ContractData): Promise<{ blob: Blob; filename: string }> {
   const { jsPDF } = await import("jspdf");
@@ -41,7 +41,7 @@ export async function buildContractPdf(d: ContractData): Promise<{ blob: Blob; f
   doc.setFontSize(11);
   doc.setFont("helvetica", "normal");
   doc.text("Contrato de Encomenda", M, 72);
-  doc.text(`WhatsApp: +244 935 001 937`, W - M, 52, { align: "right" });
+  doc.text(`WhatsApp: +244 955 422 203`, W - M, 52, { align: "right" });
   doc.text("Luanda, Angola", W - M, 72, { align: "right" });
 
   y = 130;
@@ -123,7 +123,7 @@ export async function buildContractPdf(d: ContractData): Promise<{ blob: Blob; f
     "3. O pagamento e efectuado pelo metodo indicado acima e confirmado por WhatsApp. " +
     "4. Os precos estao expressos em Kwanzas (Kz) e incluem os impostos aplicaveis. " +
     "5. O cliente dispoe de 7 dias para reclamacao de defeitos de fabrico. " +
-    "6. Duvidas e apoio pelo WhatsApp +244 935 001 937.";
+    "6. Duvidas e apoio pelo WhatsApp +244 955 422 203.";
   doc.text(doc.splitTextToSize(terms, W - M * 2) as string[], M, y);
 
   y += 90;

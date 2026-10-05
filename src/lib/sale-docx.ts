@@ -2,12 +2,12 @@ import logoUrl from "@/assets/oko-logo.png";
 import type { Order } from "./orders";
 import { formatKz } from "./store";
 
-export const OKO_WHATSAPP = "244935001937";
+export const OKO_WHATSAPP = "244955422203";
 
 const STORE = {
   name: "OKOmais Angola",
   tagline: "Tudo o que precisa num só lugar",
-  phone: "+244 935 001 937",
+  phone: "+244 955 422 203",
   address: "Luanda, Angola",
 };
 
