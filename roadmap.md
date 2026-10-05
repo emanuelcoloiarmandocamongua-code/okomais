@@ -1,7 +1,7 @@
-- [ ] Redesenhar identidade e página inicial em violeta
-- [ ] Deixar produtos mais largos e visíveis
-- [ ] Atualizar categorias fotográficas e coleções
-- [ ] Tornar descrição organizada e expansível
+- [x] Redesenhar identidade e página inicial em violeta
+- [x] Deixar produtos mais largos e visíveis
+- [x] Atualizar categorias fotográficas e coleções
+- [x] Tornar descrição organizada e expansível
 - [ ] Implementar aviso automático WhatsApp (aguarda credenciais oficiais)
-- [ ] Validar em telemóvel e computador
+- [x] Validar em telemóvel e computador
 - [ ] Aviso automático WhatsApp de novas encomendas (aguarda ligação WhatsApp Business)
