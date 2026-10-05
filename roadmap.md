@@ -4,3 +4,4 @@
 - [ ] Tornar descrição organizada e expansível
 - [ ] Implementar aviso automático WhatsApp (aguarda credenciais oficiais)
 - [ ] Validar em telemóvel e computador
+- [ ] Aviso automático WhatsApp de novas encomendas (aguarda ligação WhatsApp Business)
