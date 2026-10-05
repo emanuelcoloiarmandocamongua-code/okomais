@@ -100,7 +100,7 @@ function Checkout() {
       toast.error("Não foi possível gerar o contrato em PDF");
     }
 
-    const url = `https://wa.me/244935001937?text=${encodeURIComponent(msg)}`;
+    const url = `https://wa.me/244955422203?text=${encodeURIComponent(msg)}`;
     try { localStorage.setItem("oko_last_order", JSON.stringify({ orderId, total, date: date.toISOString() })); } catch {}
     clearCart();
     if (!shared) window.open(url, "_blank");

@@ -55,7 +55,7 @@ export async function buildSaleDocPdf(d: SaleDocData): Promise<{ blob: Blob; fil
   doc.setFont("helvetica", "normal");
   doc.setFontSize(10);
   doc.text("OKOmais Angola - Loja Online | Luanda, Angola", W - M, 62, { align: "right" });
-  doc.text("WhatsApp: +244 935 001 937", W - M, 78, { align: "right" });
+  doc.text("WhatsApp: +244 955 422 203", W - M, 78, { align: "right" });
 
   let y = 140;
   doc.setTextColor(20, 20, 20);
@@ -146,7 +146,7 @@ export async function buildSaleDocPdf(d: SaleDocData): Promise<{ blob: Blob; fil
     "2. Entrega ao domicilio: Luanda em 24-48h uteis; restantes provincias em 3-7 dias uteis. " +
     "3. Precos em Kwanzas (Kz), impostos aplicaveis incluidos. " +
     "4. Garantia de satisfacao: 7 dias para reclamacao de defeitos de fabrico. " +
-    "5. Apoio ao cliente pelo WhatsApp +244 935 001 937.";
+    "5. Apoio ao cliente pelo WhatsApp +244 955 422 203.";
   doc.text(doc.splitTextToSize(terms, W - M * 2) as string[], M, y);
 
   y += 90;

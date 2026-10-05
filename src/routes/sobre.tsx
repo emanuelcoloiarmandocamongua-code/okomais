@@ -19,7 +19,7 @@ function About() {
         </p>
         <p className="mt-3 text-muted-foreground">
           O nosso compromisso é simples: qualidade, preço justo e atendimento próximo. Encomendas pelo número
-          <strong> +244 935 001 937</strong>.
+          <strong> +244 955 422 203</strong>.
         </p>
         <div className="mt-10 grid gap-4 sm:grid-cols-2">
           <Card icon={<Truck className="h-5 w-5" />} title="Entrega rápida" text="Levamos a sua encomenda ao domicílio em toda Luanda." />

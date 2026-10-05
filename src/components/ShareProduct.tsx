@@ -14,7 +14,7 @@ export function adText(p: Product) {
     `🔥 ${p.name}\n` +
     `Apenas ${formatKz(p.price)}${p.oldPrice ? ` (antes ${formatKz(p.oldPrice)})` : ""}\n\n` +
     `✅ Entrega ao domicílio em Luanda\n✅ Pagamento seguro\n✅ Garantia de satisfação\n\n` +
-    `Encomendas pelo WhatsApp: +244 935 001 937\n` +
+    `Encomendas pelo WhatsApp: +244 955 422 203\n` +
     `Ver produto: ${productUrl(p.id)}\n\n#OKOmais #Angola #Luanda #Compras`
   );
 }

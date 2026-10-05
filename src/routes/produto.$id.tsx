@@ -117,7 +117,7 @@ function Detail() {
             <div className="mt-6 grid gap-2 text-sm">
               <Trust icon={<Truck className="h-4 w-4" />} label="Entrega ao domicílio em Luanda" />
               <Trust icon={<ShieldCheck className="h-4 w-4" />} label="Pagamento e compra 100% seguros" />
-              <Trust icon={<MessageCircle className="h-4 w-4" />} label="Suporte pelo WhatsApp: +244 935 001 937" />
+              <Trust icon={<MessageCircle className="h-4 w-4" />} label="Suporte pelo WhatsApp: +244 955 422 203" />
             </div>
           </div>
         </div>
@@ -133,7 +133,7 @@ function Detail() {
               <p className="max-w-4xl whitespace-pre-line text-sm font-medium leading-7 text-foreground">{product.description}</p>
               <div className="mt-5 grid gap-2 text-sm sm:grid-cols-2">
                 <strong className="border-l-4 border-[var(--brand-blue)] bg-muted p-3">Entrega ao domicílio disponível</strong>
-                <strong className="border-l-4 border-[var(--brand-blue)] bg-muted p-3">Suporte: +244 935 001 937</strong>
+                <strong className="border-l-4 border-[var(--brand-blue)] bg-muted p-3">Suporte: +244 955 422 203</strong>
               </div>
             </div>
           )}

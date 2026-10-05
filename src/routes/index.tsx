@@ -11,7 +11,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "OKOmais Angola — Loja online" },
-      { name: "description", content: "Compra fácil e rápida. Frete para toda Luanda. Atendimento pelo WhatsApp. Encomendas: +244 935 001 937." },
+      { name: "description", content: "Compra fácil e rápida. Frete para toda Luanda. Atendimento pelo WhatsApp. Encomendas: +244 955 422 203." },
       { property: "og:title", content: "OKOmais Angola — Loja online" },
       { property: "og:description", content: "Novidades, produtos selecionados e entrega ao domicílio em Angola." },
       { property: "og:type", content: "website" },
@@ -48,7 +48,7 @@ function Index() {
           {[
             { icon: <Truck className="h-5 w-5" />, t: "Entrega rápida", s: "Em toda Luanda" },
             { icon: <ShieldCheck className="h-5 w-5" />, t: "Pagamento seguro", s: "Compra protegida" },
-            { icon: <MessageCircle className="h-5 w-5" />, t: "Suporte WhatsApp", s: "+244 935 001 937" },
+            { icon: <MessageCircle className="h-5 w-5" />, t: "Suporte WhatsApp", s: "+244 955 422 203" },
             { icon: <BadgeCheck className="h-5 w-5" />, t: "Garantia", s: "Satisfação 100%" },
           ].map((f) => (
             <div key={f.t} className="flex items-center gap-3 rounded-2xl border border-border bg-card p-4">

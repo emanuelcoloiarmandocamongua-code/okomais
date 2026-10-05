@@ -31,7 +31,7 @@ export function Footer() {
           <h4 className="mb-3 text-xl font-black">Contacte-nos</h4>
           <p className="mb-3 text-sm opacity-90">Estamos aqui para ajudar de segunda a sábado, das 8h00 às 20h00.</p>
           <ul className="space-y-2 text-sm">
-            <li className="flex items-center gap-2"><Phone className="h-4 w-4" /> +244 935 001 937</li>
+            <li className="flex items-center gap-2"><Phone className="h-4 w-4" /> +244 955 422 203</li>
             <li className="flex items-center gap-2"><Mail className="h-4 w-4" /> geral@okomais.ao</li>
             <li className="flex items-start gap-2"><MapPin className="mt-0.5 h-4 w-4" /> Luanda, Angola</li>
           </ul>
