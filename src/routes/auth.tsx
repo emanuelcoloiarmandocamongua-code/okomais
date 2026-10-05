@@ -26,7 +26,7 @@ function AuthPage() {
   const { user } = useAuth();
 
   if (user) {
-    setTimeout(() => navigate({ to: "/" }), 0);
+    setTimeout(() => navigate({ to: "/admin" }), 0);
   }
 
   async function onSubmit(e: React.FormEvent) {
@@ -49,7 +49,7 @@ function AuthPage() {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
         toast.success("Bem-vindo de volta!");
-        navigate({ to: "/" });
+        navigate({ to: "/admin" });
       } else {
         const { error } = await supabase.auth.resetPasswordForEmail(email, {
           redirectTo: `${window.location.origin}/reset-password`,
