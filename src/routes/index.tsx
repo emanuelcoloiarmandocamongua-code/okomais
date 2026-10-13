@@ -90,7 +90,7 @@ function Index() {
             Ainda sem produtos. O administrador pode adicioná-los no <Link to="/admin" className="font-semibold text-[var(--brand-blue)]">painel admin</Link>.
           </div>
         ) : (
-           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-3">
+           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
             {showcase.map((p) => <ProductCard key={p.id} product={p} />)}
           </div>
         )}
@@ -107,7 +107,7 @@ function ProductCollection({ title, subtitle, items }: { title: string; subtitle
         <div><h2 className="text-2xl font-black">{title}</h2><p className="text-sm text-muted-foreground">{subtitle}</p></div>
         <Link to="/loja" className="shrink-0 text-sm font-bold text-[var(--brand-blue)]">Ver mais</Link>
       </div>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-3">
+       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
         {items.map((p) => <ProductCard key={p.id} product={p} />)}
       </div>
     </section>
