@@ -32,7 +32,7 @@ function Index() {
   return (
     <Layout>
       <section className="relative overflow-hidden">
-         <img src={bannerUrl || heroImg} alt="Produtos OKOmais Angola" width={1600} height={900} className="h-[54vh] max-h-[580px] min-h-[360px] w-full object-cover" />
+         <img src={bannerUrl || heroImg} alt="Produtos OKOmais Angola" width={1920} height={1088} className="h-[54vh] max-h-[580px] min-h-[360px] w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 flex justify-center pb-8 md:pb-14">
            <Link to="/loja" className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-base font-black uppercase tracking-wide text-[var(--brand-blue)] shadow-2xl transition-transform hover:scale-105">
@@ -90,7 +90,7 @@ function Index() {
             Ainda sem produtos. O administrador pode adicioná-los no <Link to="/admin" className="font-semibold text-[var(--brand-blue)]">painel admin</Link>.
           </div>
         ) : (
-           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-3">
+           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
             {showcase.map((p) => <ProductCard key={p.id} product={p} />)}
           </div>
         )}
@@ -107,7 +107,7 @@ function ProductCollection({ title, subtitle, items }: { title: string; subtitle
         <div><h2 className="text-2xl font-black">{title}</h2><p className="text-sm text-muted-foreground">{subtitle}</p></div>
         <Link to="/loja" className="shrink-0 text-sm font-bold text-[var(--brand-blue)]">Ver mais</Link>
       </div>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-3">
+       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
         {items.map((p) => <ProductCard key={p.id} product={p} />)}
       </div>
     </section>
