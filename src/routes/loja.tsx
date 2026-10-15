@@ -12,7 +12,7 @@ export const Route = createFileRoute("/loja")({
     cat: typeof s.cat === "string" ? s.cat : undefined,
     sort: typeof s.sort === "string" ? s.sort : undefined,
   }),
-  head: () => ({ meta: [{ title: "Loja — OKOmais Angola" }, { name: "description", content: "Explore todos os produtos da OKOmais Angola." }] }),
+  head: () => ({ meta: [{"title": "Loja — OKOmais Angola"}, {"name": "description", "content": "Explore todos os produtos da OKOmais Angola."}, {"property": "og:title", "content": "Loja — OKOmais Angola"}, {"property": "og:description", "content": "Explore todos os produtos da OKOmais Angola."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }),
   component: Loja,
 });
 
@@ -67,7 +67,7 @@ function Loja() {
             Nenhum produto encontrado.
           </div>
         ) : (
-          <div className="mt-6 grid grid-cols-2 gap-1.5 sm:grid-cols-3 sm:gap-2 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-2 gap-x-2 gap-y-7 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-4">
             {filtered.map((p) => <ProductCard key={p.id} product={p} />)}
           </div>
         )}

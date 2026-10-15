@@ -3,7 +3,7 @@ import { BadgeCheck, MessageCircle, ShieldCheck, Truck } from "lucide-react";
 import { Layout } from "@/components/Layout";
 
 export const Route = createFileRoute("/sobre")({
-  head: () => ({ meta: [{ title: "Sobre nós — OKOmais Angola" }, { name: "description", content: "Conheça a OKOmais Angola, loja online em Angola." }] }),
+  head: () => ({ meta: [{"title": "Sobre nós — OKOmais Angola"}, {"name": "description", "content": "Conheça a loja OKOmais Angola e o nosso atendimento em Luanda."}, {"property": "og:title", "content": "Sobre nós — OKOmais Angola"}, {"property": "og:description", "content": "Conheça a loja OKOmais Angola e o nosso atendimento em Luanda."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }),
   component: About,
 });
 

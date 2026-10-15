@@ -90,8 +90,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:site", content: "@OKOplus" },
       { name: "twitter:title", content: "OKOmais Angola — Tudo num só lugar" },
       { name: "twitter:description", content: "Novidades, produtos selecionados e entrega ao domicílio em Angola." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/65f73e93-d775-48da-b337-fdd79a2a6dfc/id-preview-6a48e251--bd63cf75-d285-4714-87a2-3ff296decefe.lovable.app-1782770906420.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/65f73e93-d775-48da-b337-fdd79a2a6dfc/id-preview-6a48e251--bd63cf75-d285-4714-87a2-3ff296decefe.lovable.app-1782770906420.png" },
     ],
     links: [
       {

@@ -1,16 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
 import { ProductCard } from "@/components/ProductCard";
-import { products } from "@/data/products";
+import { useProducts } from "@/lib/product-queries";
 import { useStore } from "@/lib/store";
 
 export const Route = createFileRoute("/favoritos")({
-  head: () => ({ meta: [{ title: "Favoritos — OKOmais Angola" }] }),
+  head: () => ({ meta: [{"title": "Favoritos — OKOmais Angola"}, {"name": "description", "content": "Consulte os seus produtos favoritos na OKOmais Angola."}, {"property": "og:title", "content": "Favoritos — OKOmais Angola"}, {"property": "og:description", "content": "Consulte os seus produtos favoritos na OKOmais Angola."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }),
   component: Fav,
 });
 
 function Fav() {
   const { wishlist } = useStore();
+  const { data: products = [] } = useProducts();
   const items = products.filter((p) => wishlist.includes(p.id));
   return (
     <Layout>

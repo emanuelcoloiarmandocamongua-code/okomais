@@ -5,7 +5,7 @@ import { Layout } from "@/components/Layout";
 import { applyOverride, calcShipping, formatKz, getCouponDiscount, useStore } from "@/lib/store";
 
 export const Route = createFileRoute("/carrinho")({
-  head: () => ({ meta: [{ title: "Carrinho — OKOmais Angola" }] }),
+  head: () => ({ meta: [{"title": "Carrinho — OKOmais Angola"}, {"name": "description", "content": "Consulte os produtos, quantidades e total do seu carrinho OKOmais Angola."}, {"property": "og:title", "content": "Carrinho — OKOmais Angola"}, {"property": "og:description", "content": "Consulte os produtos, quantidades e total do seu carrinho OKOmais Angola."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }),
   component: Cart,
 });
 

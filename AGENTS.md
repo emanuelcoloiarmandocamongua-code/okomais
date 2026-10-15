@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Use the shared ProductCard for store collection grids so photo framing and shopping actions remain consistent across listings.
+- Import the current shop logo asset for the storefront header and derive the favicon from it so branding stays synchronized.

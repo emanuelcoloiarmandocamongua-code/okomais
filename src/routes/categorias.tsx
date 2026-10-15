@@ -21,10 +21,10 @@ function Cats() {
             const count = categoryProducts.length;
             const cover = categoryProducts[0]?.image;
             return (
-              <Link key={c.slug} to="/loja" search={{ cat: c.slug } as never} className="group relative aspect-[4/3] overflow-hidden border border-border bg-muted transition-all hover:border-[var(--brand-blue)] hover:shadow-[var(--shadow-soft)]">
-                {cover ? <img src={cover} alt={c.name} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" /> : <div className="h-full w-full bg-[var(--brand-blue)]/10" />}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-4 text-white">
+              <Link key={c.slug} to="/loja" search={{ cat: c.slug } as never} className="group text-center">
+                {cover ? <img src={cover} alt={c.name} className="aspect-square w-full rounded-lg border border-border bg-background object-contain p-3 transition-transform duration-500 motion-safe:group-hover:scale-105" /> : <div className="aspect-square w-full bg-accent" />}
+                
+                <div className="pt-3 text-foreground group-hover:text-primary">
                   <div className="text-base font-black">{c.name}</div>
                   <div className="text-xs opacity-80">{count} produto{count === 1 ? "" : "s"}</div>
                 </div>

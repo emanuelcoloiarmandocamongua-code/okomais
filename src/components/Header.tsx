@@ -1,5 +1,7 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { Heart, Menu, Search, ShoppingCart, User, Shield, LogOut, X, SlidersHorizontal, Truck, Phone, Clock, MessageCircle, Mail, ShieldCheck, MapPin, CreditCard } from "lucide-react";
+import logo from "@/assets/okomais-logo.png";
+import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { useStore } from "@/lib/store";
 import { useAuth } from "@/lib/auth";
@@ -31,8 +33,8 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
-      <div className="overflow-hidden bg-[var(--brand-blue)] text-primary-foreground text-xs">
+    <header className="relative z-40 border-b border-border bg-background">
+      <div className="overflow-hidden bg-primary text-primary-foreground text-xs">
         <div className="flex whitespace-nowrap py-1.5 animate-marquee">
           {[...Array(2)].map((_, dup) => (
             <div key={dup} className="flex shrink-0 items-center gap-8 pr-8">
@@ -48,10 +50,10 @@ export function Header() {
           ))}
         </div>
       </div>
-      <div className="mx-auto grid max-w-7xl grid-cols-3 items-center gap-3 px-4 py-3">
+      <div className="mx-auto grid max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-5">
         <div className="flex items-center gap-1 justify-self-start">
           {isAdmin && (
-            <Link to="/admin" className="hidden items-center gap-1 rounded-full bg-[var(--brand-green)] px-3 py-1.5 text-xs font-bold text-primary-foreground shadow-[var(--shadow-soft)] md:inline-flex" aria-label="Painel Admin">
+            <Link to="/admin" className="hidden items-center gap-1 rounded-full bg-secondary px-3 py-1.5 text-xs font-bold text-primary-foreground shadow-[var(--shadow-soft)] md:inline-flex" aria-label="Painel Admin">
               <Shield className="h-3.5 w-3.5" /> Admin
             </Link>
           )}
@@ -64,13 +66,12 @@ export function Header() {
               <User className="h-4 w-4" /> Entrar
             </Link>
           ) : null}
-          <button onClick={() => setOpen((o) => !o)} className="grid h-10 w-10 place-items-center rounded-full hover:bg-muted" aria-label="Menu">
+          <Button variant="ghost" size="icon" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label="Menu" title="Menu" className="rounded-full">
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+          </Button>
         </div>
         <Link to="/" className="justify-self-center text-center leading-none">
-          <span className="block text-2xl font-black md:text-5xl">OKOmais</span>
-          <span className="mt-1 block text-[9px] font-extrabold uppercase tracking-[0.28em] text-[var(--brand-blue)] md:text-[10px]">Angola</span>
+          <img src={logo} alt="OKOmais Angola" width={1058} height={271} className="h-auto w-40 md:w-64" />
         </Link>
         <div className="flex items-center gap-1 justify-self-end">
           <Link to="/favoritos" className="relative hidden h-11 w-11 place-items-center rounded-full hover:bg-muted sm:grid" aria-label="Favoritos">
@@ -79,7 +80,7 @@ export function Header() {
           </Link>
           <Link
             to="/carrinho"
-            className="relative grid h-12 w-12 place-items-center rounded-full bg-[var(--brand-blue)] text-primary-foreground shadow-[var(--shadow-soft)] hover:opacity-90"
+            className="relative grid h-11 w-11 place-items-center rounded-full text-foreground hover:bg-accent"
             aria-label="Carrinho"
           >
             <ShoppingCart className="h-6 w-6" />
@@ -89,18 +90,18 @@ export function Header() {
       </div>
 
       <nav className="hidden border-t border-border md:block">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-end gap-1 px-4">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-1 px-4">
           {staticNav.map((n) => {
             const active = pathname === n.to;
             return (
-              <Link key={n.to} to={n.to} className={`px-3 py-3 text-sm font-medium transition-colors hover:text-[var(--brand-blue)] ${active ? "text-[var(--brand-blue)]" : "text-foreground"}`}>
+              <Link key={n.to} to={n.to} className={`px-3 py-3 text-sm font-medium transition-colors hover:text-primary ${active ? "text-primary" : "text-foreground"}`}>
                 {n.label}
               </Link>
             );
           })}
           <span className="mx-2 h-4 w-px bg-border" />
           {categories.map((c) => (
-            <Link key={c.slug} to="/loja" search={{ cat: c.slug } as never} className="rounded-full px-3 py-1.5 text-sm font-medium text-foreground hover:bg-muted hover:text-[var(--brand-blue)]">
+            <Link key={c.slug} to="/loja" search={{ cat: c.slug } as never} className="rounded-full px-3 py-1.5 text-sm font-medium text-foreground hover:bg-muted hover:text-primary">
               {c.name}
             </Link>
           ))}
@@ -113,18 +114,18 @@ export function Header() {
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
-               placeholder="O que procura hoje?"
+               aria-label="Pesquisar produtos" placeholder="Procurar produtos..."
               className="h-12 w-full bg-muted px-4 text-base outline-none placeholder:text-muted-foreground"
             />
-            <button type="submit" aria-label="Procurar" className="grid w-16 shrink-0 place-items-center bg-[var(--brand-blue)] text-primary-foreground">
+            <Button type="submit" aria-label="Procurar" title="Procurar" className="h-12 w-16 shrink-0 rounded-none">
               <Search className="h-5 w-5" />
-            </button>
+            </Button>
           </div>
         </form>
       </div>
 
 
-      <div className="border-t border-border bg-muted/30">
+      <div className={`border-t border-border bg-muted/30 ${pathname === "/loja" ? "" : "hidden"}`}>
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-4 py-2 text-xs">
           <span className="inline-flex items-center gap-1 font-semibold text-muted-foreground">
             <SlidersHorizontal className="h-3.5 w-3.5" /> Filtros:
@@ -132,7 +133,7 @@ export function Header() {
           <select
             value={cat}
             onChange={(e) => { setCat(e.target.value); navigate({ to: "/loja", search: { q, cat: e.target.value || undefined, sort } as never }); }}
-            className="h-8 rounded-full border border-border bg-background px-3 text-xs outline-none"
+            className="h-8 rounded-full border border-border bg-background px-3 text-xs outline-none" aria-label="Filtrar categorias"
           >
             <option value="">Todas as categorias</option>
             {categories.map((c) => <option key={c.slug} value={c.slug}>{c.name}</option>)}
@@ -140,7 +141,7 @@ export function Header() {
           <select
             value={sort}
             onChange={(e) => { setSort(e.target.value); navigate({ to: "/loja", search: { q, cat: cat || undefined, sort: e.target.value } as never }); }}
-            className="h-8 rounded-full border border-border bg-background px-3 text-xs outline-none"
+            className="h-8 rounded-full border border-border bg-background px-3 text-xs outline-none" aria-label="Ordenar produtos"
           >
             <option value="relevance">Organizar por: Relevância</option>
             <option value="price-asc">Preço: menor → maior</option>
@@ -152,7 +153,7 @@ export function Header() {
       </div>
 
       {open && (
-        <div className="border-t border-border bg-background md:hidden">
+        <div className="border-t border-border bg-background">
           <div className="flex flex-col p-2">
             {staticNav.map((n) => (
               <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="rounded-md px-3 py-2 text-sm font-medium hover:bg-muted">
@@ -166,7 +167,7 @@ export function Header() {
               </Link>
             ))}
             {isAdmin && (
-              <Link to="/admin" onClick={() => setOpen(false)} className="mt-2 rounded-md bg-[var(--brand-green)] px-3 py-2 text-sm font-bold text-primary-foreground">
+              <Link to="/admin" onClick={() => setOpen(false)} className="mt-2 rounded-md bg-secondary px-3 py-2 text-sm font-bold text-primary-foreground">
                 Painel Admin
               </Link>
             )}
@@ -184,7 +185,7 @@ export function Header() {
 
 function Badge({ children }: { children: React.ReactNode }) {
   return (
-    <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-[var(--brand-green)] px-1 text-[10px] font-bold text-primary-foreground">
+    <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-secondary px-1 text-[10px] font-bold text-primary-foreground">
       {children}
     </span>
   );

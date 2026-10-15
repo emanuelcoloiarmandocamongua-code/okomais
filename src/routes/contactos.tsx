@@ -5,7 +5,7 @@ import { Layout } from "@/components/Layout";
 import { whatsappLink } from "@/components/WhatsAppButton";
 
 export const Route = createFileRoute("/contactos")({
-  head: () => ({ meta: [{ title: "Contactos — OKOmais Angola" }, { name: "description", content: "Fale com a OKOmais Angola. Encomendas: +244 955 422 203." }] }),
+  head: () => ({ meta: [{"title": "Contactos — OKOmais Angola"}, {"name": "description", "content": "Fale com a OKOmais Angola. Encomendas: +244 955 422 203."}, {"property": "og:title", "content": "Contactos — OKOmais Angola"}, {"property": "og:description", "content": "Fale com a OKOmais Angola. Encomendas: +244 955 422 203."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }),
   component: Contact,
 });
 

@@ -3,7 +3,7 @@ import { MapPin, Phone, Mail, ShieldCheck, Truck, MessageCircle, BadgeCheck } fr
 
 export function Footer() {
   return (
-    <footer className="mt-16 bg-[var(--brand-blue)] text-primary-foreground">
+    <footer className="mt-16 bg-accent text-accent-foreground">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <div className="mb-3 leading-none"><div className="text-3xl font-black">OKOmais</div><div className="mt-1 text-xs font-bold uppercase tracking-[0.28em] opacity-80">Angola</div></div>
@@ -37,7 +37,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-white/20">
+      <div className="border-t border-primary/15">
         <div className="mx-auto grid max-w-7xl gap-4 px-4 py-6 text-sm sm:grid-cols-2 md:grid-cols-4">
           <Trust icon={<Truck className="h-4 w-4" />} label="Entrega rápida em Luanda" />
           <Trust icon={<ShieldCheck className="h-4 w-4" />} label="Pagamento seguro" />
@@ -45,7 +45,7 @@ export function Footer() {
           <Trust icon={<BadgeCheck className="h-4 w-4" />} label="Garantia de satisfação" />
         </div>
       </div>
-      <div className="border-t border-white/20 py-4 text-center text-xs opacity-80">
+      <div className="border-t border-primary/15 py-4 text-center text-xs opacity-80">
         © {new Date().getFullYear()} OKOmais Angola. Todos os direitos reservados.
       </div>
     </footer>
@@ -55,7 +55,7 @@ export function Footer() {
 function Trust({ icon, label }: { icon: React.ReactNode; label: string }) {
   return (
     <div className="flex items-center gap-2">
-      <span className="grid h-8 w-8 place-items-center rounded-full bg-white/15">{icon}</span>
+      <span className="grid h-8 w-8 place-items-center rounded-full bg-primary/10">{icon}</span>
       <span>{label}</span>
     </div>
   );

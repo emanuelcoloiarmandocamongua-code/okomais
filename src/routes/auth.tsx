@@ -6,12 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 
 export const Route = createFileRoute("/auth")({
-  head: () => ({
-    meta: [
-      { title: "Entrar — OKOmais Angola" },
-      { name: "description", content: "Aceda à sua conta OKOmais Angola ou registe-se para comprar e acompanhar as suas encomendas." },
-    ],
-  }),
+  head: () => ({ meta: [{"title": "Entrar — OKOmais Angola"}, {"name": "description", "content": "Aceda à sua conta OKOmais Angola ou registe-se para acompanhar encomendas."}, {"property": "og:title", "content": "Entrar — OKOmais Angola"}, {"property": "og:description", "content": "Aceda à sua conta OKOmais Angola ou registe-se para acompanhar encomendas."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }),
   component: AuthPage,
 });
 
