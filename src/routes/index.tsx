@@ -37,7 +37,7 @@ function Index() {
         <div className="absolute inset-x-0 bottom-0 flex justify-center pb-8 md:pb-14">
            <Button asChild size="lg" className="h-12 rounded-md px-8 text-base font-bold uppercase shadow-lg"><Link to="/loja">
             <ShoppingBag className="h-5 w-5" /> Compra aqui
-          </Link>
+          </Link></Button>
         </div>
       </section>
 
