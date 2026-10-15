@@ -4,4 +4,6 @@
 - [x] Tornar descrição organizada e expansível
 - [ ] Implementar aviso automático WhatsApp (aguarda credenciais oficiais)
 - [x] Validar em telemóvel e computador
+- [ ] Adaptar apresentação às fotografias de referência com logótipo OKOmais
+- [ ] Validar pesquisa, fotografias, carrinho e apresentação em diferentes ecrãs
 - [ ] Aviso automático WhatsApp de novas encomendas (aguarda ligação WhatsApp Business)
