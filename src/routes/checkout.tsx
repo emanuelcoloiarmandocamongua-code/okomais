@@ -10,7 +10,7 @@ import { calcShipping, formatKz, getCouponDiscount, useStore } from "@/lib/store
 
 
 export const Route = createFileRoute("/checkout")({
-  head: () => ({ meta: [{ title: "Finalizar compra — OKO+" }] }),
+  head: () => ({ meta: [{"title": "Finalizar compra — OKOmais Angola"}, {"name": "description", "content": "Finalize a sua encomenda na OKOmais Angola com os dados de entrega e pagamento."}, {"property": "og:title", "content": "Finalizar compra — OKOmais Angola"}, {"property": "og:description", "content": "Finalize a sua encomenda na OKOmais Angola com os dados de entrega e pagamento."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }),
   component: Checkout,
 });
 

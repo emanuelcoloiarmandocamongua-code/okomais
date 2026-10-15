@@ -8,7 +8,7 @@ type Search = { id?: string };
 
 export const Route = createFileRoute("/rastreamento")({
   validateSearch: (s: Record<string, unknown>): Search => ({ id: typeof s.id === "string" ? s.id : undefined }),
-  head: () => ({ meta: [{ title: "Rastrear encomenda — OKOmais Angola" }] }),
+  head: () => ({ meta: [{"title": "Rastrear encomenda — OKOmais Angola"}, {"name": "description", "content": "Acompanhe a sua encomenda na OKOmais Angola."}, {"property": "og:title", "content": "Rastrear encomenda — OKOmais Angola"}, {"property": "og:description", "content": "Acompanhe a sua encomenda na OKOmais Angola."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }),
   component: Track,
 });
 

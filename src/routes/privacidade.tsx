@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
 
 export const Route = createFileRoute("/privacidade")({
-  head: () => ({ meta: [{ title: "Política de Privacidade — OKOmais Angola" }] }),
+  head: () => ({ meta: [{"title": "Política de Privacidade — OKOmais Angola"}, {"name": "description", "content": "Saiba como a OKOmais Angola trata os seus dados pessoais."}, {"property": "og:title", "content": "Política de Privacidade — OKOmais Angola"}, {"property": "og:description", "content": "Saiba como a OKOmais Angola trata os seus dados pessoais."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }),
   component: Privacy,
 });
 

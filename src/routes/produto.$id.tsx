@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronDown, Heart, MessageCircle, ShieldCheck, ShoppingCart, Star, Truck } from "lucide-react";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import { Layout } from "@/components/Layout";
 import { RelatedCarousel } from "@/components/RelatedCarousel";
 import { SaleDocButton } from "@/components/SaleDocButton";
@@ -16,7 +17,7 @@ export const Route = createFileRoute("/produto/$id")({
     <Layout>
       <div className="mx-auto max-w-3xl px-4 py-20 text-center">
         <h1 className="text-2xl font-bold">Produto não encontrado</h1>
-        <Link to="/loja" className="mt-4 inline-block text-[var(--brand-blue)]">Voltar para a loja</Link>
+        <Link to="/loja" className="mt-4 inline-block text-primary">Voltar para a loja</Link>
       </div>
     </Layout>
   ),
@@ -39,7 +40,7 @@ function Detail() {
       <Layout>
         <div className="mx-auto max-w-3xl px-4 py-20 text-center">
           <h1 className="text-2xl font-bold">Produto não encontrado</h1>
-          <Link to="/loja" className="mt-4 inline-block text-[var(--brand-blue)]">Voltar para a loja</Link>
+          <Link to="/loja" className="mt-4 inline-block text-primary">Voltar para a loja</Link>
         </div>
       </Layout>
     );
@@ -62,8 +63,8 @@ function Detail() {
 
         <div className="grid gap-8 lg:grid-cols-2">
           <div>
-            <div className="overflow-hidden rounded-3xl border border-border bg-muted">
-              <img src={mainSrc} alt={product.name} className="aspect-square w-full object-cover" />
+            <div className="overflow-hidden rounded-lg border border-border bg-background">
+              <img src={mainSrc} alt={product.name} className="aspect-square w-full object-contain p-3" />
             </div>
             {gallery.length > 1 && (
               <div className="mt-3 grid grid-cols-5 gap-2">
@@ -73,7 +74,7 @@ function Detail() {
                     onClick={() => setActive(i)}
                     className={`overflow-hidden rounded-lg border-2 ${i === active ? "border-[var(--brand-blue)]" : "border-transparent"}`}
                   >
-                    <img src={src} alt="" className="aspect-square w-full object-cover" />
+                    <img src={src} alt="" className="aspect-square w-full object-contain p-3" />
                   </button>
                 ))}
               </div>
@@ -87,14 +88,14 @@ function Detail() {
           </div>
           <div>
             <div className="flex items-start justify-between gap-3">
-              <span className="text-xs font-semibold uppercase tracking-wide text-[var(--brand-blue)]">{product.category}</span>
+              <span className="text-xs font-semibold uppercase tracking-wide text-primary">{product.category}</span>
             </div>
-            <h1 className="mt-2 text-3xl font-black">{product.name}</h1>
+            <h1 className="mt-2 text-2xl font-black sm:text-3xl">{product.name}</h1>
             <div className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
               <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" /> {product.rating.toFixed(1)} ({product.reviews} avaliações)
             </div>
             <div className="mt-4 flex items-end gap-3">
-              <span className="text-3xl font-black text-[var(--brand-blue)]">{formatKz(product.price)}</span>
+              <span className="text-2xl font-black sm:text-3xl text-primary">{formatKz(product.price)}</span>
               {product.oldPrice && <span className="text-base text-muted-foreground line-through">{formatKz(product.oldPrice)}</span>}
             </div>
             <div className="mt-6 flex flex-wrap gap-3">
@@ -105,7 +106,7 @@ function Detail() {
                 <ShoppingCart className="h-4 w-4" /> Adicionar ao Carrinho
               </button>
               <button onClick={() => toggleWish(product.id)} aria-label="Favoritos" className="grid h-12 w-12 place-items-center rounded-full border border-border hover:bg-muted">
-                <Heart className={`h-5 w-5 ${wished ? "fill-[var(--brand-blue)] text-[var(--brand-blue)]" : ""}`} />
+                <Heart className={`h-5 w-5 ${wished ? "fill-[var(--brand-blue)] text-primary" : ""}`} />
               </button>
             </div>
 
@@ -123,13 +124,13 @@ function Detail() {
         </div>
 
         <section className="mt-12 border-y border-border bg-card py-2">
-          <button type="button" onClick={() => setDescriptionOpen((value) => !value)} className="flex w-full items-center justify-between gap-4 py-5 text-left" aria-expanded={descriptionOpen}>
-            <span><span className="block text-xl font-black">Sobre este produto</span><span className="mt-1 block text-xs text-muted-foreground">Clique para ver todos os detalhes</span></span>
-            <ChevronDown className={`h-6 w-6 text-[var(--brand-blue)] transition-transform ${descriptionOpen ? "rotate-180" : ""}`} />
-          </button>
+          <Button variant="ghost" type="button" onClick={() => setDescriptionOpen((value) => !value)} className="h-auto w-full justify-between gap-4 rounded-none px-0 py-5 text-left whitespace-normal" aria-expanded={descriptionOpen}>
+            <span><span className="block text-xl font-black">Sobre este produto</span></span>
+            <ChevronDown className={`h-6 w-6 text-primary transition-transform ${descriptionOpen ? "rotate-180" : ""}`} />
+          </Button>
           {descriptionOpen && (
             <div className="border-t border-border py-6">
-              <h3 className="mb-3 text-sm font-black uppercase text-[var(--brand-blue)]">Descrição e informações importantes</h3>
+              <h3 className="mb-3 text-sm font-black uppercase text-primary">Descrição e informações importantes</h3>
               <p className="max-w-4xl whitespace-pre-line text-sm font-medium leading-7 text-foreground">{product.description}</p>
               <div className="mt-5 grid gap-2 text-sm sm:grid-cols-2">
                 <strong className="border-l-4 border-[var(--brand-blue)] bg-muted p-3">Entrega ao domicílio disponível</strong>

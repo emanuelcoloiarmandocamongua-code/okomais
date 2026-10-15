@@ -12,7 +12,7 @@ export const Route = createFileRoute("/loja")({
     cat: typeof s.cat === "string" ? s.cat : undefined,
     sort: typeof s.sort === "string" ? s.sort : undefined,
   }),
-  head: () => ({ meta: [{ title: "Loja — OKOmais Angola" }, { name: "description", content: "Explore todos os produtos da OKOmais Angola." }] }),
+  head: () => ({ meta: [{"title": "Loja — OKOmais Angola"}, {"name": "description", "content": "Explore todos os produtos da OKOmais Angola."}, {"property": "og:title", "content": "Loja — OKOmais Angola"}, {"property": "og:description", "content": "Explore todos os produtos da OKOmais Angola."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }),
   component: Loja,
 });
 

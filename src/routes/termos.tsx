@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
 
 export const Route = createFileRoute("/termos")({
-  head: () => ({ meta: [{ title: "Termos e Condições — OKOmais Angola" }] }),
+  head: () => ({ meta: [{"title": "Termos e Condições — OKOmais Angola"}, {"name": "description", "content": "Consulte as condições de compra e entrega da OKOmais Angola."}, {"property": "og:title", "content": "Termos e Condições — OKOmais Angola"}, {"property": "og:description", "content": "Consulte as condições de compra e entrega da OKOmais Angola."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }),
   component: Terms,
 });
 
