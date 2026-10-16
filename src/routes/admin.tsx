@@ -9,7 +9,7 @@ import { useAuth } from "@/lib/auth";
 import { useCategories, useProducts, type DbCategory } from "@/lib/product-queries";
 import type { Product } from "@/data/products";
 import { formatKz } from "@/lib/store";
-import { adminPinExists, clearAdminPinRpc, setAdminPinRpc, setSetting, uploadImage, useSetting, verifyAdminPin } from "@/lib/site-settings";
+import { setSetting, uploadImage, useSetting } from "@/lib/site-settings";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({ meta: [{"title": "Painel Admin — OKOmais Angola"}, {"name": "description", "content": "Consulte encomendas e faça a gestão da loja OKOmais Angola."}, {"property": "og:title", "content": "Painel Admin — OKOmais Angola"}, {"property": "og:description", "content": "Consulte encomendas e faça a gestão da loja OKOmais Angola."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }),
@@ -20,23 +20,6 @@ function AdminPage() {
   const { user, isAdmin, loading, signOut } = useAuth();
   const navigate = useNavigate();
   const [tab, setTab] = useState<"dashboard" | "products" | "categories" | "appearance" | "security">("dashboard");
-  const [pinOk, setPinOk] = useState(false);
-  const [pinChecking, setPinChecking] = useState(true);
-
-  useEffect(() => {
-    if (!isAdmin) return;
-    (async () => {
-      try {
-        const exists = await adminPinExists();
-        setPinOk(!exists);
-      } catch {
-        setPinOk(false);
-      } finally {
-        setPinChecking(false);
-      }
-    })();
-  }, [isAdmin]);
-
   useEffect(() => {
     if (!loading && !user) navigate({ to: "/auth" });
   }, [loading, user, navigate]);
@@ -59,13 +42,6 @@ function AdminPage() {
         </div>
       </Layout>
     );
-  }
-
-  if (pinChecking) {
-    return <Layout><div className="p-10 text-center">A verificar acesso...</div></Layout>;
-  }
-  if (!pinOk) {
-    return <Layout><PinPrompt onOk={() => setPinOk(true)} /></Layout>;
   }
 
   return (
@@ -114,37 +90,6 @@ function AdminPage() {
         {tab === "security" && <SecurityAdmin />}
       </div>
     </Layout>
-  );
-}
-
-function PinPrompt({ onOk }: { onOk: () => void }) {
-  const [pin, setPin] = useState("");
-  const [err, setErr] = useState("");
-  async function submit(e: React.FormEvent) {
-    e.preventDefault();
-    setErr("");
-    try {
-      const ok = await verifyAdminPin(pin);
-      if (ok) onOk();
-      else setErr("PIN incorreto");
-    } catch {
-      setErr("PIN incorreto");
-    }
-  }
-  return (
-    <form onSubmit={submit} className="mx-auto mt-16 max-w-sm rounded-3xl border border-border bg-card p-6 text-center shadow-[var(--shadow-soft)]">
-      <KeyRound className="mx-auto h-10 w-10 text-[var(--brand-blue)]" />
-      <h2 className="mt-3 text-xl font-black">Introduza o PIN de administrador</h2>
-      <p className="mt-1 text-xs text-muted-foreground">Camada extra de proteção do painel.</p>
-      <input
-        autoFocus type="password" inputMode="numeric" value={pin} onChange={(e) => setPin(e.target.value)}
-        className="mt-4 h-12 w-full rounded-xl border border-border bg-background px-3 text-center text-lg tracking-widest outline-none focus:border-[var(--brand-blue)]"
-        placeholder="••••"
-      />
-      {err && <p className="mt-2 text-sm text-destructive">{err}</p>}
-      <button className="mt-4 h-11 w-full rounded-xl bg-[var(--brand-blue)] font-semibold text-primary-foreground hover:opacity-90">Entrar</button>
-      <Link to="/auth" className="mt-3 inline-block text-xs text-muted-foreground hover:underline">Esqueci-me do PIN — recuperar conta</Link>
-    </form>
   );
 }
 
@@ -197,39 +142,6 @@ function AppearanceAdmin() {
 
 function SecurityAdmin() {
   const { user } = useAuth();
-  const [current, setCurrent] = useState("");
-  const [next, setNext] = useState("");
-  const [confirm2, setConfirm2] = useState("");
-  const [hasPin, setHasPin] = useState<boolean | null>(null);
-  const [saving, setSaving] = useState(false);
-
-  useEffect(() => {
-    adminPinExists().then((v) => setHasPin(v)).catch(() => setHasPin(false));
-  }, []);
-
-  async function save() {
-    if (next.length < 4) { toast.error("PIN deve ter ao menos 4 dígitos"); return; }
-    if (next !== confirm2) { toast.error("Os PINs não coincidem"); return; }
-    setSaving(true);
-    try {
-      await setAdminPinRpc(hasPin ? current : null, next);
-      toast.success("PIN atualizado");
-      setCurrent(""); setNext(""); setConfirm2(""); setHasPin(true);
-    } catch (e) {
-      toast.error(e instanceof Error && e.message.includes("current pin") ? "PIN atual incorreto" : "Erro ao atualizar PIN");
-    } finally { setSaving(false); }
-  }
-
-  async function remove() {
-    if (!confirm("Remover PIN de administrador?")) return;
-    try {
-      await clearAdminPinRpc(current);
-      toast.success("PIN removido");
-      setHasPin(false); setCurrent("");
-    } catch (e) {
-      toast.error(e instanceof Error && e.message.includes("current pin") ? "PIN atual incorreto" : "Erro ao remover PIN");
-    }
-  }
 
   async function sendRecovery() {
     if (!user?.email) return;
@@ -241,29 +153,10 @@ function SecurityAdmin() {
   }
 
   return (
-    <div className="grid gap-4 md:grid-cols-2">
-      <div className="rounded-2xl border border-border bg-card p-5">
-        <h3 className="text-lg font-bold">PIN de administrador</h3>
-        <p className="mt-1 text-xs text-muted-foreground">{hasPin ? "PIN ativo. Pode alterar ou remover a qualquer momento." : "Defina um PIN para bloquear o acesso ao painel."}</p>
-        <div className="mt-4 space-y-2">
-          {hasPin && (
-            <input value={current} onChange={(e) => setCurrent(e.target.value)} placeholder="PIN atual" type="password" inputMode="numeric" className={inputCls} />
-          )}
-          <input value={next} onChange={(e) => setNext(e.target.value)} placeholder={hasPin ? "Novo PIN" : "PIN (mínimo 4 dígitos)"} type="password" inputMode="numeric" className={inputCls} />
-          <input value={confirm2} onChange={(e) => setConfirm2(e.target.value)} placeholder="Confirmar PIN" type="password" inputMode="numeric" className={inputCls} />
-        </div>
-        <div className="mt-4 flex gap-2">
-          <button onClick={save} disabled={saving} className="rounded-xl bg-[var(--brand-blue)] px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90 disabled:opacity-50">
-            {hasPin ? "Alterar PIN" : "Definir PIN"}
-          </button>
-          {hasPin && (
-            <button onClick={remove} className="rounded-xl border border-destructive text-destructive px-4 py-2 text-sm font-semibold hover:bg-destructive/10">Remover PIN</button>
-          )}
-        </div>
-      </div>
+    <div className="grid gap-4">
       <div className="rounded-2xl border border-border bg-card p-5">
         <h3 className="text-lg font-bold">Recuperação de conta</h3>
-        <p className="mt-1 text-xs text-muted-foreground">Se esquecer o PIN ou palavra-passe, enviamos um link seguro para o e-mail da conta.</p>
+        <p className="mt-1 text-xs text-muted-foreground">Se esquecer a palavra-passe, enviamos um link seguro para o e-mail da conta.</p>
         <div className="mt-3 rounded-xl bg-muted p-3 text-sm">
           <span className="text-xs text-muted-foreground">E-mail da conta</span>
           <div className="font-semibold">{user?.email}</div>
