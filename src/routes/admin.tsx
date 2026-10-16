@@ -142,39 +142,6 @@ function AppearanceAdmin() {
 
 function SecurityAdmin() {
   const { user } = useAuth();
-  const [current, setCurrent] = useState("");
-  const [next, setNext] = useState("");
-  const [confirm2, setConfirm2] = useState("");
-  const [hasPin, setHasPin] = useState<boolean | null>(null);
-  const [saving, setSaving] = useState(false);
-
-  useEffect(() => {
-    adminPinExists().then((v) => setHasPin(v)).catch(() => setHasPin(false));
-  }, []);
-
-  async function save() {
-    if (next.length < 4) { toast.error("PIN deve ter ao menos 4 dígitos"); return; }
-    if (next !== confirm2) { toast.error("Os PINs não coincidem"); return; }
-    setSaving(true);
-    try {
-      await setAdminPinRpc(hasPin ? current : null, next);
-      toast.success("PIN atualizado");
-      setCurrent(""); setNext(""); setConfirm2(""); setHasPin(true);
-    } catch (e) {
-      toast.error(e instanceof Error && e.message.includes("current pin") ? "PIN atual incorreto" : "Erro ao atualizar PIN");
-    } finally { setSaving(false); }
-  }
-
-  async function remove() {
-    if (!confirm("Remover PIN de administrador?")) return;
-    try {
-      await clearAdminPinRpc(current);
-      toast.success("PIN removido");
-      setHasPin(false); setCurrent("");
-    } catch (e) {
-      toast.error(e instanceof Error && e.message.includes("current pin") ? "PIN atual incorreto" : "Erro ao remover PIN");
-    }
-  }
 
   async function sendRecovery() {
     if (!user?.email) return;
