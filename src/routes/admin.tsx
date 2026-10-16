@@ -153,29 +153,10 @@ function SecurityAdmin() {
   }
 
   return (
-    <div className="grid gap-4 md:grid-cols-2">
-      <div className="rounded-2xl border border-border bg-card p-5">
-        <h3 className="text-lg font-bold">PIN de administrador</h3>
-        <p className="mt-1 text-xs text-muted-foreground">{hasPin ? "PIN ativo. Pode alterar ou remover a qualquer momento." : "Defina um PIN para bloquear o acesso ao painel."}</p>
-        <div className="mt-4 space-y-2">
-          {hasPin && (
-            <input value={current} onChange={(e) => setCurrent(e.target.value)} placeholder="PIN atual" type="password" inputMode="numeric" className={inputCls} />
-          )}
-          <input value={next} onChange={(e) => setNext(e.target.value)} placeholder={hasPin ? "Novo PIN" : "PIN (mínimo 4 dígitos)"} type="password" inputMode="numeric" className={inputCls} />
-          <input value={confirm2} onChange={(e) => setConfirm2(e.target.value)} placeholder="Confirmar PIN" type="password" inputMode="numeric" className={inputCls} />
-        </div>
-        <div className="mt-4 flex gap-2">
-          <button onClick={save} disabled={saving} className="rounded-xl bg-[var(--brand-blue)] px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90 disabled:opacity-50">
-            {hasPin ? "Alterar PIN" : "Definir PIN"}
-          </button>
-          {hasPin && (
-            <button onClick={remove} className="rounded-xl border border-destructive text-destructive px-4 py-2 text-sm font-semibold hover:bg-destructive/10">Remover PIN</button>
-          )}
-        </div>
-      </div>
+    <div className="grid gap-4">
       <div className="rounded-2xl border border-border bg-card p-5">
         <h3 className="text-lg font-bold">Recuperação de conta</h3>
-        <p className="mt-1 text-xs text-muted-foreground">Se esquecer o PIN ou palavra-passe, enviamos um link seguro para o e-mail da conta.</p>
+        <p className="mt-1 text-xs text-muted-foreground">Se esquecer a palavra-passe, enviamos um link seguro para o e-mail da conta.</p>
         <div className="mt-3 rounded-xl bg-muted p-3 text-sm">
           <span className="text-xs text-muted-foreground">E-mail da conta</span>
           <div className="font-semibold">{user?.email}</div>
