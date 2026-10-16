@@ -93,37 +93,6 @@ function AdminPage() {
   );
 }
 
-function PinPrompt({ onOk }: { onOk: () => void }) {
-  const [pin, setPin] = useState("");
-  const [err, setErr] = useState("");
-  async function submit(e: React.FormEvent) {
-    e.preventDefault();
-    setErr("");
-    try {
-      const ok = await verifyAdminPin(pin);
-      if (ok) onOk();
-      else setErr("PIN incorreto");
-    } catch {
-      setErr("PIN incorreto");
-    }
-  }
-  return (
-    <form onSubmit={submit} className="mx-auto mt-16 max-w-sm rounded-3xl border border-border bg-card p-6 text-center shadow-[var(--shadow-soft)]">
-      <KeyRound className="mx-auto h-10 w-10 text-[var(--brand-blue)]" />
-      <h2 className="mt-3 text-xl font-black">Introduza o PIN de administrador</h2>
-      <p className="mt-1 text-xs text-muted-foreground">Camada extra de proteção do painel.</p>
-      <input
-        autoFocus type="password" inputMode="numeric" value={pin} onChange={(e) => setPin(e.target.value)}
-        className="mt-4 h-12 w-full rounded-xl border border-border bg-background px-3 text-center text-lg tracking-widest outline-none focus:border-[var(--brand-blue)]"
-        placeholder="••••"
-      />
-      {err && <p className="mt-2 text-sm text-destructive">{err}</p>}
-      <button className="mt-4 h-11 w-full rounded-xl bg-[var(--brand-blue)] font-semibold text-primary-foreground hover:opacity-90">Entrar</button>
-      <Link to="/auth" className="mt-3 inline-block text-xs text-muted-foreground hover:underline">Esqueci-me do PIN — recuperar conta</Link>
-    </form>
-  );
-}
-
 function AppearanceAdmin() {
   const { data: banner, refetch } = useSetting<string>("hero_banner");
   const [saving, setSaving] = useState(false);
