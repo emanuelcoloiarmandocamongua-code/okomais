@@ -67,7 +67,7 @@ function Loja() {
             Nenhum produto encontrado.
           </div>
         ) : (
-          <div className="mt-6 grid grid-cols-2 gap-x-2 gap-y-7 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-2 gap-0 sm:grid-cols-3 lg:grid-cols-4">
             {filtered.map((p) => <ProductCard key={p.id} product={p} />)}
           </div>
         )}
