@@ -20,23 +20,6 @@ function AdminPage() {
   const { user, isAdmin, loading, signOut } = useAuth();
   const navigate = useNavigate();
   const [tab, setTab] = useState<"dashboard" | "products" | "categories" | "appearance" | "security">("dashboard");
-  const [pinOk, setPinOk] = useState(false);
-  const [pinChecking, setPinChecking] = useState(true);
-
-  useEffect(() => {
-    if (!isAdmin) return;
-    (async () => {
-      try {
-        const exists = await adminPinExists();
-        setPinOk(!exists);
-      } catch {
-        setPinOk(false);
-      } finally {
-        setPinChecking(false);
-      }
-    })();
-  }, [isAdmin]);
-
   useEffect(() => {
     if (!loading && !user) navigate({ to: "/auth" });
   }, [loading, user, navigate]);
@@ -59,13 +42,6 @@ function AdminPage() {
         </div>
       </Layout>
     );
-  }
-
-  if (pinChecking) {
-    return <Layout><div className="p-10 text-center">A verificar acesso...</div></Layout>;
-  }
-  if (!pinOk) {
-    return <Layout><PinPrompt onOk={() => setPinOk(true)} /></Layout>;
   }
 
   return (
