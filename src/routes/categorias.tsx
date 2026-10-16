@@ -13,19 +13,19 @@ function Cats() {
   return (
     <Layout>
       <div className="mx-auto max-w-7xl px-4 py-8">
-        <h1 className="text-3xl font-black">Categorias</h1>
-        <p className="mt-1 text-sm text-muted-foreground">Explore por categoria</p>
-        <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-3">
+        <h1 className="text-center text-2xl font-extrabold sm:text-3xl">Coleções OKOmais Angola</h1>
+        <p className="mt-2 text-center text-sm text-muted-foreground">Produtos selecionados para si</p>
+        <div className="mt-8 grid grid-cols-3 gap-x-4 gap-y-8 sm:gap-8">
           {categories.map((c) => {
             const categoryProducts = products.filter((p) => p.category === c.slug);
             const count = categoryProducts.length;
             const cover = categoryProducts[0]?.image;
             return (
               <Link key={c.slug} to="/loja" search={{ cat: c.slug } as never} className="group text-center">
-                {cover ? <img src={cover} alt={c.name} className="aspect-square w-full rounded-lg border border-border bg-background object-contain p-3 transition-transform duration-500 motion-safe:group-hover:scale-105" /> : <div className="aspect-square w-full bg-accent" />}
+                {cover ? <img src={cover} alt={c.name} className="aspect-square w-full bg-background object-contain p-1 transition-transform duration-500 motion-safe:group-hover:scale-105" /> : <div className="aspect-square w-full bg-accent" />}
                 
                 <div className="pt-3 text-foreground group-hover:text-primary">
-                  <div className="text-base font-black">{c.name}</div>
+                  <div className="break-words text-xs font-bold sm:text-lg">{c.name}</div>
                   <div className="text-xs opacity-80">{count} produto{count === 1 ? "" : "s"}</div>
                 </div>
               </Link>
