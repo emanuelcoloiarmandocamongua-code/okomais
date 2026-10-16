@@ -9,7 +9,7 @@ import { useAuth } from "@/lib/auth";
 import { useCategories, useProducts, type DbCategory } from "@/lib/product-queries";
 import type { Product } from "@/data/products";
 import { formatKz } from "@/lib/store";
-import { adminPinExists, clearAdminPinRpc, setAdminPinRpc, setSetting, uploadImage, useSetting, verifyAdminPin } from "@/lib/site-settings";
+import { setSetting, uploadImage, useSetting } from "@/lib/site-settings";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({ meta: [{"title": "Painel Admin — OKOmais Angola"}, {"name": "description", "content": "Consulte encomendas e faça a gestão da loja OKOmais Angola."}, {"property": "og:title", "content": "Painel Admin — OKOmais Angola"}, {"property": "og:description", "content": "Consulte encomendas e faça a gestão da loja OKOmais Angola."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }),
