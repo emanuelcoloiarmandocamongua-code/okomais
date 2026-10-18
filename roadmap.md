@@ -1,4 +1,5 @@
 - [x] Redesenhar identidade e página inicial em violeta
+- [ ] Adicionar pagamento manual Multicaixa Express com número, total e envio de comprovativo
 - [x] Deixar produtos mais largos e visíveis
 - [x] Atualizar categorias fotográficas e coleções
 - [x] Tornar descrição organizada e expansível
