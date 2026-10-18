@@ -1,5 +1,8 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
+import { Copy, MessageCircle, Smartphone } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { EXPRESS_PAYMENT, receiptMessage } from "@/lib/manual-payment";
 import { toast } from "sonner";
 import { Layout } from "@/components/Layout";
 import { whatsappLink } from "@/components/WhatsAppButton";
@@ -149,11 +152,29 @@ function Checkout() {
             </div>
             <div>
               <label className="text-xs font-semibold text-muted-foreground">Método de pagamento</label>
-              <div className="mt-1 grid grid-cols-2 gap-2 sm:grid-cols-3">
-                {["transferencia", "multicaixa", "dinheiro"].map((p) => (
+              <div className="mt-1 grid grid-cols-2 gap-2">
+                {["transferencia", "multicaixa", "dinheiro", EXPRESS_PAYMENT.method].map((p) => (
                   <Toggle key={p} active={form.pagamento === p} onClick={() => setForm({ ...form, pagamento: p })}>{p}</Toggle>
                 ))}
               </div>
+              {form.pagamento === EXPRESS_PAYMENT.method && (
+                <div className="mt-4 space-y-3 border-l-2 border-primary pl-4">
+                  <h2 className="flex items-center gap-2 font-bold text-primary"><Smartphone className="h-5 w-5" /> Multicaixa Express</h2>
+                  <p className="text-sm">No Express, transfira para este número e confirme o nome do destinatário antes de pagar.</p>
+                  <div className="flex items-center gap-2">
+                    <strong className="text-xl">{EXPRESS_PAYMENT.displayNumber}</strong>
+                    <Button type="button" variant="ghost" size="icon" aria-label="Copiar número Express" title="Copiar número" onClick={async () => {
+                      try { await navigator.clipboard.writeText(EXPRESS_PAYMENT.number); toast.success("Número copiado"); }
+                      catch { toast.error("Não foi possível copiar. Use o número apresentado."); }
+                    }}><Copy /></Button>
+                  </div>
+                  <p className="text-sm">Valor a pagar: <strong className="text-primary">{formatKz(total)}</strong></p>
+                  <p className="text-xs font-semibold text-muted-foreground">Pagamento pendente — sujeito à confirmação da loja.</p>
+                  <Button asChild variant="outline" className="h-auto min-h-10 whitespace-normal text-center">
+                    <a href={whatsappLink(receiptMessage(formatKz(total)))} target="_blank" rel="noopener noreferrer"><MessageCircle /> Enviar comprovativo no WhatsApp</a>
+                  </Button>
+                </div>
+              )}
             </div>
           </div>
 
@@ -175,9 +196,9 @@ function Checkout() {
                 <span>Total</span><span className="text-[var(--brand-blue)]">{formatKz(total)}</span>
               </div>
             </div>
-            <button type="submit" className="block w-full rounded-full bg-[var(--brand-green)] py-3 text-center text-sm font-bold text-primary-foreground shadow-[var(--shadow-soft)]">
+            <Button type="submit" className="h-auto w-full rounded-full bg-secondary py-3 text-center text-sm font-bold text-secondary-foreground">
               Confirmar pelo WhatsApp
-            </button>
+            </Button>
             <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="block text-center text-xs text-muted-foreground hover:text-foreground">
               Precisa de ajuda? Fale connosco
             </a>
@@ -197,7 +218,7 @@ function Field({ label, value, onChange, required, placeholder }: { label: strin
   );
 }
 function Toggle({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
-  return <button type="button" onClick={onClick} className={`rounded-lg border px-3 py-2 text-sm capitalize ${active ? "border-[var(--brand-blue)] bg-[var(--brand-blue)]/10 font-bold" : "border-border"}`}>{children}</button>;
+  return <Button type="button" variant="outline" aria-pressed={active} onClick={onClick} className={`h-auto min-h-10 whitespace-normal rounded-lg px-3 py-2 text-sm capitalize ${active ? "border-primary bg-primary/10 font-bold" : "border-border"}`}>{children}</Button>;
 }
 function Row({ label, value }: { label: string; value: string }) {
   return <div className="flex justify-between text-muted-foreground"><span>{label}</span><span className="text-foreground">{value}</span></div>;

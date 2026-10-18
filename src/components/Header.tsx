@@ -6,6 +6,7 @@ import { useState } from "react";
 import { useStore } from "@/lib/store";
 import { useAuth } from "@/lib/auth";
 import { useCategories } from "@/lib/product-queries";
+import { AdminOrderNotice } from "@/components/AdminOrderNotice";
 
 const staticNav = [
   { to: "/", label: "Início" },
@@ -52,6 +53,7 @@ export function Header() {
       </div>
       <div className="mx-auto grid max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-5">
         <div className="flex items-center gap-1 justify-self-start">
+          <AdminOrderNotice />
           {isAdmin && (
             <Link to="/admin" className="hidden items-center gap-1 rounded-full bg-secondary px-3 py-1.5 text-xs font-bold text-primary-foreground shadow-[var(--shadow-soft)] md:inline-flex" aria-label="Painel Admin">
               <Shield className="h-3.5 w-3.5" /> Admin
