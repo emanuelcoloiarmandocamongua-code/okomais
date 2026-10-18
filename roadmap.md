@@ -1,6 +1,6 @@
 - [x] Redesenhar identidade e página inicial em violeta
-- [ ] Adicionar pagamento manual Multicaixa Express com número, total e envio de comprovativo
-- [ ] Mostrar aviso de novas encomendas junto à entrada administrativa
+- [x] Adicionar pagamento manual Multicaixa Express com número, total e envio de comprovativo
+- [x] Mostrar aviso de encomendas pendentes junto à entrada administrativa, atualizado a cada 15 segundos
 - [x] Deixar produtos mais largos e visíveis
 - [x] Atualizar categorias fotográficas e coleções
 - [x] Tornar descrição organizada e expansível
