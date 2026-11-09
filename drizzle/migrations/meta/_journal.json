@@ -15,6 +15,13 @@
       "when": 1789122169462,
       "tag": "0001_order_report_fields",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794218247845,
+      "tag": "0002_admin_inventory_logistics_and_order_alerts",
+      "breakpoints": true
     }
   ]
 }
