@@ -9,3 +9,8 @@
 - [ ] Adaptar apresentação às novas fotografias: grelha branca, ações +/olho e separadores de coleções
 - [ ] Validar pesquisa, fotografias, carrinho e apresentação em diferentes ecrãs
 - [ ] Aviso automático WhatsApp de novas encomendas (aguarda ligação WhatsApp Business)
+- [ ] Adicionar stock baixo, ajustes de inventário e histórico de movimentos no painel
+- [ ] Adicionar estado logístico, transportadora e código de rastreio por encomenda
+- [ ] Mostrar contagem anónima de visitantes activos, sem identificar clientes
+- [ ] Criar avisos persistentes e em tempo real para cada nova encomenda no painel
+- [ ] Validar inventário, logística, visitantes e notificações de encomendas
