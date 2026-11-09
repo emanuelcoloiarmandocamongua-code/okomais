@@ -14,6 +14,38 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_order_notifications: {
+        Row: {
+          created_at: string
+          id: string
+          order_code: string
+          order_id: string
+          read_at: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          order_code: string
+          order_id: string
+          read_at?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          order_code?: string
+          order_id?: string
+          read_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "admin_order_notifications_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: true
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       categories: {
         Row: {
           created_at: string
@@ -41,8 +73,53 @@ export type Database = {
         }
         Relationships: []
       }
+      inventory_movements: {
+        Row: {
+          changed_by: string | null
+          created_at: string
+          id: string
+          product_id: string | null
+          product_name: string
+          quantity_change: number
+          reason: string
+          stock_after: number
+          stock_before: number
+        }
+        Insert: {
+          changed_by?: string | null
+          created_at?: string
+          id?: string
+          product_id?: string | null
+          product_name: string
+          quantity_change: number
+          reason: string
+          stock_after: number
+          stock_before: number
+        }
+        Update: {
+          changed_by?: string | null
+          created_at?: string
+          id?: string
+          product_id?: string | null
+          product_name?: string
+          quantity_change?: number
+          reason?: string
+          stock_after?: number
+          stock_before?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inventory_movements_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       orders: {
         Row: {
+          carrier: string | null
           code: string
           created_at: string
           customer_address: string | null
@@ -51,6 +128,8 @@ export type Database = {
           customer_phone: string
           id: string
           items: Json
+          logistics_notes: string | null
+          logistics_status: string
           notes: string | null
           payment_method: string
           province: string | null
@@ -60,10 +139,12 @@ export type Database = {
           status: string
           subtotal: number
           total: number
+          tracking_code: string | null
           updated_at: string
           zone: string
         }
         Insert: {
+          carrier?: string | null
           code: string
           created_at?: string
           customer_address?: string | null
@@ -72,6 +153,8 @@ export type Database = {
           customer_phone: string
           id?: string
           items?: Json
+          logistics_notes?: string | null
+          logistics_status?: string
           notes?: string | null
           payment_method?: string
           province?: string | null
@@ -81,10 +164,12 @@ export type Database = {
           status?: string
           subtotal?: number
           total?: number
+          tracking_code?: string | null
           updated_at?: string
           zone?: string
         }
         Update: {
+          carrier?: string | null
           code?: string
           created_at?: string
           customer_address?: string | null
@@ -93,6 +178,8 @@ export type Database = {
           customer_phone?: string
           id?: string
           items?: Json
+          logistics_notes?: string | null
+          logistics_status?: string
           notes?: string | null
           payment_method?: string
           province?: string | null
@@ -102,6 +189,7 @@ export type Database = {
           status?: string
           subtotal?: number
           total?: number
+          tracking_code?: string | null
           updated_at?: string
           zone?: string
         }
@@ -117,6 +205,7 @@ export type Database = {
           id: string
           image: string | null
           images: Json
+          low_stock_threshold: number
           name: string
           old_price: number | null
           price: number
@@ -136,6 +225,7 @@ export type Database = {
           id?: string
           image?: string | null
           images?: Json
+          low_stock_threshold?: number
           name: string
           old_price?: number | null
           price?: number
@@ -155,6 +245,7 @@ export type Database = {
           id?: string
           image?: string | null
           images?: Json
+          low_stock_threshold?: number
           name?: string
           old_price?: number | null
           price?: number
@@ -237,6 +328,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      adjust_product_stock: {
+        Args: { _delta: number; _product_id: string; _reason: string }
+        Returns: number
+      }
       admin_pin_exists: { Args: never; Returns: boolean }
       clear_admin_pin: { Args: { _current_pin: string }; Returns: undefined }
       set_admin_pin: {
