@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
 export type OrderStatus = "pendente" | "paga" | "cancelada";
+export type LogisticsStatus = "aguardando" | "preparando" | "enviado" | "entregue";
 
 export type OrderItem = { name: string; qty: number; price: number };
 
@@ -24,6 +25,10 @@ export type Order = {
   report_generated_at: string | null;
   report_filename: string | null;
   created_at: string;
+  logistics_status: LogisticsStatus;
+  carrier: string | null;
+  tracking_code: string | null;
+  logistics_notes: string | null;
 };
 
 export const statusLabel: Record<OrderStatus, string> = {
@@ -67,6 +72,14 @@ export function useOrders() {
 
 export async function updateOrderStatus(id: string, status: OrderStatus) {
   const { error } = await supabase.from("orders").update({ status }).eq("id", id);
+  if (error) throw error;
+}
+
+export async function updateOrderLogistics(
+  id: string,
+  values: Pick<Order, "logistics_status" | "carrier" | "tracking_code" | "logistics_notes">,
+) {
+  const { error } = await supabase.from("orders").update(values).eq("id", id);
   if (error) throw error;
 }
 

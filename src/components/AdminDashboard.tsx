@@ -7,6 +7,7 @@ import {
   FileDown,
   FileSpreadsheet,
   FileText,
+  Truck,
   Package,
   Trash2,
   XCircle,
@@ -16,6 +17,8 @@ import {
   markReportGenerated,
   statusLabel,
   updateOrderStatus,
+  updateOrderLogistics,
+  type LogisticsStatus,
   useOrders,
   type Order,
   type OrderStatus,
@@ -31,6 +34,7 @@ import {
 } from "@/lib/sale-docx";
 import { exportSalesPdf, exportSalesXlsx, summarize, topProducts } from "@/lib/reports";
 import { formatKz } from "@/lib/store";
+import { AdminOrderInbox } from "@/components/AdminOrderInbox";
 
 type RangeKey = "7" | "30" | "90" | "all";
 
@@ -107,6 +111,7 @@ export function AdminDashboard() {
 
   return (
     <div className="space-y-5">
+      <AdminOrderInbox />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex rounded-xl border border-border bg-card p-1">
           {ranges.map((r) => (
@@ -198,6 +203,7 @@ export function AdminDashboard() {
                 <th className="p-3">Total</th>
                 <th className="p-3">Estado</th>
                 <th className="p-3">Relatório</th>
+                <th className="p-3">Logística</th>
                 <th className="p-3"></th>
               </tr>
             </thead>
@@ -222,6 +228,7 @@ export function AdminDashboard() {
                   <td className="p-3">
                     <ReportCell key={`${o.id}-${o.status}`} order={o} onGenerated={() => refetch()} />
                   </td>
+                  <td className="p-3"><OrderLogisticsCell order={o} onSaved={() => refetch()} /></td>
                   <td className="p-3">
                     <div className="flex flex-wrap justify-end gap-1">
                       {o.status !== "paga" && (
@@ -244,6 +251,55 @@ export function AdminDashboard() {
           </table>
         </div>
       )}
+    </div>
+  );
+}
+
+const logisticsLabels: Record<LogisticsStatus, string> = {
+  aguardando: "Aguardando",
+  preparando: "A preparar",
+  enviado: "Enviado",
+  entregue: "Entregue",
+};
+
+function OrderLogisticsCell({ order, onSaved }: { order: Order; onSaved: () => void }) {
+  const [status, setStatus] = useState<LogisticsStatus>(order.logistics_status ?? "aguardando");
+  const [carrier, setCarrier] = useState(order.carrier ?? "");
+  const [tracking, setTracking] = useState(order.tracking_code ?? "");
+  const [notes, setNotes] = useState(order.logistics_notes ?? "");
+  const [saving, setSaving] = useState(false);
+
+  async function save() {
+    setSaving(true);
+    try {
+      await updateOrderLogistics(order.id, {
+        logistics_status: status,
+        carrier: carrier.trim() || null,
+        tracking_code: tracking.trim() || null,
+        logistics_notes: notes.trim() || null,
+      });
+      toast.success(`Logística da encomenda ${order.code} atualizada`);
+      onSaved();
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Erro ao guardar logística");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  const input = "h-8 w-full rounded-md border border-border bg-background px-2 text-xs outline-none focus:border-primary";
+  return (
+    <div className="w-48 space-y-1.5">
+      <label className="sr-only" htmlFor={`logistics-${order.id}`}>Estado logístico</label>
+      <select id={`logistics-${order.id}`} value={status} onChange={(event) => setStatus(event.target.value as LogisticsStatus)} className={input}>
+        {Object.entries(logisticsLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+      </select>
+      <input value={carrier} onChange={(event) => setCarrier(event.target.value)} placeholder="Transportadora" aria-label={`Transportadora ${order.code}`} className={input} />
+      <input value={tracking} onChange={(event) => setTracking(event.target.value)} placeholder="Código de rastreio" aria-label={`Código de rastreio ${order.code}`} className={input} />
+      <input value={notes} onChange={(event) => setNotes(event.target.value)} placeholder="Nota logística" aria-label={`Nota logística ${order.code}`} className={input} />
+      <button onClick={save} disabled={saving} className="inline-flex items-center gap-1 rounded-md bg-primary px-2 py-1 text-xs font-semibold text-primary-foreground disabled:opacity-50">
+        <Truck className="h-3.5 w-3.5" /> {saving ? "A guardar..." : logisticsLabels[status]}
+      </button>
     </div>
   );
 }

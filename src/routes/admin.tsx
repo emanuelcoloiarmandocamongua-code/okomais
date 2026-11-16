@@ -1,8 +1,9 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { Pencil, Plus, Trash2, LogOut, LayoutDashboard, Package, Tag, Image as ImageIcon, KeyRound, Upload, X } from "lucide-react";
+import { Pencil, Plus, Trash2, LogOut, LayoutDashboard, Package, Tag, Image as ImageIcon, KeyRound, Upload, X, Warehouse } from "lucide-react";
 import { AdminDashboard } from "@/components/AdminDashboard";
+import { AdminInventory } from "@/components/AdminInventory";
 import { Layout } from "@/components/Layout";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
@@ -19,7 +20,7 @@ export const Route = createFileRoute("/admin")({
 function AdminPage() {
   const { user, isAdmin, loading, signOut } = useAuth();
   const navigate = useNavigate();
-  const [tab, setTab] = useState<"dashboard" | "products" | "categories" | "appearance" | "security">("dashboard");
+  const [tab, setTab] = useState<"dashboard" | "inventory" | "products" | "categories" | "appearance" | "security">("dashboard");
   useEffect(() => {
     if (!loading && !user) navigate({ to: "/auth" });
   }, [loading, user, navigate]);
@@ -66,6 +67,10 @@ function AdminPage() {
             className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold ${tab === "dashboard" ? "bg-[var(--brand-blue)] text-primary-foreground" : "hover:bg-muted"}`}
           ><LayoutDashboard className="h-4 w-4" /> Dashboard</button>
           <button
+            onClick={() => setTab("inventory")}
+            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold ${tab === "inventory" ? "bg-primary text-primary-foreground" : "hover:bg-muted"}`}
+          ><Warehouse className="h-4 w-4" /> Stock</button>
+          <button
             onClick={() => setTab("products")}
             className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold ${tab === "products" ? "bg-[var(--brand-blue)] text-primary-foreground" : "hover:bg-muted"}`}
           ><Package className="h-4 w-4" /> Produtos</button>
@@ -84,6 +89,7 @@ function AdminPage() {
         </div>
 
         {tab === "dashboard" && <AdminDashboard />}
+        {tab === "inventory" && <AdminInventory />}
         {tab === "products" && <ProductsAdmin />}
         {tab === "categories" && <CategoriesAdmin />}
         {tab === "appearance" && <AppearanceAdmin />}
@@ -268,6 +274,7 @@ function ProductForm({
   const fileRef = useRef<HTMLInputElement>(null);
   const [video, setVideo] = useState(product?.video ?? "");
   const [stock, setStock] = useState(product?.stock?.toString() ?? "0");
+  const [stockThreshold, setStockThreshold] = useState(product?.lowStockThreshold?.toString() ?? "3");
   const [featured, setFeatured] = useState(product?.featured ?? false);
   const [saving, setSaving] = useState(false);
 
@@ -285,6 +292,7 @@ function ProductForm({
         images: cleaned,
         video: video.trim() || null,
         stock: Number(stock) || 0,
+        low_stock_threshold: Math.max(0, Number(stockThreshold) || 0),
         featured,
         active: true,
       };
@@ -322,7 +330,8 @@ function ProductForm({
             <Field label="Preço antigo (opcional)"><input type="number" value={oldPrice} onChange={(e) => setOldPrice(e.target.value)} className={inputCls} /></Field>
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <Field label="Stock"><input type="number" value={stock} onChange={(e) => setStock(e.target.value)} className={inputCls} /></Field>
+            <Field label="Stock"><input type="number" min="0" value={stock} onChange={(e) => setStock(e.target.value)} className={inputCls} /></Field>
+            <Field label="Avisar quando houver (ou menos)"><input type="number" min="0" value={stockThreshold} onChange={(e) => setStockThreshold(e.target.value)} className={inputCls} /></Field>
             <Field label="Destaque">
               <label className="flex h-11 items-center gap-2 rounded-xl border border-border bg-background px-3">
                 <input type="checkbox" checked={featured} onChange={(e) => setFeatured(e.target.checked)} />

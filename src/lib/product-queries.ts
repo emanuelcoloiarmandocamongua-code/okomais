@@ -22,6 +22,7 @@ type DbProduct = {
   images: unknown;
   video: string | null;
   stock: number;
+  low_stock_threshold: number;
   rating: number | string;
   reviews: number;
   featured: boolean;
@@ -43,6 +44,7 @@ export function mapProduct(p: DbProduct): Product {
     rating: Number(p.rating) || 0,
     reviews: p.reviews || 0,
     stock: p.stock || 0,
+    lowStockThreshold: p.low_stock_threshold ?? 3,
     featured: p.featured,
   };
 }
