@@ -8,13 +8,9 @@ export function VisitorPresence() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const { isAdmin } = useAuth();
   const [visitors, setVisitors] = useState(0);
+  const isStorePage = pathname !== "/admin" && pathname !== "/auth";
 
   useEffect(() => {
-    if (pathname === "/admin" || pathname === "/auth") {
-      setVisitors(0);
-      return;
-    }
-
     const channel = supabase.channel("oko-store-active-visitors", {
       config: { presence: { key: crypto.randomUUID() } },
     });
@@ -23,7 +19,7 @@ export function VisitorPresence() {
     channel.on("presence", { event: "join" }, updateCount);
     channel.on("presence", { event: "leave" }, updateCount);
     channel.subscribe(async (status) => {
-      if (status === "SUBSCRIBED") {
+      if (status === "SUBSCRIBED" && isStorePage && !isAdmin) {
         await channel.track({ page: "store" });
         updateCount();
       }
@@ -32,14 +28,14 @@ export function VisitorPresence() {
     return () => {
       void supabase.removeChannel(channel);
     };
-  }, [pathname]);
+  }, [isAdmin, isStorePage]);
 
-  if (!isAdmin || pathname === "/admin" || pathname === "/auth") return null;
+  if (!isAdmin || pathname === "/auth") return null;
 
   return (
     <div className="fixed bottom-24 left-4 z-30 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-2 text-xs font-semibold text-foreground shadow-md" aria-live="polite">
       <Users className="h-4 w-4 text-primary" />
-      {visitors} {visitors === 1 ? "visita activa" : "visitas activas"}
+      {visitors} {visitors === 1 ? "cliente na loja" : "clientes na loja"}
     </div>
   );
 }
