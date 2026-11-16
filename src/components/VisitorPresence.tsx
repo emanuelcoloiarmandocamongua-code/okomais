@@ -6,7 +6,7 @@ import { useAuth } from "@/lib/auth";
 
 export function VisitorPresence() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const { isAdmin } = useAuth();
+  const { isAdmin, loading } = useAuth();
   const [visitors, setVisitors] = useState(0);
   const isStorePage = pathname !== "/admin" && pathname !== "/auth";
 
@@ -19,7 +19,7 @@ export function VisitorPresence() {
     channel.on("presence", { event: "join" }, updateCount);
     channel.on("presence", { event: "leave" }, updateCount);
     channel.subscribe(async (status) => {
-      if (status === "SUBSCRIBED" && isStorePage && !isAdmin) {
+      if (status === "SUBSCRIBED" && isStorePage && !loading && !isAdmin) {
         await channel.track({ page: "store" });
         updateCount();
       }
@@ -28,7 +28,7 @@ export function VisitorPresence() {
     return () => {
       void supabase.removeChannel(channel);
     };
-  }, [isAdmin, isStorePage]);
+  }, [isAdmin, isStorePage, loading]);
 
   if (!isAdmin || pathname === "/auth") return null;
 

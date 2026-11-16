@@ -14,3 +14,4 @@
 - Keep manual payment settings in a browser-safe module and preserve pending order status until admin confirmation, because selecting a method is not evidence of payment.
 - Fetch the header order notice only for signed-in administrators and refresh periodically, because customer order visibility must remain subject to existing access policies.
 - Keep inventory movements and order notices as administrator-only database records; use ephemeral Realtime Presence for anonymous visitor counts so no visitor identity is retained.
+- Keep stock controls, the order-notice inbox, and shipment editing in focused admin components so operational workflows remain independently maintainable.

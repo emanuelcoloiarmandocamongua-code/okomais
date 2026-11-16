@@ -4,7 +4,6 @@ import { useEffect } from "react";
 import { MessageCircle } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
-import { pendingOrderCount } from "@/lib/manual-payment";
 
 export function AdminOrderNotice() {
   const { user, isAdmin } = useAuth();
@@ -14,12 +13,12 @@ export function AdminOrderNotice() {
     enabled: isAdmin && Boolean(user),
     refetchInterval: 15000,
     queryFn: async () => {
-      const { data, error } = await supabase
+      const { count, error } = await supabase
         .from("admin_order_notifications")
-        .select("id", { count: "exact" })
+        .select("id", { count: "exact", head: true })
         .is("read_at", null);
       if (error) throw error;
-      return data?.length ?? 0;
+      return count ?? 0;
     },
   });
 

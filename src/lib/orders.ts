@@ -75,6 +75,14 @@ export async function updateOrderStatus(id: string, status: OrderStatus) {
   if (error) throw error;
 }
 
+export async function updateOrderLogistics(
+  id: string,
+  values: Pick<Order, "logistics_status" | "carrier" | "tracking_code" | "logistics_notes">,
+) {
+  const { error } = await supabase.from("orders").update(values).eq("id", id);
+  if (error) throw error;
+}
+
 export async function deleteOrder(id: string) {
   const { error } = await supabase.from("orders").delete().eq("id", id);
   if (error) throw error;

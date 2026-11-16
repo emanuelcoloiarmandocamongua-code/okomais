@@ -11,6 +11,7 @@ export type Product = {
   rating: number;
   reviews: number;
   stock: number;
+  lowStockThreshold?: number;
   featured?: boolean;
 };
 
