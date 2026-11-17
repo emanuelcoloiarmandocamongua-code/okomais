@@ -123,5 +123,9 @@ export async function createOrder(input: NewOrder): Promise<Order> {
     report_generated_at: null,
     report_filename: null,
     created_at: new Date().toISOString(),
+    logistics_status: "aguardando",
+    carrier: null,
+    tracking_code: null,
+    logistics_notes: null,
   };
 }
