@@ -67,7 +67,8 @@ function Checkout() {
         notes: form.observacoes.trim() || null,
       });
     } catch {
-      /* a encomenda segue por WhatsApp mesmo se o registo falhar */
+      toast.error("Não foi possível registar a encomenda. Verifique a ligação e tente novamente.");
+      return;
     }
 
     if (order) {
