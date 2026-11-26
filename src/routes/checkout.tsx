@@ -10,6 +10,7 @@ import { buildContractPdf, downloadBlob, shareContract } from "@/lib/contract-pd
 import { createOrder, type Order } from "@/lib/orders";
 import { buildOrderDocx, downloadDocx } from "@/lib/sale-docx";
 import { calcShipping, formatKz, getCouponDiscount, useStore } from "@/lib/store";
+import { getSavedTrafficSource } from "@/lib/social-attribution";
 
 
 export const Route = createFileRoute("/checkout")({
@@ -65,6 +66,7 @@ function Checkout() {
         shipping,
         total,
         notes: form.observacoes.trim() || null,
+        traffic_source: getSavedTrafficSource(),
       });
     } catch {
       toast.error("Não foi possível registar a encomenda. Verifique a ligação e tente novamente.");

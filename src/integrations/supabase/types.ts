@@ -140,6 +140,7 @@ export type Database = {
           subtotal: number
           total: number
           tracking_code: string | null
+          traffic_source: string | null
           updated_at: string
           zone: string
         }
@@ -165,6 +166,7 @@ export type Database = {
           subtotal?: number
           total?: number
           tracking_code?: string | null
+          traffic_source?: string | null
           updated_at?: string
           zone?: string
         }
@@ -190,6 +192,7 @@ export type Database = {
           subtotal?: number
           total?: number
           tracking_code?: string | null
+          traffic_source?: string | null
           updated_at?: string
           zone?: string
         }

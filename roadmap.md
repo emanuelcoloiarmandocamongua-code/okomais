@@ -4,11 +4,12 @@
 - [x] Deixar produtos mais largos e visíveis
 - [x] Atualizar categorias fotográficas e coleções
 - [x] Tornar descrição organizada e expansível
-- [ ] Implementar aviso automático WhatsApp (aguarda credenciais oficiais)
+- [ ] Integrar e testar aviso automático WhatsApp Business para +244 955 422 203 (aguarda ligação oficial)
 - [x] Validar em telemóvel e computador
 - [ ] Adaptar apresentação às novas fotografias: grelha branca, ações +/olho e separadores de coleções
 - [ ] Validar pesquisa, fotografias, carrinho e apresentação em diferentes ecrãs
-- [ ] Aviso automático WhatsApp de novas encomendas (aguarda ligação WhatsApp Business)
+- [ ] Adaptar links e origem de clientes vindos do TikTok e outras redes sociais
+- [ ] Testar compra completa e confirmar receção do aviso no WhatsApp Business
 - [x] Adicionar stock baixo, ajustes de inventário e histórico de movimentos no painel
 - [x] Adicionar estado logístico, transportadora e código de rastreio por encomenda
 - [x] Mostrar contagem anónima de visitantes activos, sem identificar clientes

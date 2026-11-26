@@ -29,6 +29,7 @@ export type Order = {
   carrier: string | null;
   tracking_code: string | null;
   logistics_notes: string | null;
+  traffic_source: string | null;
 };
 
 export const statusLabel: Record<OrderStatus, string> = {
@@ -110,6 +111,7 @@ export type NewOrder = {
   shipping: number;
   total: number;
   notes: string | null;
+  traffic_source: string | null;
 };
 
 /** Regista a encomenda e devolve-a já montada (o cliente anónimo não pode reler a linha). */
@@ -127,5 +129,6 @@ export async function createOrder(input: NewOrder): Promise<Order> {
     carrier: null,
     tracking_code: null,
     logistics_notes: null,
+    traffic_source: input.traffic_source,
   };
 }
