@@ -213,6 +213,7 @@ export function AdminDashboard() {
                   <td className="p-3">
                     <div className="font-semibold">{o.code}</div>
                     <div className="text-xs text-muted-foreground">{new Date(o.created_at).toLocaleString("pt-PT")}</div>
+                    {o.traffic_source && <div className="mt-1 text-xs font-semibold text-primary">Origem: {o.traffic_source}</div>}
                   </td>
                   <td className="p-3">
                     <div className="font-semibold">{o.customer_name}</div>

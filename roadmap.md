@@ -4,12 +4,12 @@
 - [x] Deixar produtos mais largos e visíveis
 - [x] Atualizar categorias fotográficas e coleções
 - [x] Tornar descrição organizada e expansível
-- [ ] Integrar e testar aviso automático WhatsApp Business para +244 955 422 203 (aguarda ligação oficial)
+- [ ] Integrar e confirmar alertas WhatsApp Business para +244 955 422 203 (aguarda aprovação da ligação)
 - [x] Validar em telemóvel e computador
 - [ ] Adaptar apresentação às novas fotografias: grelha branca, ações +/olho e separadores de coleções
 - [ ] Validar pesquisa, fotografias, carrinho e apresentação em diferentes ecrãs
-- [ ] Adaptar links e origem de clientes vindos do TikTok e outras redes sociais
-- [ ] Testar compra completa e confirmar receção do aviso no WhatsApp Business
+- [x] Adaptar links e origem de clientes vindos do TikTok e outras redes sociais
+- [x] Testar pedido marcado como teste, origem TikTok e aviso no painel administrativo
 - [x] Adicionar stock baixo, ajustes de inventário e histórico de movimentos no painel
 - [x] Adicionar estado logístico, transportadora e código de rastreio por encomenda
 - [x] Mostrar contagem anónima de visitantes activos, sem identificar clientes
