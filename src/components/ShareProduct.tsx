@@ -3,6 +3,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import type { Product } from "@/data/products";
 import { formatKz } from "@/lib/store";
+import { whatsappLink } from "@/components/WhatsAppButton";
 
 export function productUrl(id: string) {
   const origin = typeof window !== "undefined" ? window.location.origin : "https://okomais.lovable.app";
@@ -50,7 +51,7 @@ export function ShareProduct({ product, compact }: { product: Product; compact?:
   };
 
   const links = [
-    { label: "WhatsApp", icon: MessageCircle, href: `https://wa.me/?text=${encodeURIComponent(`${short}\n${url}`)}` },
+    { label: "WhatsApp", icon: MessageCircle, href: whatsappLink(`${short}\n${url}`) },
     { label: "Facebook", icon: Facebook, href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}` },
     { label: "Telegram", icon: Send, href: `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(short)}` },
     { label: "X", icon: X, href: `https://twitter.com/intent/tweet?text=${encodeURIComponent(short)}&url=${encodeURIComponent(url)}` },
@@ -127,7 +128,7 @@ export function ShareProduct({ product, compact }: { product: Product; compact?:
                   {copied === "ad" ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />} Copiar anúncio
                 </button>
                 <a
-                  href={`https://wa.me/?text=${encodeURIComponent(adText(product))}`}
+                  href={whatsappLink(adText(product))}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full bg-[var(--brand-green)] px-4 py-2 text-xs font-bold text-primary-foreground"

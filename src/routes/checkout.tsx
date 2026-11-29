@@ -6,7 +6,7 @@ import { EXPRESS_PAYMENT, receiptMessage } from "@/lib/manual-payment";
 import { toast } from "sonner";
 import { Layout } from "@/components/Layout";
 import { whatsappLink } from "@/components/WhatsAppButton";
-import { buildContractPdf, downloadBlob, shareContract } from "@/lib/contract-pdf";
+import { buildContractPdf, downloadBlob } from "@/lib/contract-pdf";
 import { createOrder, type Order } from "@/lib/orders";
 import { buildOrderDocx, downloadDocx } from "@/lib/sale-docx";
 import { calcShipping, formatKz, getCouponDiscount, useStore } from "@/lib/store";
@@ -39,6 +39,8 @@ function Checkout() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const whatsappWindow = window.open("about:blank", "_blank");
+    if (whatsappWindow) whatsappWindow.opener = null;
     const orderId = "OKM" + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 5).toUpperCase();
     const date = new Date();
     const items = cart.map((x) => `• ${x.qty}× ${x.product.name} — ${formatKz(x.product.price * x.qty)}`).join("\n");
@@ -48,7 +50,7 @@ function Checkout() {
       `*Itens:*\n${items}\n\n*Subtotal:* ${formatKz(subtotal)}\n*Frete:* ${shipping === 0 ? "Grátis" : formatKz(shipping)}\n` +
       (discount ? `*Desconto:* -${formatKz(discount)}\n` : "") +
       `*Total:* ${formatKz(total)}\n\n` +
-      `📄 Contrato da encomenda em PDF: *Contrato-${orderId}.pdf* (anexado nesta conversa).`;
+      `📄 Contrato da encomenda gerado e descarregado: *Contrato-${orderId}.pdf*.`;
 
     let order: Order | null = null;
     try {
@@ -69,6 +71,7 @@ function Checkout() {
         traffic_source: getSavedTrafficSource(),
       });
     } catch {
+      whatsappWindow?.close();
       toast.error("Não foi possível registar a encomenda. Verifique a ligação e tente novamente.");
       return;
     }
@@ -84,7 +87,6 @@ function Checkout() {
     }
 
 
-    let shared = false;
     try {
       const { blob, filename } = await buildContractPdf({
         orderId,
@@ -100,17 +102,20 @@ function Checkout() {
         total,
       });
       downloadBlob(blob, filename);
-      shared = await shareContract(blob, filename, msg);
       toast.success("Contrato em PDF gerado", { description: filename });
     } catch {
       toast.error("Não foi possível gerar o contrato em PDF");
     }
 
-    const url = `https://wa.me/244955422203?text=${encodeURIComponent(msg)}`;
+    const url = whatsappLink(msg);
     try { localStorage.setItem("oko_last_order", JSON.stringify({ orderId, total, date: date.toISOString() })); } catch {}
     clearCart();
-    if (!shared) window.open(url, "_blank");
-    navigate({ to: "/rastreamento", search: { id: orderId } as never });
+    if (whatsappWindow) {
+      whatsappWindow.location.href = url;
+      navigate({ to: "/rastreamento", search: { id: orderId } as never });
+    } else {
+      window.location.assign(url);
+    }
   };
 
 

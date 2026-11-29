@@ -1,9 +1,9 @@
-const PHONE = "244955422203";
+export const WHATSAPP_PHONE = "244955422203";
 const MSG = "Olá, vi este produto na OKOmais Angola e gostaria de fazer uma encomenda.";
 
 export function whatsappLink(custom?: string) {
   const text = encodeURIComponent(custom ?? MSG);
-  return `https://wa.me/${PHONE}?text=${text}`;
+  return `https://wa.me/${WHATSAPP_PHONE}?text=${text}`;
 }
 
 export function WhatsAppButton() {
