@@ -73,6 +73,68 @@ export type Database = {
         }
         Relationships: []
       }
+      chat_conversations: {
+        Row: {
+          created_at: string
+          id: string
+          last_customer_message_at: string | null
+          last_message_at: string
+          status: string
+          updated_at: string
+          visitor_token_hash: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          last_customer_message_at?: string | null
+          last_message_at?: string
+          status?: string
+          updated_at?: string
+          visitor_token_hash: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          last_customer_message_at?: string | null
+          last_message_at?: string
+          status?: string
+          updated_at?: string
+          visitor_token_hash?: string
+        }
+        Relationships: []
+      }
+      chat_messages: {
+        Row: {
+          body: string
+          conversation_id: string
+          created_at: string
+          id: string
+          sender: string
+        }
+        Insert: {
+          body: string
+          conversation_id: string
+          created_at?: string
+          id?: string
+          sender: string
+        }
+        Update: {
+          body?: string
+          conversation_id?: string
+          created_at?: string
+          id?: string
+          sender?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "chat_messages_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "chat_conversations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       inventory_movements: {
         Row: {
           changed_by: string | null
@@ -337,6 +399,13 @@ export type Database = {
       }
       admin_pin_exists: { Args: never; Returns: boolean }
       clear_admin_pin: { Args: { _current_pin: string }; Returns: undefined }
+      send_customer_chat_message: {
+        Args: { _body: string; _visitor_token_hash: string }
+        Returns: {
+          conversation_id: string
+          message_id: string
+        }[]
+      }
       set_admin_pin: {
         Args: { _current_pin: string; _new_pin: string }
         Returns: undefined
