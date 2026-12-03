@@ -16,3 +16,4 @@
 - Keep inventory movements and order notices as administrator-only database records; use ephemeral Realtime Presence for anonymous visitor counts so no visitor identity is retained.
 - Keep stock controls, the order-notice inbox, and shipment editing in focused admin components so operational workflows remain independently maintainable.
 - Capture sanitized social campaign sources on entry and preserve them through checkout on each order, so TikTok and other social referrals remain attributable.
+- Keep the customer chat in the shared storefront layout and the administrator conversation inbox in a focused component, so messaging stays available across store pages and manageable separately.

@@ -35,6 +35,7 @@ import {
 import { exportSalesPdf, exportSalesXlsx, summarize, topProducts } from "@/lib/reports";
 import { formatKz } from "@/lib/store";
 import { AdminOrderInbox } from "@/components/AdminOrderInbox";
+import { AdminChatInbox } from "@/components/AdminChatInbox";
 
 type RangeKey = "7" | "30" | "90" | "all";
 
@@ -111,6 +112,7 @@ export function AdminDashboard() {
 
   return (
     <div className="space-y-5">
+      <AdminChatInbox />
       <AdminOrderInbox />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex rounded-xl border border-border bg-card p-1">
