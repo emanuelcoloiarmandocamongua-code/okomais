@@ -15,4 +15,4 @@
 - [x] Mostrar contagem anónima de visitantes activos, sem identificar clientes
 - [x] Criar avisos persistentes e em tempo real para cada nova encomenda no painel
 - [ ] Validar inventário, logística, visitantes e notificações de encomendas
-- [ ] Criar chat direto entre clientes e vendedores, com respostas no painel administrativo
+- [x] Criar chat direto entre clientes e vendedores, com respostas no painel administrativo
