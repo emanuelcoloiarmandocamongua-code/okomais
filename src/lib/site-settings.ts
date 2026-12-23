@@ -3,7 +3,51 @@ import { supabase } from "@/integrations/supabase/client";
 
 const SIGNED_URL_TTL = 60 * 60 * 24 * 365 * 10; // 10 years
 
-export type SettingKey = "hero_banner";
+export type SettingKey = "hero_banner" | "secondary_banner";
+
+export type BannerMediaType = "image" | "video";
+
+export type BannerSetting = {
+  url: string;
+  mediaType: BannerMediaType;
+};
+
+const MAX_BANNER_FILE_SIZE = 50 * 1024 * 1024;
+
+function inferBannerMediaType(url: string): BannerMediaType {
+  return /\.(mp4|webm)(?:[?#]|$)/i.test(url) ? "video" : "image";
+}
+
+/** Reads the older plain-URL setting and the current image/video setting format. */
+export function normalizeBannerSetting(value: unknown): BannerSetting | null {
+  if (typeof value === "string" && value.length > 0) {
+    return { url: value, mediaType: inferBannerMediaType(value) };
+  }
+
+  if (!value || typeof value !== "object") return null;
+
+  const candidate = value as { url?: unknown; mediaType?: unknown };
+  if (typeof candidate.url !== "string" || candidate.url.length === 0) return null;
+
+  return {
+    url: candidate.url,
+    mediaType:
+      candidate.mediaType === "video" || candidate.mediaType === "image"
+        ? candidate.mediaType
+        : inferBannerMediaType(candidate.url),
+  };
+}
+
+export function getBannerMediaType(file: Pick<File, "type" | "size">): BannerMediaType {
+  if (file.size > MAX_BANNER_FILE_SIZE) {
+    throw new Error("O ficheiro do banner deve ter no máximo 50 MB.");
+  }
+
+  if (file.type.startsWith("image/")) return "image";
+  if (file.type === "video/mp4" || file.type === "video/webm") return "video";
+
+  throw new Error("Escolha uma imagem ou um vídeo MP4/WebM.");
+}
 
 export async function getSetting<T = unknown>(key: SettingKey): Promise<T | null> {
   const { data, error } = await supabase.from("site_settings").select("value").eq("key", key).maybeSingle();
@@ -35,6 +79,22 @@ export async function uploadImage(file: File, folder = "gallery"): Promise<strin
   const { data, error: signErr } = await supabase.storage.from("site-images").createSignedUrl(path, SIGNED_URL_TTL);
   if (signErr || !data) throw signErr ?? new Error("Falha a assinar URL");
   return data.signedUrl;
+}
+
+/** Uploads banner media to the private, administrator-managed site-images bucket. */
+export async function uploadBannerMedia(file: File, folder = "banners"): Promise<BannerSetting> {
+  const mediaType = getBannerMediaType(file);
+  const ext = file.name.split(".").pop()?.toLowerCase() || (mediaType === "video" ? "mp4" : "jpg");
+  const path = `${folder}/${crypto.randomUUID()}.${ext}`;
+  const { error } = await supabase.storage.from("site-images").upload(path, file, {
+    contentType: file.type,
+    upsert: false,
+  });
+  if (error) throw error;
+
+  const { data, error: signErr } = await supabase.storage.from("site-images").createSignedUrl(path, SIGNED_URL_TTL);
+  if (signErr || !data) throw signErr ?? new Error("Falha a assinar URL");
+  return { url: data.signedUrl, mediaType };
 }
 
 /** Server-verified admin PIN helpers. All PIN comparison happens in the database. */

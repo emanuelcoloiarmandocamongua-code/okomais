@@ -4,13 +4,14 @@ import { toast } from "sonner";
 import { Pencil, Plus, Trash2, LogOut, LayoutDashboard, Package, Tag, Image as ImageIcon, KeyRound, Upload, X, Warehouse } from "lucide-react";
 import { AdminDashboard } from "@/components/AdminDashboard";
 import { AdminInventory } from "@/components/AdminInventory";
+import { BannerMediaEditor } from "@/components/BannerMediaEditor";
 import { Layout } from "@/components/Layout";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { useCategories, useProducts, type DbCategory } from "@/lib/product-queries";
 import type { Product } from "@/data/products";
 import { formatKz } from "@/lib/store";
-import { setSetting, uploadImage, useSetting } from "@/lib/site-settings";
+import { uploadImage } from "@/lib/site-settings";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({ meta: [{"title": "Painel Admin — OKOmais Angola"}, {"name": "description", "content": "Consulte encomendas e faça a gestão da loja OKOmais Angola."}, {"property": "og:title", "content": "Painel Admin — OKOmais Angola"}, {"property": "og:description", "content": "Consulte encomendas e faça a gestão da loja OKOmais Angola."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary"}] }),
@@ -100,48 +101,18 @@ function AdminPage() {
 }
 
 function AppearanceAdmin() {
-  const { data: banner, refetch } = useSetting<string>("hero_banner");
-  const [saving, setSaving] = useState(false);
-  async function onFile(e: React.ChangeEvent<HTMLInputElement>) {
-    const f = e.target.files?.[0];
-    if (!f) return;
-    setSaving(true);
-    try {
-      const url = await uploadImage(f, "banners");
-      await setSetting("hero_banner", url);
-      toast.success("Banner atualizado");
-      refetch();
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Erro ao enviar imagem");
-    } finally { setSaving(false); e.target.value = ""; }
-  }
-  async function reset() {
-    if (!confirm("Repor banner padrão?")) return;
-    await setSetting("hero_banner", null);
-    toast.success("Banner reposto"); refetch();
-  }
   return (
-    <div className="space-y-4">
-      <div className="rounded-2xl border border-border bg-card p-5">
-        <h3 className="text-lg font-bold">Banner da página inicial</h3>
-        <p className="mt-1 text-xs text-muted-foreground">Substitua a imagem principal do topo do site a qualquer momento.</p>
-        <div className="mt-4 overflow-hidden rounded-xl border border-border bg-muted">
-          {banner ? (
-            <img src={banner} alt="Banner atual" className="h-48 w-full object-cover" />
-          ) : (
-            <div className="grid h-48 place-items-center text-sm text-muted-foreground">Sem banner personalizado (usa a imagem padrão)</div>
-          )}
-        </div>
-        <div className="mt-4 flex flex-wrap gap-2">
-          <label className={`inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[var(--brand-blue)] px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90 ${saving ? "opacity-50" : ""}`}>
-            <Upload className="h-4 w-4" /> {saving ? "A enviar..." : "Substituir banner"}
-            <input type="file" accept="image/*" hidden onChange={onFile} disabled={saving} />
-          </label>
-          {banner && (
-            <button onClick={reset} className="rounded-xl border border-border bg-card px-4 py-2 text-sm font-semibold hover:bg-muted">Repor padrão</button>
-          )}
-        </div>
-      </div>
+    <div className="grid gap-4 lg:grid-cols-2">
+      <BannerMediaEditor
+        settingKey="hero_banner"
+        title="Banner inicial"
+        description="Primeiro destaque da loja. Pode usar uma imagem ou um vídeo curto com controlos de reprodução."
+      />
+      <BannerMediaEditor
+        settingKey="secondary_banner"
+        title="Banner publicitário secundário"
+        description="Aparece logo depois do banner inicial e antes das novidades. Use uma imagem ou um vídeo curto para a campanha."
+      />
     </div>
   );
 }
