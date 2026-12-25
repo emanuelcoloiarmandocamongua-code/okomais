@@ -102,16 +102,11 @@ function AdminPage() {
 
 function AppearanceAdmin() {
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
+    <div className="max-w-3xl">
       <BannerMediaEditor
         settingKey="hero_banner"
         title="Banner inicial"
         description="Primeiro destaque da loja. Pode usar uma imagem ou um vídeo curto com controlos de reprodução."
-      />
-      <BannerMediaEditor
-        settingKey="secondary_banner"
-        title="Banner publicitário secundário"
-        description="Aparece logo depois do banner inicial e antes das novidades. Use uma imagem ou um vídeo curto para a campanha."
       />
     </div>
   );

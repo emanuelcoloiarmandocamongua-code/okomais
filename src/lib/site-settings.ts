@@ -3,7 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 
 const SIGNED_URL_TTL = 60 * 60 * 24 * 365 * 10; // 10 years
 
-export type SettingKey = "hero_banner" | "secondary_banner";
+export type SettingKey = "hero_banner";
 
 export type BannerMediaType = "image" | "video";
 
